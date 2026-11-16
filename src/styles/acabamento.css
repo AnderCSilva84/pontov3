@@ -1,0 +1,144 @@
+/* Acabamento comum PWA/Android. Sem fontes, imagens ou efeitos remotos. */
+:root {
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --shadow-soft: 0 3px 8px #17255405, 0 12px 30px #17255409;
+  --surface-tech: linear-gradient(145deg, #fff 55%, #f4f7ff 100%);
+  --action-blue: linear-gradient(135deg, #1746b0, #082783);
+}
+
+/* Base também cobre ações que ainda não usam .btn; componentes especializados
+   conservam suas dimensões, cores semânticas e estados próprios. */
+:where(button, .btn, [role=button]) {
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.4;
+  border: 1px solid #cbd6e8;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #f0f4fc);
+  color: #15366c;
+  padding: 10px 14px;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+:root :is(.btn, .ponto-action, .btn-entrar) {
+  border-radius: var(--radius-control) !important;
+  min-height: 44px;
+  font-weight: 700;
+  letter-spacing: .01em !important;
+  box-shadow: 0 2px 3px #17255408, inset 0 1px 0 #ffffff40 !important;
+  white-space: normal;
+}
+:root :is(.btn-primary, .ponto-action, .login-page .btn-entrar) {
+  background: var(--action-blue) !important;
+  border: 1px solid #123991 !important;
+  color: #fff !important;
+  box-shadow: 0 4px 10px #08278324, inset 0 1px 0 #ffffff26 !important;
+}
+:root :is(.btn-secondary, .btn-muted) {
+  background: linear-gradient(180deg, #fff, #f1f5fd) !important;
+  color: #15366c !important;
+  border: 1px solid #bacbe3 !important;
+}
+:root .btn-success {
+  background: linear-gradient(135deg, #19764c, #115735) !important;
+  border: 1px solid #115735 !important;
+  color: #fff !important;
+}
+:root .btn-danger {
+  background: linear-gradient(180deg, #fff7f8, #ffe9ec) !important;
+  border: 1px solid #e2a8b1 !important;
+  color: #9c1c2d !important;
+}
+:root :is(button, .btn, [role=button]):focus-visible {
+  outline: 3px solid #2563eb !important;
+  outline-offset: 3px;
+}
+:root :is(button:disabled, [aria-disabled=true]) {
+  cursor: not-allowed;
+  opacity: .55;
+  filter: none !important;
+  box-shadow: none !important;
+}
+:root :is(.icon-button, .conta-acesso, .check-button) {
+  border-radius: 12px;
+  border-color: #cbd6e8;
+}
+:root :is(.ui-segmented, .escritorio-tabs, .compras-subnav) {
+  padding: 5px;
+  border: 1px solid #dbe4f4;
+  border-radius: 15px;
+  gap: 5px;
+  background: #eaf0fa !important;
+}
+:root :is(.ui-segmented, .escritorio-tabs, .compras-subnav) button {
+  border-radius: 10px !important;
+  min-height: 44px;
+}
+:root :is(.ui-segmented, .escritorio-tabs, .compras-subnav) button.active {
+  background: var(--action-blue) !important;
+  color: #fff !important;
+  box-shadow: 0 3px 7px #08278320 !important;
+}
+:root :is(.compras-link, .compras-voltar) {
+  border-radius: 10px;
+  min-height: 44px;
+  padding: 8px 10px;
+}
+
+/* Sombras em camadas e filete interior dão definição sem cobrir conteúdo. */
+:root :is(.page-shell, .login-page) :is(.card, .tarefas-card, .calendario-card, .tarefas-dia-grupo, .prato-cartao, .login-card) {
+  background: var(--surface-tech) !important;
+  border: 1px solid #d5dfef !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: inset 0 1px 0 #fff, var(--shadow-soft) !important;
+}
+:root .page-shell .card .card {
+  background: linear-gradient(145deg, #fff, #f7f9ff) !important;
+  box-shadow: inset 0 1px 0 #fff !important;
+}
+:root .page-shell .planos-cartao { border-top: 4px solid var(--plano-cor) !important; }
+:root .login-page .login-card { border-top: 5px solid var(--brand-blue) !important; }
+:root :is(.terminal-horarios > div, .ficha-revisao > section, .jornada-programada) {
+  border: 1px solid #d5dfef;
+  background: linear-gradient(135deg, #f8faff, #edf3ff);
+  border-radius: 14px;
+}
+:root :is(.ponto-acompanhamento-resumo, .folha-totais) .card {
+  border-top: 3px solid #4975c6 !important;
+  font-variant-numeric: tabular-nums;
+}
+:root .ficha-etapas button {
+  border-radius: 13px;
+  border-color: #d4dff0;
+  background: linear-gradient(145deg, #fff, #edf3ff);
+}
+:root .ficha-etapas button[aria-current=step] {
+  background: var(--action-blue);
+  color: #fff;
+  border-color: #123991;
+  box-shadow: 0 3px 10px #08278320;
+}
+:root .bottom-nav .nav-item { border-radius: 12px; }
+
+@media (hover:hover) and (pointer:fine) {
+  :root :is(button, .btn, [role=button]):not(:disabled):not([aria-disabled=true]):hover {
+    border-color: #6d92d4;
+    box-shadow: 0 3px 10px #15366c18;
+  }
+  :root .btn:hover:not(:disabled) { filter: brightness(1.04); }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root :is(button, .btn, [role=button]) { transition: none; }
+}
+@media print {
+  :root .page-shell :is(.card, .tarefas-card, .calendario-card, .tarefas-dia-grupo, .prato-cartao) {
+    background: #fff !important;
+    box-shadow: none !important;
+    border-color: #ccc !important;
+  }
+}

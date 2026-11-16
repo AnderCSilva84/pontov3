@@ -4,6 +4,7 @@ import "./styles/index.css";
 import './styles/redesign.css'
 import './styles/forms.css'
 import './styles/refino.css'
+import './styles/acabamento.css'
 import {configurarInteracaoInstalada} from './utils/interacaoInstalada';
 
 configurarInteracaoInstalada();
