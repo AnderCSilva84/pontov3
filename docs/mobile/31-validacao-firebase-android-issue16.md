@@ -30,9 +30,11 @@ cadastro-callable-emulador.test.js: início frio excedeu o limite30s e uma asser
 - [x] Instalar debug separado com backend local, preservar app Play.
 - [x] Login e abertura confirmados pelo titular.
 - [x] Escalas distintas por funcionário confirmadas no aparelho.
-- [ ] Salvar ficha pelo assistente e conferir persistência após reabrir.
+- [x] Salvar ficha pelo assistente e conferir persistência após reabrir — titular confirmou sucesso e permanência do cargo em16/11.
 - [ ] Conferir rascunho, erro real de gravação e encaminhamento para jornada/locais.
 - [ ] Homologar ponto Free com local autorizado, entrada/intervalo/saída e limites.
 - [ ] Homologar PDF, demais telas e fluxo da edição de loja/produção.
 
 #16 permanece Em andamento. Sem deploy, AAB, ativação comercial ou cobrança. A instalação local não é publicação. Próximas confirmações físicas devem atualizar este roteiro e o Projects sem marcar o conjunto integral antes dos resultados.
+
+Retorno recebido durante a auditoria do Projects: titular confirmou salvamento do cargo Auxiliar QA Android em Ana fictícia, confirmação de sucesso e persistência ao reabrir. Evidência por relato no Android debug com Firebase local; não estender esse aceite aos cenários ainda abertos.

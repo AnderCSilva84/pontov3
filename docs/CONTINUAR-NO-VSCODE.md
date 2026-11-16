@@ -1,4 +1,6 @@
-# Retomada no VS Code — 15/11/2026
+# Retomada no VS Code — 16/11/2026
+
+**Resumo vigente após auditoria do Projects:** ler [auditoria32](mobile/32-auditoria-projects-16-11.md) e [homologação31](mobile/31-validacao-firebase-android-issue16.md). Refino visual e ficha guiada versionados; Android debug separado com Firebase local instalado, login/troca de escalas e salvamento/persistência da ficha confirmados pelo titular. Erro real, rascunho, encaminhamento, PDF, ponto físico com local autorizado e edição de loja/PWA ainda pendentes. Sem publicação. #7 Em andamento; #6 Em validação; #16 Em andamento; #4 encerrada como duplicata da #17. Registros antigos abaixo são históricos e não substituem este resumo.
 
 Abrir `ta-no-ponto.code-workspace` na raiz. Este arquivo é o ponto de retomada atual; os roteiros datados em `mobile/` preservam a história e podem descrever estados já superados.
 
