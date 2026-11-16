@@ -1,4 +1,16 @@
 /* Acabamento comum PWA/Android. Sem fontes, imagens ou efeitos remotos. */
+:root .data-cadastro {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  align-self: start;
+}
+:root .data-cadastro legend { font-size: 14px; font-weight: 650; padding-inline: 5px; }
+.data-cadastro-campos { display: grid; grid-template-columns: .8fr 1fr 1.2fr; gap: 8px; min-width: 0; }
+:root .data-cadastro :is(input, select) { width: 100%; min-width: 0; padding-inline: 8px; font-size: 16px; }
+.data-cadastro small { display: block; margin-top: 8px; font-size: .75rem; color: var(--text-muted); }
 :root {
   --radius-control: 12px;
   --radius-card: 20px;
