@@ -1,3 +1,4 @@
+import FichaFuncionario from '../components/FichaFuncionario';
 import { avisarAcao } from '../utils/feedbackAcao';
 import IdentidadeFuncionario from '../components/IdentidadeFuncionario';
 import { operarEscritorio } from '../services/escritorio';
@@ -65,6 +66,10 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
   const [conferido, setConferido] = useState(false);
   const [financeiroCarregado, setFinanceiroCarregado] = useState(false);
   const [cadastro, setCadastro] = useState(cadastroInicial);
+  const [cadastroAlterado,setCadastroAlterado]=useState(false);
+  const cadastroEmEdicao=useRef(false), cadastroCarregado=useRef("");
+  function editarCadastro(valor){cadastroEmEdicao.current=true;setCadastroAlterado(true);setCadastro(valor);}
+  function abrirJornada(){if(cadastroEmEdicao.current&&!window.confirm("Há alterações no cadastro ainda não salvas. Deseja sair sem salvar?"))return;sessionStorage.setItem("ap1303:configurar-funcionario",JSON.stringify({uid:user.uid,grupoId:user.grupoId||"",id:funcionarioId}));onNavigate("/admin");}
   const [filial, setFilial] = useState(filialInicial);
   const [documento, setDocumento] = useState({ titulo: "", tipo: "contrato", url: "", mesReferencia: mesAtual() });
   const [compartilhamento, setCompartilhamento] = useState(null);
@@ -81,11 +86,11 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
   if (pagamentoEspecial) { try { calculoEspecial = calcularEspecial(pagamento.tipo, { ...especial, competencia: pagamento.competenciaMes }); } catch(e) { erroEspecial = e.message; } }
   function editarEspecial(dados) { setEspecial(dados); setConferido(false); }
   useEffect(() => {
-    if (!alterada) return;
+    if (!alterada && !cadastroAlterado) return;
     const alertar = e => { e.preventDefault(); e.returnValue = ''; };
     window.addEventListener('beforeunload', alertar);
     return () => window.removeEventListener('beforeunload', alertar);
-  }, [alterada]);
+  }, [alterada, cadastroAlterado]);
   const recibos = lancamentos.filter((item) => !funcionarioId || item.funcionarioId === funcionarioId);
 
   useEffect(() => () => { if (recibo?.url) URL.revokeObjectURL(recibo.url); }, [recibo]);
@@ -113,7 +118,10 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
   useEffect(() => {
     if (!funcionario) return;
     setEspecial(especialInicial(funcionario)); setConferido(false);
-    setCadastro({ ...cadastroInicial(), ...funcionario, salarioBase: funcionario.salarioBase || "", intervaloPrevistoMin: funcionario.intervaloPrevistoMin ?? "60" });
+    if(cadastroCarregado.current!==funcionario.id||!cadastroEmEdicao.current){
+      cadastroCarregado.current=funcionario.id;cadastroEmEdicao.current=false;setCadastroAlterado(false);
+      setCadastro({ ...cadastroInicial(), ...funcionario, salarioBase: funcionario.salarioBase ?? "", intervaloPrevistoMin: funcionario.intervaloPrevistoMin ?? "60" });
+    }
 
     setPagamento((atual) => ({ ...atual, valor: atual.valor || funcionario.salarioBase || "" }));
   }, [funcionario]);
@@ -141,7 +149,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
 
   function editarFolha(campos) { setFolha(antes => ({ ...antes, ...campos })); setAlterada(true); setAvisoFolha(''); }
   function abrirCompetencia(valor) {
-    if (alterada && !window.confirm('Há alterações não salvas. Deseja sair sem salvar?')) return;
+    if ((alterada || cadastroEmEdicao.current) && !window.confirm('Há alterações não salvas. Deseja sair sem salvar?')) return;
     setEtapaFolha(0); setCarregandoFolha(true); setCompetenciaFolha(valor); setRecarregarFolha(n => n + 1);
   }
   async function guardarFolha(fechar = false) {
@@ -159,7 +167,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
   async function executar(acao, mensagem) {
     if (ocupado) return;
     setOcupado(true); setErro("");
-    try { await acao(); avisarAcao("Alteração confirmada com sucesso."); } catch (error) { console.error(error); setErro(error.code?.startsWith("functions/") && error.code !== "functions/internal" ? error.message : mensagem); } finally { setOcupado(false); }
+    try { await acao(); avisarAcao("Alteração confirmada com sucesso."); return true; } catch (error) { console.error(error); setErro(error.code?.startsWith("functions/") && error.code !== "functions/internal" ? error.message : mensagem); } finally { setOcupado(false); }
   }
   function pagarFolha(item) {
     if (item.status !== "pronta_pagamento") return;
@@ -178,15 +186,15 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
       setPagamento(pagamentoInicial()); setConferido(false);
     }, "Revise os dados do pagamento.");
   }
-  function salvarCadastro(event) {
-    event.preventDefault();
-    executar(async () => {
+  function salvarCadastro() {
+    return executar(async () => {
       if (!funcionarioId) throw new Error("funcionario");
       await operarEscritorio('cadastro', funcionarioId, { ...Object.fromEntries(Object.keys(cadastroInicial()).map(k => [k, cadastro[k] ?? cadastroInicial()[k]])), salarioBase: numero(cadastro.salarioBase), intervaloPrevistoMin: numero(cadastro.intervaloPrevistoMin) });
+      cadastroEmEdicao.current=false;setCadastroAlterado(false);
     }, "Não foi possível salvar o cadastro.");
   }
   function novoFuncionario() {
-    if (alterada && !window.confirm("Há alterações não salvas. Deseja continuar sem salvar?")) return;
+    if ((alterada || cadastroEmEdicao.current) && !window.confirm("Há alterações não salvas. Deseja continuar sem salvar?")) return;
     executar(async () => {
       novoFuncionarioId.current ||= crypto.randomUUID();
       const novo = await cadastrarFuncionario('criar', novoFuncionarioId.current);
@@ -254,9 +262,9 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
   const docsDaEmpregada = documentos.filter((item) => item.funcionarioId === funcionarioId);
   const comprovantesPorMes = agruparComprovantes(recibos, docsDaEmpregada);
   return <div className="page-bg admin-bg"><main className="page-shell admin-shell escritorio-shell">
-    <PageHeader title="Escritório contábil" subtitle="Folha, pagamentos e comprovantes" back={() => onNavigate("/admin")} />
-    <div className="card escritorio-toolbar"><label className="field"><span>Funcionário</span><select value={funcionarioId} disabled={ocupado} onChange={(e) => { if (alterada && !window.confirm("Há alterações não salvas. Deseja trocar de funcionária sem salvar?")) return; setCarregandoFolha(true); setFuncionarioId(e.target.value); }}><option value="">Selecione</option>{funcionarios.map((item) => <option key={item.id} value={item.id}>{item.nome || "Funcionário sem nome"}{item.filialId ? ` · ${filiais.find((f) => f.id === item.filialId)?.nome || "Filial"}` : ""}</option>)}</select></label><button type="button" className="btn btn-secondary" onClick={novoFuncionario} disabled={ocupado}>Novo funcionário</button><a className="btn btn-secondary" href={cadastro.esocialUrl || "https://login.esocial.gov.br/login.aspx"} target="_blank" rel="noreferrer">Abrir eSocial</a></div>
-    {funcionario&&<div className="cadastro-proximos-passos"><IdentidadeFuncionario funcionario={funcionario}/><p>Complete o cadastro e depois configure jornada, escala e locais de ponto.</p><button type="button" className="btn btn-secondary" onClick={()=>{sessionStorage.setItem("ap1303:configurar-funcionario",JSON.stringify({uid:user.uid,grupoId:user.grupoId||"",id:funcionarioId}));onNavigate("/admin");}}>Configurar jornada e locais</button></div>}<nav className="escritorio-tabs">{[["folha","Folha"],["pagamentos","Avulsos"],["cadastro","Cadastro"],["filiais","Filiais"],["comprovantes","Comprovantes"]].map(([id,label]) => <button key={id} type="button" className={aba === id ? "active" : ""} onClick={() => setAba(id)}>{label}</button>)}</nav>
+    <PageHeader title="Escritório contábil" subtitle="Folha, pagamentos e comprovantes" back={() => {if((alterada||cadastroEmEdicao.current)&&!window.confirm("Há alterações não salvas. Deseja sair sem salvar?"))return;onNavigate("/admin");}} />
+    <div className="card escritorio-toolbar"><label className="field"><span>Funcionário</span><select value={funcionarioId} disabled={ocupado} onChange={(e) => { if ((alterada || cadastroEmEdicao.current) && !window.confirm("Há alterações não salvas. Deseja trocar de funcionária sem salvar?")) return; setCarregandoFolha(true); setFuncionarioId(e.target.value); }}><option value="">Selecione</option>{funcionarios.map((item) => <option key={item.id} value={item.id}>{item.nome || "Funcionário sem nome"}{item.filialId ? ` · ${filiais.find((f) => f.id === item.filialId)?.nome || "Filial"}` : ""}</option>)}</select></label><button type="button" className="btn btn-secondary" onClick={novoFuncionario} disabled={ocupado}>Novo funcionário</button><a className="btn btn-secondary" href={cadastro.esocialUrl || "https://login.esocial.gov.br/login.aspx"} target="_blank" rel="noreferrer">Abrir eSocial</a></div>
+    {funcionario&&<div className="cadastro-proximos-passos"><IdentidadeFuncionario funcionario={funcionario}/><p>Complete o cadastro e depois configure jornada, escala e locais de ponto.</p><button type="button" className="btn btn-secondary" onClick={abrirJornada}>Configurar jornada e locais</button></div>}<nav className="escritorio-tabs">{[["folha","Folha"],["pagamentos","Avulsos"],["cadastro","Cadastro"],["filiais","Filiais"],["comprovantes","Comprovantes"]].map(([id,label]) => <button key={id} type="button" className={aba === id ? "active" : ""} onClick={() => {if(id!=="cadastro"&&cadastroEmEdicao.current&&!window.confirm("O cadastro tem alterações não salvas. Deseja mudar de área?"))return;setAba(id);}}>{label}</button>)}</nav>
     {erro && <p role="alert" className="mensagem erro">{erro}</p>}
 
     {aba === 'folha' && <section className="admin-section">
@@ -288,16 +296,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
     {aba === "pagamentos" && <section className="admin-section"><div className="pagamento-atalhos"><button type="button" className={pagamento.tipo === "transporte" ? "active" : ""} onClick={() => setPagamento({ ...pagamento, tipo: "transporte", valor: "" })}><strong>Transporte semanal</strong><span>Informe o período da semana</span></button><button type="button" className={pagamento.tipo === "vale" ? "active" : ""} onClick={() => setPagamento({ ...pagamento, tipo: "vale", valor: "" })}><strong>Vale / adiantamento</strong><span>Pagamento quando solicitado</span></button><button type="button" className={pagamento.tipo === "salario" ? "active" : ""} onClick={() => setPagamento({ ...pagamento, tipo: "salario", valor: funcionario?.salarioBase || "" })}><strong>Salário avulso</strong><span>Fora do fechamento da folha</span></button></div><form className="card financeiro-form" onSubmit={salvarPagamento}><label className="field"><span>Tipo</span><select value={pagamento.tipo} onChange={(e) => { setPagamento({ ...pagamento, tipo: e.target.value, chaveOperacao: crypto.randomUUID(), quantidadeParcelas:1, primeiraCompetencia:mesAtual(), intervaloMeses:1 }); setEspecial(especialInicial(funcionario, pagamento.competenciaMes)); setConferido(false); }}>{Object.entries(TIPOS).map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select></label><>{pagamentoEspecial && <CalculoPagamentoEspecial tipo={pagamento.tipo} dados={especial} onChange={editarEspecial} calculo={calculoEspecial} erro={erroEspecial} />}{!pagamentoEspecial && <><label className="field"><span>Valor</span><input type="number" step="0.01" value={pagamento.valor} onChange={(e) => setPagamento({ ...pagamento, valor: e.target.value })} /></label>{!pagamentoAdiantamento&&<label className="field"><span>Descontos</span><input type="number" step="0.01" value={pagamento.descontos} onChange={(e) => setPagamento({ ...pagamento, descontos: e.target.value })} /></label>}</>}</>{pagamentoAdiantamento&&<ParcelamentoCampos pagamento={pagamento} onChange={setPagamento}/>}<label className="field"><span>Data do pagamento</span><input type="date" value={pagamento.dataPagamento} onChange={(e) => setPagamento({ ...pagamento, dataPagamento: e.target.value })} /></label>{pagamento.tipo === "transporte" ? <><label className="field"><span>Início da semana</span><input type="date" value={pagamento.periodoInicio} onChange={(e) => setPagamento({ ...pagamento, periodoInicio: e.target.value })} /></label><label className="field"><span>Fim da semana</span><input type="date" value={pagamento.periodoFim} onChange={(e) => setPagamento({ ...pagamento, periodoFim: e.target.value })} /></label></> : null}<label className="field"><span>Mês de referência</span><input type="month" required value={pagamento.competenciaMes} onChange={(e) => { setPagamento({ ...pagamento, competenciaMes: e.target.value }); setConferido(false); }} /></label><label className="field financeiro-descricao"><span>Observação / motivo</span><input required={pagamentoAdiantamento} maxLength={300} value={pagamento.descricao} onChange={(e) => setPagamento({ ...pagamento, descricao: e.target.value })} /></label><>{pagamentoEspecial && <label className="folha-checkbox financeiro-descricao"><input type="checkbox" required checked={conferido} onChange={e => setConferido(e.target.checked)} /><span>Conferi as verbas, períodos e retenções no eSocial e confirmo este pagamento.</span></label>}<button className="btn btn-success" disabled={ocupado || pagamentoEspecial && (!calculoEspecial || !conferido)}>{pagamentoAdiantamento?'Salvar adiantamento e programar descontos':'Salvar pagamento e arquivar recibo'}</button></></form></section>}
 
     {aba==='pagamentos'&&<PlanosAdiantamentos registros={lancamentos.filter(l=>l.funcionarioId===funcionarioId&&l.parcelamento?.versao===1)} ocupado={ocupado} cancelar={d=>executar(()=>cancelarParcelasAdiantamento(d),'Não foi possível cancelar as parcelas.')}/>}
-    {aba === "cadastro" && <form className="card financeiro-form cadastro-funcionario" onSubmit={salvarCadastro}>
-      {cadastro.fotoUrl && <img className="funcionario-foto" src={cadastro.fotoUrl} alt="Foto do funcionário" />}
-      {[["nome","Nome","text"],["telefone","Telefone","tel"],["email","E-mail","email"],["cpf","CPF","text"],["ctps","CTPS","text"],["rg","RG","text"],["dataNascimento","Nascimento","date"],["cargo","Cargo","text"],["dataAdmissao","Admissão","date"],["salarioBase","Salário base","number"],["endereco","Endereço","text"],["cidade","Cidade","text"],["estado","Estado","text"],["cep","CEP","text"],["contatoEmergencia","Contato de emergência","text"],["telefoneEmergencia","Telefone de emergência","tel"],["fotoUrl","Link da foto","url"],["esocialUrl","Link eSocial","url"]].map(([campo,label,tipo]) => <label className={campo === "endereco" || campo === "fotoUrl" || campo === "esocialUrl" ? "field financeiro-descricao" : "field"} key={campo}><span>{label}</span><input type={tipo} step={tipo === "number" ? "0.01" : undefined} value={cadastro[campo] ?? ""} onChange={(e) => setCadastro({ ...cadastro, [campo]: e.target.value })} /></label>)}
-      <label className="field"><span>Filial</span><select value={cadastro.filialId || ""} onChange={(e) => setCadastro({ ...cadastro, filialId: e.target.value })}><option value="">Sem filial</option>{filiais.map((item) => <option key={item.id} value={item.id}>{item.nome || "Filial sem nome"}</option>)}</select></label>
-      <label className="folha-checkbox cadastro-checkbox"><input type="checkbox" checked={Boolean(cadastro.desconsiderarIntervalo)} onChange={(e) => setCadastro({ ...cadastro, desconsiderarIntervalo: e.target.checked })} /><span>Desconsiderar marcações de intervalo</span></label>
-      {cadastro.desconsiderarIntervalo && <label className="field"><span>Intervalo previsto (minutos)</span><input type="number" min="0" step="1" value={cadastro.intervaloPrevistoMin ?? "60"} onChange={(e) => setCadastro({ ...cadastro, intervaloPrevistoMin: e.target.value })} /></label>}
-      <label className="field financeiro-linha-inteira"><span>Observações</span><textarea value={cadastro.observacoes || ""} onChange={(e) => setCadastro({ ...cadastro, observacoes: e.target.value })} /></label>
-      <p className="cadastro-ajuda financeiro-linha-inteira">Todos os campos são opcionais. Quando o intervalo for desconsiderado, o ponto pedirá apenas entrada e saída e descontará o intervalo previsto automaticamente.</p>
-      <button className="btn btn-primary" disabled={ocupado || !funcionarioId}>Salvar cadastro</button>
-    </form>}
+    {aba === "cadastro" && <FichaFuncionario key={funcionarioId} cadastro={cadastro} filiais={filiais} ocupado={ocupado||!funcionarioId} alterado={cadastroAlterado} onChange={editarCadastro} onSalvar={salvarCadastro} onJornada={abrirJornada}/>}
 
     {aba === "filiais" && <section className="admin-section"><form className="card financeiro-form" onSubmit={salvarFilial}>{[["nome","Nome da filial","text"],["cnpj","CNPJ","text"],["telefone","Telefone","tel"],["endereco","Endereço","text"],["cidade","Cidade","text"],["estado","Estado","text"],["cep","CEP","text"]].map(([campo,label,tipo]) => <label className="field" key={campo}><span>{label}</span><input type={tipo} value={filial[campo]} onChange={(e) => setFilial({ ...filial, [campo]: e.target.value })} /></label>)}<button className="btn btn-primary" disabled={ocupado}>Cadastrar filial</button></form><div className="financeiro-lista">{filiais.map((item) => <article className="card financeiro-item" key={item.id}><div><strong>{item.nome || "Filial sem nome"}</strong><span>{[item.cidade, item.estado, item.cnpj].filter(Boolean).join(" · ") || "Cadastro sem detalhes"}</span></div></article>)}</div></section>}
 

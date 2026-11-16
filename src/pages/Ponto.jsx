@@ -1,3 +1,4 @@
+import { cadastroPontoSelecionado } from '../utils/cadastroPonto';
 import { jornadaNaData, cargaNaData } from '../../functions/jornada.mjs';
 import PontoAcompanhamento from '../components/PontoAcompanhamento';
 import AvatarPerfil from '../components/AvatarPerfil';
@@ -22,7 +23,7 @@ import {
   carregarDiaPorData,
   getProximaAcao,
 } from "../services/ponto";
-import { getDoc, onSnapshot, query, where, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
+import { onSnapshot, query, where, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import { db } from "../services/firebase";
 import BottomNav from "../components/BottomNav";
 import PontoResumo from "../components/PontoResumo";
@@ -237,7 +238,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   const podeRegistrar = podeAcessarPonto && normalizeRole(user?.role) === 'funcionario';
   const [funcionariosPonto, setFuncionariosPonto] = useState([]);
   const [funcionarioConsulta, setFuncionarioConsulta] = useState('');
-  const [funcionarioNome, setFuncionarioNome] = useState(null);
+
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erroLogin, setErroLogin] = useState("");
@@ -248,19 +249,19 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   const [mensagem, setMensagem] = useState("");
   const [ajusteLocalizacao,setAjusteLocalizacao]=useState(null);
   const [loading, setLoading] = useState(false);
-  const [escala, setEscala] = useState(null);
+
   const [diaSelecionadoSemana, setDiaSelecionadoSemana] = useState(null);
   const [logDiaSelecionado, setLogDiaSelecionado] = useState(null);
   const [loadingLogDia, setLoadingLogDia] = useState(false);
   const [carregandoDia, setCarregandoDia] = useState(true), [erroDia,setErroDia] = useState('');
   const [tickTempoReal, setTickTempoReal] = useState(0);
   const [validandoLocalizacao, setValidandoLocalizacao] = useState(false);
-  const [jornadas, setJornadas] = useState([]);
-  const [cargaSegSexMin, setCargaSegSexMin] = useState(480);
-  const [cargaSabadoMin, setCargaSabadoMin] = useState(0);
-  const [bancoHorasInicio, setBancoHorasInicio] = useState("");
-  const [desconsiderarIntervalo, setDesconsiderarIntervalo] = useState(false);
-  const [intervaloPrevistoMin, setIntervaloPrevistoMin] = useState(60);
+
+
+
+
+
+
   const [tarefasPendentes, setTarefasPendentes] = useState([]);
   const [avulsasConcluidasHoje, setAvulsasConcluidasHoje] = useState([]);
   const [loadingTarefas, setLoadingTarefas] = useState(true);
@@ -274,6 +275,11 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
 
   const funcionarioId = !podeAcessarPonto ? '' : administrador ? funcionarioConsulta : user?.funcionarioId || '';
   const rotinaFuncionarioId=podeRegistrar?funcionarioId:'';
+  const [cadastroConsulta,setCadastroConsulta]=useState(null);
+  const chaveCadastro=funcionarioId?JSON.stringify([user?.uid,user?.grupoId||'',funcionarioId]):'';
+  const cadastroAtual=cadastroPontoSelecionado(cadastroConsulta,chaveCadastro);
+  const {escala,jornadas,cargaSegSexMin,cargaSabadoMin,bancoHorasInicio,desconsiderarIntervalo,intervaloPrevistoMin}=cadastroAtual;
+  const funcionarioNome=cadastroAtual.pronto?{id:funcionarioId,nome:cadastroAtual.nome,...cadastroAtual.perfil}:null;
   const usuarioSemLogin = !funcionarioId;
   const nomeExibicao = funcionarioNome?.id === funcionarioId ? funcionarioNome.nome : 'Funcionária';
   useEffect(() => {
@@ -293,7 +299,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   const dataHojeKey = dataOperacional();
 
   const cadastroResumo=useMemo(()=>({escala,cargaSegSexMin,cargaSabadoMin,desconsiderarIntervalo,intervaloPrevistoMin,jornadas}),[escala,cargaSegSexMin,cargaSabadoMin,desconsiderarIntervalo,intervaloPrevistoMin,jornadas]);
-  const {bancoHoras,horasPendentesAnterior,diasSemana,trabalhadoMin,erro:erroResumo,carregando:carregandoResumo}=useResumoPonto({funcionarioId,hoje:dataHojeKey,dia,jornadaCarregada:!carregandoDia&&!erroDia,funcionario:cadastroResumo,inicioContagem:bancoHorasInicio});
+  const {bancoHoras,horasPendentesAnterior,diasSemana,trabalhadoMin,erro:erroResumo,carregando:carregandoResumo}=useResumoPonto({funcionarioId,hoje:dataHojeKey,dia,jornadaCarregada:!carregandoDia&&!erroDia&&cadastroAtual.pronto,funcionario:cadastroResumo,inicioContagem:bancoHorasInicio});
   const resumoMes={metaMin:calcularCargaMensalPrevista(dataHojeKey.slice(0,7),cadastroResumo),trabalhadoMin};
 
   useEffect(() => {
@@ -306,34 +312,14 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   }, [funcionarioId, dataHojeKey]);
 
   useEffect(() => {
-    let ativo = true;
-    async function carregarEscala() {
-      if (!funcionarioId) return;
-      const ref = doc(db, "funcionarios", funcionarioId);
-      const snap = await getDoc(ref);
-      if (!ativo) return;
-
-      if (snap.exists()) {
-        const data = snap.data();
-        setFuncionarioNome({ id: funcionarioId, nome: data.nome || 'Funcionária', uid:data.fotoPerfilUid,temFotoPerfil:data.temFotoPerfil,fotoPerfilVersao:data.fotoPerfilVersao });
-        setJornadas(data.jornadas || []);
-        setEscala(data.escala || null);
-
-        const cargaSegSex = Number(data?.cargaSegSexMin);
-        const cargaSabado = Number(data?.cargaSabadoMin);
-
-        setBancoHorasInicio(data?.bancoHorasInicio || "");
-        setDesconsiderarIntervalo(Boolean(data?.desconsiderarIntervalo));
-        setIntervaloPrevistoMin(Number.isFinite(Number(data?.intervaloPrevistoMin)) ? Number(data.intervaloPrevistoMin) : 60);
-
-        if (Number.isFinite(cargaSegSex)) setCargaSegSexMin(cargaSegSex);
-        if (Number.isFinite(cargaSabado)) setCargaSabadoMin(cargaSabado);
-      }
-    }
-
-    if (funcionarioId) carregarEscala().catch(() => { if (ativo) setMensagem('Não foi possível carregar o cadastro da funcionária.'); });
-    return () => { ativo = false; };
-  }, [funcionarioId]);
+    if(!funcionarioId)return;
+    let ativo=true;
+    const parar=onSnapshot(doc(db,'funcionarios',funcionarioId),snap=>{
+      if(!ativo)return;
+      setCadastroConsulta(snap.exists()?{chave:chaveCadastro,dados:snap.data()}:{chave:chaveCadastro,erro:'Cadastro do funcionário não encontrado.'});
+    },()=>{if(ativo)setCadastroConsulta({chave:chaveCadastro,erro:'Não foi possível carregar a escala deste funcionário.'});});
+    return()=>{ativo=false;parar();};
+  },[funcionarioId,chaveCadastro]);
 
 
 
@@ -733,7 +719,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
     );
   }
 
-  if(administrador)return <PontoAcompanhamento escala={jornadaNaData(cadastroResumo, dataHojeKey).escala} user={user} onNavigate={onNavigate} funcionarios={funcionariosPonto} funcionarioId={funcionarioId} selecionar={setFuncionarioConsulta} nome={nomeExibicao} hoje={dataHojeKey} dia={dia} diasSemana={diasSemana} bancoHoras={bancoHoras} horasHoje={horasTrabalhadasMin} horasSemana={horasSemanaMin} horasMes={trabalhadoMin-(Number(dia?.totalMin)||0)+horasTrabalhadasMin} carregando={carregandoDia||carregandoResumo||Boolean(funcionarioId&&funcionarioNome?.id!==funcionarioId)} erro={erroDia||erroResumo||mensagem}/>;
+  if(administrador)return <PontoAcompanhamento escala={jornadaNaData(cadastroResumo, dataHojeKey).escala} user={user} onNavigate={onNavigate} funcionarios={funcionariosPonto} funcionarioId={funcionarioId} selecionar={setFuncionarioConsulta} nome={nomeExibicao} hoje={dataHojeKey} dia={dia} diasSemana={diasSemana} bancoHoras={bancoHoras} horasHoje={horasTrabalhadasMin} horasSemana={horasSemanaMin} horasMes={trabalhadoMin-(Number(dia?.totalMin)||0)+horasTrabalhadasMin} carregando={carregandoDia||carregandoResumo||Boolean(funcionarioId&&!cadastroAtual.pronto&&!cadastroAtual.erro)} erro={erroDia||erroResumo||cadastroAtual.erro||mensagem}/>;
 
   return (
     <div className="page-bg page-ponto">
