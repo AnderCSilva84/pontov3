@@ -19,3 +19,7 @@ APK debug preparado separadamente para demo-ap1303. Atualização do aparelho de
 Titular confirmou: Tudo salvo; pode atualizar o teste. Instalação com adb install -r retornou Success no aparelho já autorizado; nenhum comando de desinstalar ou limpar dados. Stamp aponta demo-ap1303/emuladores/127.0.0.1. Portas8877/9098/5007 reencaminhadas por USB e atividade do pacote debug aberta. Conferência lista os dois pacotes br.dev.acstech.ap1303 e br.dev.acstech.ap1303.dev. Isso confirma atualização local e preservação da instalação Play, não certifica sozinho sessão/datas persistidas.
 
 Solicitado ao titular testar nascimento e admissão com ano digitado, salvar e reabrir. Aceite funcional dessas datas segue pendente. A atualização é instalação local de desenvolvimento, sem distribuição na Play, deploy ou cobrança.
+
+## Aceite físico confirmado
+
+Em16/11, o titular respondeu: Sim, funcionou e manteve as datas. Escolha direta do ano, salvamento e persistência ao reabrir de Nascimento/Admissão aprovados por relato no Android debug com Firebase local. Checkbox correspondente da #16 concluído. As pendências anteriores deste roteiro ficam superadas por esta confirmação; demais fluxos e edição publicada permanecem fora deste aceite. Nenhuma publicação ou alteração remota executada nesta confirmação.
