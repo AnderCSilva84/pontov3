@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Icon } from './ui';
 
 const etapas = ['Dados pessoais', 'Contrato', 'Endereço e contato', 'Revisão'];
@@ -10,11 +10,18 @@ const campos = [
 
 export default function FichaFuncionario({ cadastro, filiais, ocupado, alterado, onChange, onSalvar, onJornada }) {
   const [etapa, setEtapa] = useState(0), [salvo, setSalvo] = useState(false);
+  const titulo = useRef(null), etapaAnterior = useRef(etapa);
+  useEffect(() => {
+    if (etapaAnterior.current === etapa) return;
+    etapaAnterior.current = etapa;
+    titulo.current?.focus({ preventScroll: true });
+    titulo.current?.scrollIntoView({ block: 'start' });
+  }, [etapa]);
   const mudar = (campo, valor) => { setSalvo(false); onChange({ ...cadastro, [campo]: valor }); };
   function avancar(e) { e.preventDefault(); setEtapa(n => Math.min(n + 1, 3)); }
   async function salvar(e) { e.preventDefault(); setSalvo(false); if (await onSalvar()) setSalvo(true); }
   return <section className="card ficha-funcionario">
-    <header><span className="ficha-etiqueta">Cadastro do funcionário</span><h2>{etapas[etapa]}</h2><p>Etapa {etapa + 1} de 4 · depois configure a jornada e os locais.</p></header>
+    <header><span className="ficha-etiqueta">Cadastro do funcionário</span><h2 ref={titulo} tabIndex={-1}>{etapas[etapa]}</h2><p>Etapa {etapa + 1} de 4 · depois configure a jornada e os locais.</p></header>
     <ol className="ficha-etapas" aria-label="Etapas do cadastro">{etapas.map((nome, i) => <li key={nome}><button type="button" disabled={ocupado || i > etapa} aria-current={i === etapa ? 'step' : undefined} onClick={() => setEtapa(i)}><span>{i + 1}</span>{nome}</button></li>)}</ol>
     <form onSubmit={etapa === 3 ? salvar : avancar}>
       {etapa < 3 ? <div className="ficha-campos">{campos[etapa].map(([campo, label, tipo = 'text']) => <label className="field" key={campo}><span>{label}</span><input disabled={ocupado} type={tipo} min={tipo === 'number' ? '0' : undefined} step={tipo === 'number' ? '0.01' : undefined} value={cadastro[campo] ?? ''} onChange={e => mudar(campo, e.target.value)}/></label>)}
