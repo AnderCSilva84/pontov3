@@ -1,6 +1,7 @@
 import catalogo from '../../functions/assinaturas-planos.json';
 import { Icon } from './ui';
 import { ofertaMensalPlay } from '../utils/playBilling';
+import PlanoIcone from './PlanoIcone';
 
 const moeda = valor => (valor / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const descricoes = { free: 'Para começar com o essencial', prata: 'Para organizar uma equipe pequena', ouro: 'Mais espaço e importação fiscal', diamante: 'Para equipes com até 50 funcionários' };
@@ -10,7 +11,7 @@ export default function PlanosCatalogo({ android = false, loja, planoAtual }) {
     const oferta = android && ofertaMensalPlay(loja, `ta_no_ponto_${id}`);
     const recursos = [[true, 'Ponto e jornada'], [plano.compartilhamento, 'Compartilhamento'], [plano.escritorioContabil, 'Escritório contábil'], [plano.importacaoQr, 'Importação fiscal por QR Code']];
     return <article className={`card planos-cartao planos-${id}${planoAtual === id ? ' planos-atual' : ''}`} key={id} aria-labelledby={`plano-${id}`}>
-      <div className="planos-cartao-topo"><h2 id={`plano-${id}`}>{plano.nome}</h2>{planoAtual === id && <span className="planos-selo">Seu plano</span>}</div>
+      <div className="planos-cartao-topo"><h2 id={`plano-${id}`}><PlanoIcone plano={id}/><span>{plano.nome}</span></h2>{planoAtual === id && <span className="planos-selo">Seu plano</span>}</div>
       <p className="planos-descricao">{descricoes[id]}</p>
       <p className={`planos-preco${android && id !== 'free' && !oferta ? ' planos-preco-indisponivel' : ''}`}>{id === 'free' ? 'Grátis' : android ? oferta?.preco || 'Indisponível na loja' : moeda(plano.precoCentavos)}<span>{id === 'free' ? 'Sem mensalidade' : 'por mês · por grupo'}</span></p>
       <p className="planos-capacidade"><Icon name="users" /><span>Até <strong>{plano.funcionarios} funcionários</strong></span></p>

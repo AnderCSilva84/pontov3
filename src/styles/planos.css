@@ -1,4 +1,5 @@
 .planos-shell{display:grid;gap:24px;padding-bottom:32px}
+.planos-cartao-topo h2{display:flex;align-items:center;gap:10px;min-width:0}.plano-icone{display:inline-flex;align-items:center;justify-content:center;flex:0 0 38px;width:38px;height:38px;border-radius:12px;color:var(--plano-cor)}.plano-icone svg{width:25px;height:25px}.plano-icone-free{background:#f1f5f9;color:#475569}.plano-icone-prata{background:linear-gradient(135deg,#f1f5f9,#dce4ec);color:#526579}.plano-icone-ouro{background:linear-gradient(135deg,#fff8db,#f9e3a4);color:#946200}.plano-icone-diamante{background:linear-gradient(135deg,#e0f2fe,#dbe4ff);color:#2452a1}
 .planos-introducao{display:grid;gap:12px}.planos-introducao p{margin:0;max-width:76ch;line-height:1.65}
 .planos-eyebrow{font-size:.75rem;font-weight:750;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
 .planos-aviso{border-left:3px solid var(--accent);padding:10px 14px;background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:.9rem}

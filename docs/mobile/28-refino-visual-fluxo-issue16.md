@@ -1,5 +1,13 @@
 # Refino visual e fluxo — #16, 16/11/2026
 
+## Ícones dos planos e retorno sobre a prévia
+
+Titular solicitou ícones para Grátis/Prata/Ouro/Diamante e informou “No mais, a princípio é isso aí”. Criado PlanoIcone.jsx com SVGs locais de presente, medalha, coroa e diamante. Cores por plano e fundo leve; nomes permanecem textuais e ícones decorativos com aria-hidden para evitar repetição pelo leitor de tela. Sem dependência de imagens remotas, alteração de preços/cotas ou compra.
+
+Prévia fictícia foi aberta no Chrome: Planos/terminal em larguras320/390, terminal/Planos/histórico/PDF em1280, histórico mobile e controles de Compras320/390. Carregar mais no histórico mostrou5→10 e indicou2restantes na massa de12. Compras foi uma montagem dos controles, não a página completa. Algumas capturas iniciais não incluíam App.css/nav/compras; corrigida a montagem e build da prévia aprovado, porém a tentativa de recarregar para reinspeção final foi interrompida pela ferramenta por incerteza da URL. Não declarar QA visual final de todos os estilos concluído. PDF foi documento fictício em iframe web; Android/leitor externo não foi validado nessa prévia. Evidências qa16-*.png em output, fora do Git.
+
+Aceite inicial do titular não fecha os itens parciais de cadastro/escala/feedback, nem publicação/homologação física. Ícones implementados localmente e aguardam publicação. Sem novo deploy ou AAB.
+
 Retomada do WIP preservado em5f50ca7, sem reverter os arquivos. Decisão explícita do titular: **Free no aparelho do titular; funcionário registra no próprio celular nos planos pagos**. A frase anterior da issue não altera essa regra comercial.
 
 ## Implementado localmente
