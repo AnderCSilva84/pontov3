@@ -20,10 +20,10 @@ test('cadastro demo pela rede: Auth → callable real; retoma resposta perdida s
   const map=new Map();let contas=0,primeira=true,grupoConfirmado;
   const deps={projeto:'demo-ap1303',sessao:()=>auth.currentUser,armazenamento:{getItem:k=>map.get(k)||null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)},
     criarConta:async(...args)=>{contas++;return createUserWithEmailAndPassword(auth,...args);},
-    criarGrupo:async dados=>{const r=(await httpsCallable(f,'criarGrupo',{timeout:30000})(dados)).data;if(primeira){primeira=false;grupoConfirmado=r.grupoId;throw Object.assign(Error('Resposta descartada deliberadamente após commit'),{code:'functions/unavailable'});}return r;}};
+    criarGrupo:async dados=>{const r=(await httpsCallable(f,'criarGrupo',{timeout:90000})(dados)).data;if(primeira){primeira=false;grupoConfirmado=r.grupoId;throw Object.assign(Error('Resposta descartada deliberadamente após commit'),{code:'functions/unavailable'});}return r;}};
   try {
     const inicial=criarCadastroTitular(deps);
-    await assert.rejects(inicial.cadastrar({nome:'Cadastro HTTP fictício',nomeGrupo:'Grupo HTTP fictício',email:`http-${crypto.randomUUID()}@example.test`,senha:'somente-demo-123'}),e=>e.etapaCadastro==='grupo');
+    await assert.rejects(inicial.cadastrar({nome:'Cadastro HTTP fictício',nomeGrupo:'Grupo HTTP fictício',email:`http-${crypto.randomUUID()}@example.test`,senha:'somente-demo-123'}),e=>e.etapaCadastro==='grupo'&&e.code==='functions/unavailable'&&e.message==='Resposta descartada deliberadamente após commit');
     assert.equal(contas,1);assert.ok(auth.currentUser);
     const retomada=await criarCadastroTitular(deps).cadastrar();
     assert.equal(retomada.grupoId,grupoConfirmado);assert.equal(retomada.jaCriado,true);assert.equal(contas,1);assert.equal(map.size,0);

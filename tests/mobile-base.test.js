@@ -1,11 +1,32 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync, mkdtempSync, writeFileSync, unlinkSync, rmdirSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import process from 'node:process';
+import {join} from 'node:path';
+import {loadEnv} from 'vite';
 import {runInNewContext} from 'node:vm';
 import {Capacitor} from '@capacitor/core';
 import {resolverAmbiente,prefixosCliente} from '../src/utils/ambiente.js';
 import {recursosWeb} from '../src/services/plataforma.js';
 import {conectarCicloMobile} from '../src/services/cicloMobile.js';
+
+test('sobreposição USB vazia impede Vite de reintroduzir flag de emuladores do projeto dedicado',()=>{
+ const pasta=mkdtempSync(join(tmpdir(),'ap1303-usb-')),arquivo=join(pasta,'.env.mobile.local');
+ const chaves=['VITE_TEST_FIREBASE_EMULADORES','VITE_AP1303_DESTINO','VITE_EMULATOR_HOST'];
+ const antes=Object.fromEntries(chaves.map(k=>[k,process.env[k]]));
+ try {
+  writeFileSync(arquivo,'VITE_TEST_FIREBASE_EMULADORES=true\n');
+  delete process.env.VITE_TEST_FIREBASE_EMULADORES;
+  assert.equal(loadEnv('mobile',pasta,'VITE_').VITE_TEST_FIREBASE_EMULADORES,'true');
+  Object.assign(process.env,{VITE_TEST_FIREBASE_EMULADORES:'',VITE_AP1303_DESTINO:'emuladores',VITE_EMULATOR_HOST:'127.0.0.1'});
+  const ambiente=resolverAmbiente(loadEnv('mobile',pasta,'VITE_'),'mobile');
+  assert.equal(ambiente.destino,'emuladores');assert.equal(ambiente.config.projectId,'demo-ap1303');assert.equal(ambiente.host,'127.0.0.1');assert.equal(ambiente.emuladores,true);
+ } finally {
+  for(const k of chaves)if(antes[k]===undefined)delete process.env[k];else process.env[k]=antes[k];
+  unlinkSync(arquivo);rmdirSync(pasta);
+ }
+});
 
 test('build mobile limita variáveis públicas aos prefixos do destino; PWA conserva VITE_',()=>{
  const mobile=prefixosCliente('mobile');

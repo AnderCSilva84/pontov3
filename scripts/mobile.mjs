@@ -10,8 +10,10 @@ const node = process.platform === 'win32' ? 'node_modules/node/bin/node.exe' : '
 const [acao,plataforma] = process.argv.slice(2);
 const env = {...loadEnv('mobile',process.cwd(),'VITE_'),...Object.fromEntries(Object.entries(process.env).filter(([k])=>k.startsWith('VITE_')))};
 if(process.argv.includes('--usb')) {
-  delete env.VITE_TEST_FIREBASE_EMULADORES;
-  delete process.env.VITE_TEST_FIREBASE_EMULADORES;
+  // Valor vazio explícito impede loadEnv do processo Vite de reintroduzir a
+  // flag do projeto dedicado via .env.mobile.local depois desta resolução.
+  env.VITE_TEST_FIREBASE_EMULADORES='';
+  process.env.VITE_TEST_FIREBASE_EMULADORES='';
   Object.assign(env,{VITE_AP1303_DESTINO:'emuladores',VITE_EMULATOR_HOST:'127.0.0.1'});
   Object.assign(process.env,{VITE_AP1303_DESTINO:'emuladores',VITE_EMULATOR_HOST:'127.0.0.1'});
 }
