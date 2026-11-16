@@ -17,13 +17,25 @@ function validarCampos(dados, campos) {
 }
 async function operarEscritorio(raiz, request) {
   const uid = request.auth?.uid, d = request.data || {};
-  if (!['cadastro','filial','documento','excluirDocumento'].includes(d.operacao) || typeof d.id !== 'string' || !/^[\w-]{1,128}$/.test(d.id)
+  if (!['cadastro','cargo','filial','documento','excluirDocumento'].includes(d.operacao) || typeof d.id !== 'string' || !/^[\w-]{1,128}$/.test(d.id)
     || Object.keys(d).some(k => !['operacao','id','dados'].includes(k))) falha('invalid-argument', 'Operação do Escritório inválida.');
   const db = await bancoDoUsuario(raiz, uid);
   return db.runTransaction(async tx => {
     await exigirRecurso(tx, db, uid, 'escritorioContabil');
     const perfil = (await tx.get(db.doc(`users/${uid}`))).data();
     if (perfil?.role !== 'admin' || perfil.ativo === false) falha('permission-denied', 'Acesso restrito ao administrador.');
+    if (d.operacao === 'cargo') {
+      const dados = validarCampos(d.dados, ['nome']);
+      const nome = dados.nome?.normalize('NFC').trim().replace(/\s+/g, ' ');
+      if (!nome || nome.length > 80 || /[\u0000-\u001f\u007f]/.test(nome)) falha('invalid-argument', 'Informe um cargo com até 80 caracteres.');
+      const normalizar = n => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const chave = normalizar(nome), padrao = ['Babá','Diarista','Doméstica'].find(n => normalizar(n) === chave);
+      if (padrao) return { id: `padrao_${chave}`, nome: padrao, jaCriado: true };
+      const id = createHash('sha256').update(chave).digest('hex'), ref = db.doc(`cargos/${id}`), anterior = await tx.get(ref);
+      if (anterior.exists) return { id, nome: anterior.data().nome, jaCriado: true };
+      tx.create(ref, { nome, criadoPor: uid, criadoEm: FieldValue.serverTimestamp() });
+      return { id, nome, jaCriado: false };
+    }
     const colecao = d.operacao === 'cadastro' ? 'funcionarios' : d.operacao === 'filial' ? 'filiais' : 'documentosTrabalhistas';
     const ref = db.doc(`${colecao}/${d.id}`), anterior = await tx.get(ref), agora = FieldValue.serverTimestamp();
     const operacaoRef = ['filial','documento'].includes(d.operacao) ? db.doc(`escritorioOperacoes/${d.operacao}_${d.id}`) : null;

@@ -66,6 +66,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
   const [conferido, setConferido] = useState(false);
   const [financeiroCarregado, setFinanceiroCarregado] = useState(false);
   const [cadastro, setCadastro] = useState(cadastroInicial);
+  const [cargos, setCargos] = useState([]);
   const [cadastroAlterado,setCadastroAlterado]=useState(false);
   const cadastroEmEdicao=useRef(false), cadastroCarregado=useRef("");
   function editarCadastro(valor){cadastroEmEdicao.current=true;setCadastroAlterado(true);setCadastro(valor);}
@@ -119,10 +120,11 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
       }
     }, () => setErro("Não foi possível carregar os funcionários."));
     const sairFiliais = onSnapshot(collection(db, "filiais"), (snap) => setFiliais(snap.docs.map((item) => ({ id: item.id, ...item.data() })).sort((a, b) => String(a.nome || "").localeCompare(String(b.nome || "")))));
+    const sairCargos = onSnapshot(collection(db, 'cargos'), snap => setCargos(snap.docs.map(d => ({ id:d.id, ...d.data() }))), () => setErro('Não foi possível carregar os cargos da empresa. Reabra o Escritório.'));
     const sairFinanceiro = observarLancamentosFinanceiros(itens => { setLancamentos(itens); setFinanceiroCarregado(true); }, () => { setFinanceiroCarregado(false); setErro("Não foi possível carregar pagamentos. Confira o transporte antes de fechar."); });
     const sairFolhas = onSnapshot(collection(db, "folhasPagamento"), (snap) => setFolhas(snap.docs.map((item) => ({ id: item.id, ...item.data() })).sort((a, b) => String(b.competencia).localeCompare(String(a.competencia)))));
     const sairDocumentos = onSnapshot(collection(db, "documentosTrabalhistas"), (snap) => setDocumentos(snap.docs.map((item) => ({ id: item.id, ...item.data() }))));
-    return () => { sairFuncionarios(); sairFiliais(); sairFinanceiro(); sairFolhas(); sairDocumentos(); };
+    return () => { sairFuncionarios(); sairFiliais(); sairCargos(); sairFinanceiro(); sairFolhas(); sairDocumentos(); };
   }, [admin, user.uid, user.grupoId]);
   useEffect(() => {
     if (!funcionario) return;
@@ -201,6 +203,14 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
       await operarEscritorio('cadastro', funcionarioId, { ...Object.fromEntries(Object.keys(cadastroInicial()).map(k => [k, cadastro[k] ?? cadastroInicial()[k]])), salarioBase: numero(cadastro.salarioBase), intervaloPrevistoMin: numero(cadastro.intervaloPrevistoMin) });
       cadastroEmEdicao.current=false;setCadastroAlterado(false);
     }, "Não foi possível salvar o cadastro.");
+  }
+  async function criarCargo(nome) {
+    let escolhido;
+    const ok = await executar(async () => {
+      const r = await operarEscritorio('cargo', crypto.randomUUID(), { nome });
+      escolhido = r.nome;
+    }, 'Não foi possível cadastrar o cargo.');
+    return ok ? escolhido : null;
   }
   function novoFuncionario() {
     if ((alterada || cadastroEmEdicao.current) && !window.confirm("Há alterações não salvas. Deseja continuar sem salvar?")) return;
@@ -305,7 +315,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
     {aba === "pagamentos" && <section className="admin-section"><div className="pagamento-atalhos"><button type="button" className={pagamento.tipo === "transporte" ? "active" : ""} onClick={() => setPagamento({ ...pagamento, tipo: "transporte", valor: "" })}><strong>Transporte semanal</strong><span>Informe o período da semana</span></button><button type="button" className={pagamento.tipo === "vale" ? "active" : ""} onClick={() => setPagamento({ ...pagamento, tipo: "vale", valor: "" })}><strong>Vale / adiantamento</strong><span>Pagamento quando solicitado</span></button><button type="button" className={pagamento.tipo === "salario" ? "active" : ""} onClick={() => setPagamento({ ...pagamento, tipo: "salario", valor: funcionario?.salarioBase || "" })}><strong>Salário avulso</strong><span>Fora do fechamento da folha</span></button></div><form className="card financeiro-form" onSubmit={salvarPagamento}><label className="field"><span>Tipo</span><select value={pagamento.tipo} onChange={(e) => { setPagamento({ ...pagamento, tipo: e.target.value, chaveOperacao: crypto.randomUUID(), quantidadeParcelas:1, primeiraCompetencia:mesAtual(), intervaloMeses:1 }); setEspecial(especialInicial(funcionario, pagamento.competenciaMes)); setConferido(false); }}>{Object.entries(TIPOS).map(([id,label]) => <option key={id} value={id}>{label}</option>)}</select></label><>{pagamentoEspecial && <CalculoPagamentoEspecial tipo={pagamento.tipo} dados={especial} onChange={editarEspecial} calculo={calculoEspecial} erro={erroEspecial} />}{!pagamentoEspecial && <><label className="field"><span>Valor</span><input type="number" step="0.01" value={pagamento.valor} onChange={(e) => setPagamento({ ...pagamento, valor: e.target.value })} /></label>{!pagamentoAdiantamento&&<label className="field"><span>Descontos</span><input type="number" step="0.01" value={pagamento.descontos} onChange={(e) => setPagamento({ ...pagamento, descontos: e.target.value })} /></label>}</>}</>{pagamentoAdiantamento&&<ParcelamentoCampos pagamento={pagamento} onChange={setPagamento}/>}<label className="field"><span>Data do pagamento</span><input type="date" value={pagamento.dataPagamento} onChange={(e) => setPagamento({ ...pagamento, dataPagamento: e.target.value })} /></label>{pagamento.tipo === "transporte" ? <><label className="field"><span>Início da semana</span><input type="date" value={pagamento.periodoInicio} onChange={(e) => setPagamento({ ...pagamento, periodoInicio: e.target.value })} /></label><label className="field"><span>Fim da semana</span><input type="date" value={pagamento.periodoFim} onChange={(e) => setPagamento({ ...pagamento, periodoFim: e.target.value })} /></label></> : null}<label className="field"><span>Mês de referência</span><input type="month" required value={pagamento.competenciaMes} onChange={(e) => { setPagamento({ ...pagamento, competenciaMes: e.target.value }); setConferido(false); }} /></label><label className="field financeiro-descricao"><span>Observação / motivo</span><input required={pagamentoAdiantamento} maxLength={300} value={pagamento.descricao} onChange={(e) => setPagamento({ ...pagamento, descricao: e.target.value })} /></label><>{pagamentoEspecial && <label className="folha-checkbox financeiro-descricao"><input type="checkbox" required checked={conferido} onChange={e => setConferido(e.target.checked)} /><span>Conferi as verbas, períodos e retenções no eSocial e confirmo este pagamento.</span></label>}<button className="btn btn-success" disabled={ocupado || pagamentoEspecial && (!calculoEspecial || !conferido)}>{pagamentoAdiantamento?'Salvar adiantamento e programar descontos':'Salvar pagamento e arquivar recibo'}</button></></form></section>}
 
     {aba==='pagamentos'&&<PlanosAdiantamentos registros={lancamentos.filter(l=>l.funcionarioId===funcionarioId&&l.parcelamento?.versao===1)} ocupado={ocupado} cancelar={d=>executar(()=>cancelarParcelasAdiantamento(d),'Não foi possível cancelar as parcelas.')}/>}
-    {aba === "cadastro" && <FichaFuncionario key={funcionarioId} cadastro={cadastro} filiais={filiais} ocupado={ocupado||!funcionarioId} alterado={cadastroAlterado} onChange={editarCadastro} onSalvar={salvarCadastro} onJornada={abrirJornada}/>}
+    {aba === "cadastro" && <FichaFuncionario key={funcionarioId} cadastro={cadastro} filiais={filiais} cargos={cargos} onCriarCargo={criarCargo} ocupado={ocupado||!funcionarioId} alterado={cadastroAlterado} onChange={editarCadastro} onSalvar={salvarCadastro} onJornada={abrirJornada}/>}
 
     {aba === "filiais" && <section className="admin-section"><form className="card financeiro-form" onSubmit={salvarFilial}>{[["nome","Nome da filial","text"],["cnpj","CNPJ","text"],["telefone","Telefone","tel"],["endereco","Endereço","text"],["cidade","Cidade","text"],["estado","Estado","text"],["cep","CEP","text"]].map(([campo,label,tipo]) => <label className="field" key={campo}><span>{label}</span><input type={tipo} value={filial[campo]} onChange={(e) => setFilial({ ...filial, [campo]: e.target.value })} /></label>)}<button className="btn btn-primary" disabled={ocupado}>Cadastrar filial</button></form><div className="financeiro-lista">{filiais.map((item) => <article className="card financeiro-item" key={item.id}><div><strong>{item.nome || "Filial sem nome"}</strong><span>{[item.cidade, item.estado, item.cnpj].filter(Boolean).join(" · ") || "Cadastro sem detalhes"}</span></div></article>)}</div></section>}
 

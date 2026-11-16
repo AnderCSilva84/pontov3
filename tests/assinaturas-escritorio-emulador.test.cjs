@@ -34,6 +34,7 @@ test('Escritório: plano, perfil, regras e preservação do histórico', { skip:
     const f = await fixture('free');
     const operacoes = [
       () => f.op('cadastro', 'f', { salarioBase: 3000 }),
+      () => f.op('cargo', 'novo', { nome: 'Cuidadora' }),
       () => f.op('filial', 'nova', { nome: 'Filial fictícia' }),
       () => f.op('documento', 'novo', { titulo: 'Teste', tipo: 'contrato', url: 'https://example.test/t.pdf', mesReferencia: '2026-11', funcionarioId: 'f' }),
       () => f.op('excluirDocumento', 'antigo'),
@@ -54,6 +55,18 @@ test('Escritório: plano, perfil, regras e preservação do histórico', { skip:
   });
   for (const plano of ['prata','ouro','diamante']) await t.test(`${plano} permite operações via servidor, sem abrir escrita direta`, async () => {
     const f = await fixture(plano);
+    const cargo = await f.op('cargo', 'primeira', { nome: '  Cuidadora   Infantil ' });
+    const repetido = await f.op('cargo', 'segunda', { nome: 'cuidadora infantil' });
+    assert.equal(repetido.id, cargo.id); assert.equal(repetido.jaCriado, true); assert.equal(repetido.nome, 'Cuidadora Infantil');
+    assert.equal((await f.db.collection('cargos').get()).size, 1);
+    assert.equal((await f.op('cargo', 'padrao', { nome: 'baba' })).nome, 'Babá');
+    assert.equal((await f.db.collection('cargos').get()).size, 1);
+    await assert.rejects(f.op('cargo', 'invalido', { nome: '' }), { code: 'invalid-argument' });
+    await assert.rejects(f.op('cargo', 'invalido', { nome: 'x'.repeat(81) }), { code: 'invalid-argument' });
+    await assert.rejects(f.op('cargo', 'invalido', { nome: 'Teste', grupoId: 'outro' }), { code: 'invalid-argument' });
+    assert.equal((await getDocs(collection(client, 'grupos', f.grupoId, 'cargos'))).size, 1);
+    await assert.rejects(setDoc(doc(client, 'grupos', f.grupoId, 'cargos', 'direto'), { nome: 'Forjado' }), /permission/i);
+    await assert.rejects(getDocs(collection(client, 'grupos', 'outro', 'cargos')), /permission/i);
     await f.op('cadastro', 'f', { salarioBase: 3000 });
     await assert.rejects(f.op('cadastro', 'f', { ativo: true }), { code: 'invalid-argument' });
     await f.op('filial', 'nova', { nome: 'Filial fictícia' });
@@ -72,6 +85,7 @@ test('Escritório: plano, perfil, regras e preservação do histórico', { skip:
   await t.test('expiração bloqueia operação nova e mantém consultas do histórico; grupo alheio continua isolado', async () => {
     const f = await fixture('prata');
     await f.assinatura.update({ validoAte: Date.now() - 1 });
+    await assert.rejects(f.op('cargo', 'expirado', { nome: 'Teste' }), { code: 'failed-precondition' });
     await assert.rejects(f.op('cadastro', 'f', { salarioBase: 1 }), { code: 'failed-precondition' });
     for (const colecao of ['financeiro','documentosTrabalhistas','folhasPagamento']) assert.equal((await getDocs(collection(client, 'grupos', f.grupoId, colecao))).size, 1);
     await assert.rejects(deleteDoc(doc(client, 'grupos', f.grupoId, 'documentosTrabalhistas', 'antigo')), /permission/i);
@@ -79,6 +93,7 @@ test('Escritório: plano, perfil, regras e preservação do histórico', { skip:
     await assert.rejects(getDoc(doc(client, 'grupos', 'outro', 'financeiro', 'historico-12345')), /permission/i);
     await f.assinatura.update({ validoAte: Date.now() + 600000 });
     await f.db.doc(`users/${uid}`).update({ role: 'funcionario' });
+    await assert.rejects(f.op('cargo', 'funcionario', { nome: 'Teste' }), { code: 'permission-denied' });
     await assert.rejects(f.op('cadastro', 'f', { salarioBase: 1 }), { code: 'permission-denied' });
     await f.db.doc(`users/${uid}`).update({ funcionarioId: 'f' });
     await f.assinatura.update({ validoAte: Date.now() - 1 });

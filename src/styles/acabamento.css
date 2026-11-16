@@ -1,4 +1,8 @@
 /* Acabamento comum PWA/Android. Sem fontes, imagens ou efeitos remotos. */
+.cargo-funcionario { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.cargo-funcionario > button { justify-self: start; }
+.cargo-novo { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-soft); }
+.cargo-novo small { font-size: .8rem; color: var(--text-muted); }
 :root .data-cadastro {
   min-width: 0;
   margin: 0;
