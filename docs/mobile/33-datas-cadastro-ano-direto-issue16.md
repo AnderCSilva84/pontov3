@@ -13,3 +13,9 @@ Data opcional permanece vazia. Ao iniciar uma data, os três campos passam a ser
 Lint e build mobile USB concluídos. Seis testes direcionados aprovados, zero falhas/ignorados: dois novos de datas e quatro de contexto/escala/programação. A primeira execução restrita de Node falhou antes de rodar os testes por EPERM; repetição fora da restrição executou e aprovou os seis casos. Não contabilizar a tentativa restrita como teste aprovado.
 
 APK debug preparado separadamente para demo-ap1303. Atualização do aparelho depende de o titular confirmar ausência de dados não salvos, pois instalar pode encerrar o processo e perder o rascunho. Preservar app Play e dados persistidos. Sem publicação, AAB, deploy ou cobrança. Aceite físico da nova escolha de ano permanece pendente até retorno do titular.
+
+## Atualização autorizada e instalada
+
+Titular confirmou: Tudo salvo; pode atualizar o teste. Instalação com adb install -r retornou Success no aparelho já autorizado; nenhum comando de desinstalar ou limpar dados. Stamp aponta demo-ap1303/emuladores/127.0.0.1. Portas8877/9098/5007 reencaminhadas por USB e atividade do pacote debug aberta. Conferência lista os dois pacotes br.dev.acstech.ap1303 e br.dev.acstech.ap1303.dev. Isso confirma atualização local e preservação da instalação Play, não certifica sozinho sessão/datas persistidas.
+
+Solicitado ao titular testar nascimento e admissão com ano digitado, salvar e reabrir. Aceite funcional dessas datas segue pendente. A atualização é instalação local de desenvolvimento, sem distribuição na Play, deploy ou cobrança.
