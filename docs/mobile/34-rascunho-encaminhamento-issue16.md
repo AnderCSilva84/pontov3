@@ -5,9 +5,9 @@ Continuação autorizada da #16, sem publicação. Android debug conectado aos e
 ## Casos físicos em sequência
 
 1. Na ficha de Ana fictícia, alterar cargo para RASCUNHO QA sem salvar; selecionar Bruno e cancelar o aviso. **Titular confirmou aviso e rascunho preservado no Android em16/11.**
-2. Selecionar Bruno novamente e confirmar descarte; voltar a Ana e conferir que o rascunho não foi salvo no cadastro de nenhuma pessoa. Não confundir cancelar navegação com persistência de rascunho após fechar o app.
-3. Na ficha de Bruno, salvar e usar Continuar para jornada e locais. Gestão deve abrir a área de ponto com Bruno selecionado, não a primeira pessoa da lista. Não salvar jornada ou local real durante esse teste de encaminhamento.
-4. Após instalar correções de guarda com ficha salva/descartada, repetir cancelamento pela navegação inferior e pelo Voltar do Android. Fechar um diálogo deve continuar fechando o diálogo sem abandonar a ficha.
+2. Selecionar Bruno novamente e confirmar descarte; voltar a Ana e conferir ausência do rascunho. **Titular confirmou descarte correto em16/11.** Não confundir cancelar navegação com persistência de rascunho após fechar o app.
+3. Na ficha de Bruno, salvar e usar Continuar para jornada e locais. **Titular confirmou Gestão aberta com Bruno selecionado em16/11.** Escolher a segunda pessoa evita aceitar um atalho que apenas selecionasse a primeira da lista. Nenhuma jornada/local real precisava ser salvo neste caso.
+4. Após instalar correções, repetir cancelamento pela navegação inferior e Voltar Android: **titular confirmou em16/11 que ambos exibiram aviso e preservaram a ficha/rascunho ao cancelar.** Fechamento de diálogo permanece previsto pelo código, sem aceite físico específico desse subcaso nesta rodada.
 
 ## Achados e correção local
 
@@ -20,3 +20,11 @@ Atalho ficha→Admin usa UID/grupo/funcionário na sessionStorage e valida esse 
 A correção deve ser compilada e validada antes de instalar; não atualizar o Android enquanto o titular estiver com o rascunho de teste aberto. #16 continua Em andamento; checkboxes físicos só devem ser marcados conforme resposta real.
 
 Lint e build mobile USB concluídos; nove testes de base mobile aprovados, sem falhas/ignorados, incluindo contrato de cancelamento do evento Voltar. Gradle assembleDebug BUILD SUCCESSFUL; configuração FCM restaurada. Eles não substituem teste físico das novas guardas. APK preparado, não instalado durante o rascunho aberto; atualização/aceite físico separados do teste da troca de funcionário já confirmado. Retorno solicitado para descarte e encaminhamento com Bruno, escolhido por não ser a primeira pessoa da lista.
+
+## Instalação após descarte/salvamento confirmados
+
+Após o titular confirmar os casos2/3, instalado APK com a correção10909ae via adb install -r: Success. Atividade debug aberta e pacotes Play/debug presentes. Nenhum comando de desinstalação/limpeza; sem publicação. Solicitado teste de cancelar Compras na navegação inferior e Voltar do Android com rascunho fictício de Bruno; resultado ainda pendente neste registro.
+
+## Aceite da rodada
+
+Titular confirmou os dois caminhos de cancelamento preservando ficha/rascunho no APK atualizado. Supera a pendência de resultado da instalação acima. Rodada de rascunho e encaminhamento concluída neste cenário Android debug/Firebase local; servidor remoto/edição Play não modificados. Permanecem erro real de gravação, interrupção do sistema/fechamento do app, Voltar do navegador PWA, diálogo aberto e demais critérios da #16. Orientado descartar o texto fictício de teste ao terminar; não executado descarte automático pelo agente.
