@@ -88,8 +88,17 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
   useEffect(() => {
     if (!alterada && !cadastroAlterado) return;
     const alertar = e => { e.preventDefault(); e.returnValue = ''; };
+    const voltarAndroid = e => {
+      // Fechar um diálogo não abandona a ficha; o ciclo nativo cuida dele.
+      if (document.querySelector('dialog[open], [aria-modal="true"], [role="dialog"]')) return;
+      if (!window.confirm('Há alterações não salvas. Deseja sair sem salvar?')) e.preventDefault();
+    };
     window.addEventListener('beforeunload', alertar);
-    return () => window.removeEventListener('beforeunload', alertar);
+    window.addEventListener('ap1303-voltar', voltarAndroid);
+    return () => {
+      window.removeEventListener('beforeunload', alertar);
+      window.removeEventListener('ap1303-voltar', voltarAndroid);
+    };
   }, [alterada, cadastroAlterado]);
   const recibos = lancamentos.filter((item) => !funcionarioId || item.funcionarioId === funcionarioId);
 
@@ -337,5 +346,5 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
     <p>{compartilhamento.titulo}</p><p className="text-muted">Escolha onde enviar o link do comprovante.</p>
     <div className="financeiro-acoes"><a className="btn btn-success" href={compartilhamento.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a className="btn btn-secondary" href={compartilhamento.email}>Email</a><button type="button" className="btn btn-muted" onClick={() => setCompartilhamento(null)}>Fechar</button></div>
   </div></div>}
-  <BottomNav activePath={rotaAtual} onNavigate={path => { if (!alterada || window.confirm("Há alterações não salvas. Deseja sair sem salvar?")) onNavigate(path); }} user={user} /></div>;
+  <BottomNav activePath={rotaAtual} onNavigate={path => { if ((!alterada && !cadastroEmEdicao.current) || window.confirm("Há alterações não salvas. Deseja sair sem salvar?")) onNavigate(path); }} user={user} /></div>;
 }

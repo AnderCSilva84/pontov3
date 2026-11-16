@@ -1,0 +1,22 @@
+# Rascunho e encaminhamento — 16/11/2026
+
+Continuação autorizada da #16, sem publicação. Android debug conectado aos emuladores demo-ap1303; aceites anteriores de login, escalas, cargo e datas preservados. Não gerar novas compras, marcar ponto ou alterar dados remotos nesta validação.
+
+## Casos físicos em sequência
+
+1. Na ficha de Ana fictícia, alterar cargo para RASCUNHO QA sem salvar; selecionar Bruno e cancelar o aviso. **Titular confirmou aviso e rascunho preservado no Android em16/11.**
+2. Selecionar Bruno novamente e confirmar descarte; voltar a Ana e conferir que o rascunho não foi salvo no cadastro de nenhuma pessoa. Não confundir cancelar navegação com persistência de rascunho após fechar o app.
+3. Na ficha de Bruno, salvar e usar Continuar para jornada e locais. Gestão deve abrir a área de ponto com Bruno selecionado, não a primeira pessoa da lista. Não salvar jornada ou local real durante esse teste de encaminhamento.
+4. Após instalar correções de guarda com ficha salva/descartada, repetir cancelamento pela navegação inferior e pelo Voltar do Android. Fechar um diálogo deve continuar fechando o diálogo sem abandonar a ficha.
+
+## Achados e correção local
+
+Financeiro.jsx já confirma troca de funcionário e protege rascunho contra atualização da ficha, mas BottomNav só consultava o estado de alteração da folha. Adicionada a condição cadastroEmEdicao na saída pelas abas inferiores. O ciclo mobile já despacha ap1303-voltar cancelável; a ficha agora escuta esse evento enquanto há edição e cancela a saída quando o titular recusa. Se houver diálogo aberto, deixa o ciclo fechar o diálogo sem aviso de abandono. Listeners são removidos ao deixar o estado de edição/desmontar.
+
+Inspeção de código identificou a lacuna; não afirmar reprodução física antes do retorno. Não houve alteração em servidor/dados/cálculos ou política de salvamento. Sem checkpoint automático em disco: fechar/confirmar descarte pode perder o rascunho, conforme aviso. Botão Voltar do navegador PWA e interrupção do sistema não foram homologados por essa correção.
+
+Atalho ficha→Admin usa UID/grupo/funcionário na sessionStorage e valida esse contexto contra a lista disponível; isso mantém a seleção, mas não concede permissão. Aceite físico do funcionário destinatário permanece necessário. Data de vigência42h e locais autorizados continuam com regras existentes.
+
+A correção deve ser compilada e validada antes de instalar; não atualizar o Android enquanto o titular estiver com o rascunho de teste aberto. #16 continua Em andamento; checkboxes físicos só devem ser marcados conforme resposta real.
+
+Lint e build mobile USB concluídos; nove testes de base mobile aprovados, sem falhas/ignorados, incluindo contrato de cancelamento do evento Voltar. Gradle assembleDebug BUILD SUCCESSFUL; configuração FCM restaurada. Eles não substituem teste físico das novas guardas. APK preparado, não instalado durante o rascunho aberto; atualização/aceite físico separados do teste da troca de funcionário já confirmado. Retorno solicitado para descarte e encaminhamento com Bruno, escolhido por não ser a primeira pessoa da lista.
