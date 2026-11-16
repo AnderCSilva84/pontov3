@@ -2,6 +2,8 @@
 
 Abrir `ta-no-ponto.code-workspace` na raiz. Este arquivo é o ponto de retomada atual; os roteiros datados em `mobile/` preservam a história e podem descrever estados já superados.
 
+**Retomada #16 em16/11:** refino e fluxos do WIP5f50ca7 revisados, correções locais concluídas e validações aprovadas. Ler [roteiro28](mobile/28-refino-visual-fluxo-issue16.md):382testes gerais/67ignorados/0falhas, lint/build e compilação/testes Android aprovados. Sem publicação ou QA visual físico; cadastro completo, cobertura universal de feedback e reprodução da escala repetida permanecem pendentes. Regra confirmada: Free no titular, celular do funcionário nos pagos.
+
 **Homologação de16/11:** [roteiro Free](mobile/27-homologacao-ponto-free.md). Titular confirmou fixture e escolheu func1/func2. Regime Free habilitado transacionalmente somente no grupo próprio da conta de teste; terminal habilitado,3funcionários/4membros preservados, gates desligados. Seleção deve ser confirmada no Android; local/GPS e marcações físicas ainda pendentes. Não arquivar o terceiro automaticamente. Após esta rodada, o titular priorizou **#16 — Melhorar visual e fluxo**. Manter homologação física da #9 pendente até resultados reais.
 
 **Rodada mais recente:** [publicação coordenada concluída](mobile/26-publicacao-functions-regras.md). **42 Functions e firestore.rules do commit681ac8a implantados**. 30 callables recusam sem autenticação; 20 Functions fora do lote preservadas. Regras remotas iguais ao arquivo versionado. Gates desligados e grupo dedicado em transição. Próximo passo: homologação autenticada/funcional no Android e grupo dedicado. Sem push, nova publicação PWA/Android ou cobrança.

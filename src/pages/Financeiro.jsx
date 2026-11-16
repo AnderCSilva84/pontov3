@@ -109,7 +109,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
     const sairFolhas = onSnapshot(collection(db, "folhasPagamento"), (snap) => setFolhas(snap.docs.map((item) => ({ id: item.id, ...item.data() })).sort((a, b) => String(b.competencia).localeCompare(String(a.competencia)))));
     const sairDocumentos = onSnapshot(collection(db, "documentosTrabalhistas"), (snap) => setDocumentos(snap.docs.map((item) => ({ id: item.id, ...item.data() }))));
     return () => { sairFuncionarios(); sairFiliais(); sairFinanceiro(); sairFolhas(); sairDocumentos(); };
-  }, [admin]);
+  }, [admin, user.uid, user.grupoId]);
   useEffect(() => {
     if (!funcionario) return;
     setEspecial(especialInicial(funcionario)); setConferido(false);

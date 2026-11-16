@@ -608,7 +608,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
       await carregarUsuarios();
       if (usuarioRole === ROLE_FUNCIONARIO) {
         const lista = await listarFuncionarios();
-        setFuncionarios(lista); if(criado?.funcionarioId){setFuncionarioSelecionado(criado.funcionarioId);setMostrarAdmPonto(true);}
+        setFuncionarios(lista); if(criado?.funcionarioId){setFuncionarioSelecionado(criado.funcionarioId);setMostrarAdmPonto(true);sessionStorage.setItem("ap1303:cadastro-escritorio",JSON.stringify({uid:user.uid,grupoId:user.grupoId||"",id:criado.funcionarioId}));onNavigate("/admin/financeiro");}
       }
     } catch (error) {
       console.error("[ADMIN][ERRO] Falha ao criar usuario:", error);

@@ -1,5 +1,9 @@
 # Acompanhamento ágil — Tá no Ponto
 
+## Retomada #16 — 16/11/2026
+
+WIP5f50ca7 preservado; corrigidos ordem do CSS, dependências de sessão no Escritório, encaminhamento do novo funcionário à ficha e componente compartilhado de refeição. Refino local de planos/Compras/histórico/terminal/PDF/identidades/escala documentado no roteiro28.382testes aprovados/67ignorados/0falhas; lint/build e Java/unitários Android aprovados. QA visual físico, cadastro integral e itens parciais da issue continuam pendentes. Nenhuma publicação/cobrança. Titular confirmou Free no titular e funcionário nos pagos.
+
 ## Preparação de homologação — 16/11/2026
 
 Atualização posterior: titular confirmou dados fictícios e escolheu func1/func2. Habilitado Free somente no grupo próprio dessa conta, após revalidação transacional; cobranças/gates intocados. Consulta de leitura confirmou terminal habilitado e3cadastros/4contas preservados. Local, seleção no aparelho e marcações físicas ainda pendentes. Detalhes/roteiro27 atualizados; #16 segue próxima frente.

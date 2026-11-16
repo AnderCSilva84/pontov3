@@ -1,9 +1,9 @@
-import './styles/refino.css';
 import { StrictMode, createElement } from 'react'
 import { createRoot } from 'react-dom/client'
 import "./styles/index.css";
 import './styles/redesign.css'
 import './styles/forms.css'
+import './styles/refino.css'
 import {configurarInteracaoInstalada} from './utils/interacaoInstalada';
 
 configurarInteracaoInstalada();
