@@ -27,6 +27,7 @@ cadastro-callable-emulador.test.js: início frio excedeu o limite30s e uma asser
 
 ## Checklist físico
 
+- [x] Abrir recibo fictício no modal Android e acionar seletor de leitor; renderizar fixture do gerador real pelo PdfRenderer instrumentado. Aceite parcial, sem certificar leitor externo/PWA/notificação; roteiro38.
 - [x] Retomada curta após Home/tela apagada com mesmo processo: etapa/rascunho preservados; erro real e nova tentativa no APK final aprovados. Roteiro37 limita o aceite; morte do processo e suspensão prolongada não homologadas.
 - [x] Instalar debug separado com backend local, preservar app Play.
 - [x] Login e abertura confirmados pelo titular.

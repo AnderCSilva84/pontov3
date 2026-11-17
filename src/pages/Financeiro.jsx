@@ -175,10 +175,10 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
     finally { setOcupado(false); }
   }
 
-  async function executar(acao, mensagem) {
+  async function executar(acao, mensagem, { avisar = true } = {}) {
     if (ocupado) return;
     setOcupado(true); setErro("");
-    try { await acao(); avisarAcao("Alteração confirmada com sucesso."); return true; } catch (error) { console.error(error); setErro(error.code?.startsWith("functions/") && error.code !== "functions/internal" ? error.message : mensagem); } finally { setOcupado(false); }
+    try { await acao(); if (avisar) avisarAcao("Alteração confirmada com sucesso."); return true; } catch (error) { console.error(error); setErro(error.code?.startsWith("functions/") && error.code !== "functions/internal" ? error.message : mensagem); } finally { setOcupado(false); }
   }
   function pagarFolha(item) {
     if (item.status !== "pronta_pagamento") return;
@@ -246,7 +246,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
       const arquivo = await gerarReciboFinanceiro({ ...folhaRelacionada, ...item, cargo: item.cargo || funcionarioRelacionado?.cargo, cpf: item.cpf || funcionarioRelacionado?.cpf });
       validarPdf(sessaoPdf);
       setRecibo({ ...arquivo, compartilhar, arquivo: typeof File !== "undefined" ? registrarPdf(new File([arquivo.blob], arquivo.nomeArquivo, { type: "application/pdf" })) : null, url: URL.createObjectURL(arquivo.blob) });
-    }, "Não foi possível abrir o recibo.");
+    }, "Não foi possível abrir o recibo.", { avisar: false });
   }
 
   async function compartilharLink(item) {
