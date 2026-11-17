@@ -71,7 +71,9 @@ async function pagarFolhaFechada(db, dados, uid) {
     const funcionario = (await tx.get(db.doc(`funcionarios/${folha.funcionarioId}`))).data();
     if (!funcionario) throw new HttpsError('not-found', 'Funcionária não encontrada.');
     const campos = ['salarioBase', 'bonus', 'horasExtras', 'adicionais', 'horasDevidas', 'descontoHoras', 'faltas', 'inss', 'adiantamentos', 'adiantamentosAutomaticos','totalAdiantamentos', 'outrosDescontos', 'valeTransportePago', 'descontoValeTransporte', 'baseInss'];
+    const empregador = await require('./empregador.cjs').fotografarEmpregador(tx, db);
     tx.create(pagamento, { ...Object.fromEntries(campos.map(c => [c, Number(folha[c]) || 0])), ...(folha.parcelasAdiantamentos?{parcelasAdiantamentos:folha.parcelasAdiantamentos}:{}), tipo: 'salario', tipoLabel: 'Salário', folhaId: dados.folhaId, valor, proventos: valor, descontos, valorLiquido: valor - descontos, funcionarioId: folha.funcionarioId, funcionarioNome: funcionario.nome || folha.funcionarioNome || '', dataPagamento: dados.dataPagamento, competenciaMes: folha.competencia, descricao: 'Pagamento da folha fechada', observacao: folha.observacao || '', criadoPor: uid, criadoEm: FieldValue.serverTimestamp() });
+    tx.update(pagamento, { empregador });
     tx.update(ref, { status: 'paga', pagamentoId: pagamento.id, pagaEm: FieldValue.serverTimestamp(), pagaPor: uid });
     return { id: pagamento.id };
   });

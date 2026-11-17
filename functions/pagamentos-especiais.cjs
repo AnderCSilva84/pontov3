@@ -25,11 +25,12 @@ async function pagarEspecial(db, dados, uid) {
     const ref = db.doc(`financeiro/especial_${uid}_${dados.chaveOperacao}`), anterior = (await tx.get(ref)).data();
     const registro = { tipo:dados.tipo, tipoLabel:{decimo_terceiro:'13º salário',ferias:'Férias',rescisao:'Rescisão'}[dados.tipo], valor:calculo.proventos, proventos:calculo.proventos, descontos:calculo.descontos, valorLiquido:calculo.liquido, inss:calculo.inss, funcionarioId:dados.funcionarioId, funcionarioNome:f.nome||'', dataPagamento:data, competenciaMes:dados.competenciaMes, calculoEspecial:entrada, detalhamento:calculo.linhas, conferidoPor:uid, criadoPor:uid, descricao:String(dados.descricao||'').trim().slice(0,300) };
     if(anterior) {
-      const {criadoEm,...salvo}=anterior; void criadoEm;
+      const {criadoEm,empregador,...salvo}=anterior; void criadoEm; void empregador;
       if(!isDeepStrictEqual(salvo,registro)) throw new HttpsError('already-exists','Esta operação já foi registrada com outros dados. Reabra o formulário.');
       return {id:ref.id};
     }
-    tx.create(ref,{...registro,criadoEm:FieldValue.serverTimestamp()}); return {id:ref.id};
+    const empregador = await require('./empregador.cjs').fotografarEmpregador(tx, db);
+    tx.create(ref,{...registro,empregador,criadoEm:FieldValue.serverTimestamp()}); return {id:ref.id};
   });
 }
 module.exports={pagarEspecial};

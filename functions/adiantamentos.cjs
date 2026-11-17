@@ -24,7 +24,9 @@ async function criarAdiantamento(db,d,uid){
   const f=(await tx.get(db.doc('funcionarios/'+d.funcionarioId))).data();if(!f||f.ativo===false)falha('not-found','Funcionária indisponível neste grupo.');
   const cr=controle(db,d.funcionarioId),c=(await tx.get(cr)).data();
   await conferirFolhas(tx,db,d.funcionarioId,parcelas);
+  const empregador=await require('./empregador.cjs').fotografarEmpregador(tx,db);
   tx.create(ref,{tipo:d.tipo,tipoLabel:d.tipo==='vale'?'Vale':'Adiantamento de salário',funcionarioId:d.funcionarioId,funcionarioNome:f.nome||'',valor:entrada.valor,valorLiquido:entrada.valor,descontos:0,dataPagamento:quando,competenciaMes:d.competenciaMes,descricao:entrada.descricao,parcelamento:{versao:1,quantidade:entrada.quantidade,primeiraCompetencia:entrada.primeiraCompetencia,intervaloMeses:entrada.intervaloMeses,parcelas},assinaturaAdiantamento:assinatura,criadoPor:uid,criadoEm:FieldValue.serverTimestamp()});
+  tx.update(ref,{empregador});
   tx.set(cr,{versao:(c?.versao||0)+1,atualizadaEm:FieldValue.serverTimestamp()});
   return {id:ref.id};
  });

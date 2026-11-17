@@ -17,13 +17,19 @@ function validarCampos(dados, campos) {
 }
 async function operarEscritorio(raiz, request) {
   const uid = request.auth?.uid, d = request.data || {};
-  if (!['cadastro','cargo','filial','documento','excluirDocumento'].includes(d.operacao) || typeof d.id !== 'string' || !/^[\w-]{1,128}$/.test(d.id)
+  if (!['empregador','cadastro','cargo','filial','documento','excluirDocumento'].includes(d.operacao) || typeof d.id !== 'string' || !/^[\w-]{1,128}$/.test(d.id)
     || Object.keys(d).some(k => !['operacao','id','dados'].includes(k))) falha('invalid-argument', 'Operação do Escritório inválida.');
   const db = await bancoDoUsuario(raiz, uid);
   return db.runTransaction(async tx => {
     await exigirRecurso(tx, db, uid, 'escritorioContabil');
     const perfil = (await tx.get(db.doc(`users/${uid}`))).data();
     if (perfil?.role !== 'admin' || perfil.ativo === false) falha('permission-denied', 'Acesso restrito ao administrador.');
+    if (d.operacao === 'empregador') {
+      if (d.id !== 'empregador') falha('invalid-argument', 'Identificação do empregador inválida.');
+      const dados = require('./empregador.cjs').validarEmpregador(d.dados);
+      tx.set(db.doc('escritorioConfiguracoes/empregador'), { ...dados, atualizadoPor: uid, atualizadoEm: FieldValue.serverTimestamp() });
+      return { id: 'empregador' };
+    }
     if (d.operacao === 'cargo') {
       const dados = validarCampos(d.dados, ['nome']);
       const nome = dados.nome?.normalize('NFC').trim().replace(/\s+/g, ' ');

@@ -28,19 +28,21 @@ public class PdfVisualizacaoTest {
    assertEquals("demo-ap1303",stamp.getString("projectId"));
    assertTrue(stamp.getBoolean("emuladores"));
   }
+  for(String nome:new String[]{"recibo-qa","recibo-longo-qa","contracheque-qa","especial-qa"}) {
   File fixture=new File(c.getCacheDir(),"qa-recibo-render.pdf");
-  try(java.io.InputStream in=InstrumentationRegistry.getInstrumentation().getContext().getAssets().open("recibo-qa.pdf");FileOutputStream out=new FileOutputStream(fixture)) {
+  try(java.io.InputStream in=InstrumentationRegistry.getInstrumentation().getContext().getAssets().open(nome+".pdf");FileOutputStream out=new FileOutputStream(fixture)) {
    byte[] bytes=new byte[4096];int n;while((n=in.read(bytes))!=-1)out.write(bytes,0,n);
   }
   try(ParcelFileDescriptor fd=ParcelFileDescriptor.open(fixture,ParcelFileDescriptor.MODE_READ_ONLY);PdfRenderer renderer=new PdfRenderer(fd)) {
-   assertEquals(1,renderer.getPageCount());
-   try(PdfRenderer.Page page=renderer.openPage(0)) {
+   assertTrue(renderer.getPageCount()>0&&renderer.getPageCount()<8);
+   for(int i=0;i<renderer.getPageCount();i++)try(PdfRenderer.Page page=renderer.openPage(i)) {
     Bitmap bitmap=Bitmap.createBitmap(1190,1684,Bitmap.Config.ARGB_8888);
     bitmap.eraseColor(Color.WHITE);
     page.render(bitmap,null,null,PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
-    try(FileOutputStream out=new FileOutputStream(new File(c.getFilesDir(),"qa-pdf-render.png"))){assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG,100,out));}
+    try(FileOutputStream out=new FileOutputStream(new File(c.getFilesDir(),"qa-pdf-"+nome+"-"+i+".png"))){assertTrue(bitmap.compress(Bitmap.CompressFormat.PNG,100,out));}
     bitmap.recycle();
    }
+  }
   }
  }
 }

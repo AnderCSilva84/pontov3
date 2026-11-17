@@ -28,5 +28,8 @@ for (const [nome, dados] of [
     assert.match(texto, /Pessoa QA/);
     assert.doesNotMatch(textoAusente, /Empresa QA|Pessoa QA|Rua QA 123/);
     if (nome === 'comum') assert.match(texto, /Rua QA 123/);
+    const foto=await contexto.gerar({...base,...dados,empregador:{versao:1,nome:'Empresa original QA',documento:'12345678901',endereco:'Rua original'},empregadorNome:'Nome atual nao deve aparecer'});
+    const textoFoto=Buffer.from(await foto.blob.arrayBuffer()).toString('latin1');
+    assert.match(textoFoto,/Empresa original QA/);assert.match(textoFoto,/12345678901/);assert.doesNotMatch(textoFoto,/Nome atual nao deve aparecer/);
   });
 }

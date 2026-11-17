@@ -101,6 +101,10 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow write: if false; // Cadastro pela operação autenticada do Escritório.
     }
+    match /escritorioConfiguracoes/{configId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
 
     // Conclusões diárias das tarefas da rotina fixa.
     match /funcionarios/{funcionarioId}/conclusoesRotina/{conclusaoId} {
@@ -370,6 +374,10 @@ service cloud.firestore {
       allow write: if membroOperacional() && (isAdmin() && !assinaturasAtivas());
     }
     match /cargos/{cargoId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+    match /escritorioConfiguracoes/{configId} {
       allow read: if isAdmin();
       allow write: if false;
     }

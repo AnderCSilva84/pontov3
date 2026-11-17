@@ -182,7 +182,8 @@ exports.criarLancamentoFinanceiro = onCall(async (request) => {
     await require('./assinaturas-recursos.cjs').exigirRecurso(tx, db, request.auth.uid, 'escritorioContabil');
     const perfilAtual = (await tx.get(db.doc('users/' + request.auth.uid))).data();
     if (perfilAtual?.role !== 'admin' || perfilAtual.ativo === false) throw new HttpsError('permission-denied', 'Acesso restrito ao administrador.');
-    tx.create(ref, permitido);
+    const empregador = await require('./empregador.cjs').fotografarEmpregador(tx, db);
+    tx.create(ref, { ...permitido, empregador });
   });
   return { id: ref.id };
 });

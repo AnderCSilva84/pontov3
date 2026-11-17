@@ -1,4 +1,5 @@
 import FichaFuncionario from '../components/FichaFuncionario';
+import EmpregadorCadastro from '../components/EmpregadorCadastro';
 import { avisarAcao } from '../utils/feedbackAcao';
 import IdentidadeFuncionario from '../components/IdentidadeFuncionario';
 import { operarEscritorio } from '../services/escritorio';
@@ -68,9 +69,10 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
   const [cadastro, setCadastro] = useState(cadastroInicial);
   const [cargos, setCargos] = useState([]);
   const [cadastroAlterado,setCadastroAlterado]=useState(false);
+  const [empregadorAlterado,setEmpregadorAlterado]=useState(false);
   const cadastroEmEdicao=useRef(false), cadastroCarregado=useRef("");
   function editarCadastro(valor){cadastroEmEdicao.current=true;setCadastroAlterado(true);setCadastro(valor);}
-  function abrirJornada(){if(cadastroEmEdicao.current&&!window.confirm("Há alterações no cadastro ainda não salvas. Deseja sair sem salvar?"))return;sessionStorage.setItem("ap1303:configurar-funcionario",JSON.stringify({uid:user.uid,grupoId:user.grupoId||"",id:funcionarioId}));onNavigate("/admin");}
+  function abrirJornada(){if((cadastroEmEdicao.current||empregadorAlterado)&&!window.confirm("Há alterações no cadastro ainda não salvas. Deseja sair sem salvar?"))return;sessionStorage.setItem("ap1303:configurar-funcionario",JSON.stringify({uid:user.uid,grupoId:user.grupoId||"",id:funcionarioId}));onNavigate("/admin");}
   const [filial, setFilial] = useState(filialInicial);
   const [documento, setDocumento] = useState({ titulo: "", tipo: "contrato", url: "", mesReferencia: mesAtual() });
   const [compartilhamento, setCompartilhamento] = useState(null);
@@ -87,7 +89,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
   if (pagamentoEspecial) { try { calculoEspecial = calcularEspecial(pagamento.tipo, { ...especial, competencia: pagamento.competenciaMes }); } catch(e) { erroEspecial = e.message; } }
   function editarEspecial(dados) { setEspecial(dados); setConferido(false); }
   useEffect(() => {
-    if (!alterada && !cadastroAlterado) return;
+    if (!alterada && !cadastroAlterado && !empregadorAlterado) return;
     const alertar = e => { e.preventDefault(); e.returnValue = ''; };
     const voltarAndroid = e => {
       // Fechar um diálogo não abandona a ficha; o ciclo nativo cuida dele.
@@ -100,7 +102,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
       window.removeEventListener('beforeunload', alertar);
       window.removeEventListener('ap1303-voltar', voltarAndroid);
     };
-  }, [alterada, cadastroAlterado]);
+  }, [alterada, cadastroAlterado, empregadorAlterado]);
   const recibos = lancamentos.filter((item) => !funcionarioId || item.funcionarioId === funcionarioId);
 
   useEffect(() => () => { if (recibo?.url) URL.revokeObjectURL(recibo.url); }, [recibo]);
@@ -281,7 +283,8 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
   const docsDaEmpregada = documentos.filter((item) => item.funcionarioId === funcionarioId);
   const comprovantesPorMes = agruparComprovantes(recibos, docsDaEmpregada);
   return <div className="page-bg admin-bg"><main className="page-shell admin-shell escritorio-shell">
-    <PageHeader title="Escritório contábil" subtitle="Folha, pagamentos e comprovantes" back={() => {if((alterada||cadastroEmEdicao.current)&&!window.confirm("Há alterações não salvas. Deseja sair sem salvar?"))return;onNavigate("/admin");}} />
+    <PageHeader title="Escritório contábil" subtitle="Folha, pagamentos e comprovantes" back={() => {if((alterada||cadastroEmEdicao.current||empregadorAlterado)&&!window.confirm("Há alterações não salvas. Deseja sair sem salvar?"))return;onNavigate("/admin");}} />
+    <EmpregadorCadastro key={`${user.uid}:${user.grupoId||''}`} onAlterado={setEmpregadorAlterado}/>
     <div className="card escritorio-toolbar"><label className="field"><span>Funcionário</span><select value={funcionarioId} disabled={ocupado} onChange={(e) => { if ((alterada || cadastroEmEdicao.current) && !window.confirm("Há alterações não salvas. Deseja trocar de funcionária sem salvar?")) return; setCarregandoFolha(true); setFuncionarioId(e.target.value); }}><option value="">Selecione</option>{funcionarios.map((item) => <option key={item.id} value={item.id}>{item.nome || "Funcionário sem nome"}{item.filialId ? ` · ${filiais.find((f) => f.id === item.filialId)?.nome || "Filial"}` : ""}</option>)}</select></label><button type="button" className="btn btn-secondary" onClick={novoFuncionario} disabled={ocupado}>Novo funcionário</button><a className="btn btn-secondary" href={cadastro.esocialUrl || "https://login.esocial.gov.br/login.aspx"} target="_blank" rel="noreferrer">Abrir eSocial</a></div>
     {funcionario&&<div className="cadastro-proximos-passos"><IdentidadeFuncionario funcionario={funcionario}/><p>Complete o cadastro e depois configure jornada, escala e locais de ponto.</p><button type="button" className="btn btn-secondary" onClick={abrirJornada}>Configurar jornada e locais</button></div>}<nav className="escritorio-tabs">{[["folha","Folha"],["pagamentos","Avulsos"],["cadastro","Cadastro"],["filiais","Filiais"],["comprovantes","Comprovantes"]].map(([id,label]) => <button key={id} type="button" className={aba === id ? "active" : ""} onClick={() => {if(id!=="cadastro"&&cadastroEmEdicao.current&&!window.confirm("O cadastro tem alterações não salvas. Deseja mudar de área?"))return;setAba(id);}}>{label}</button>)}</nav>
     {erro && <p role="alert" className="mensagem erro">{erro}</p>}
@@ -356,5 +359,5 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
     <p>{compartilhamento.titulo}</p><p className="text-muted">Escolha onde enviar o link do comprovante.</p>
     <div className="financeiro-acoes"><a className="btn btn-success" href={compartilhamento.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a><a className="btn btn-secondary" href={compartilhamento.email}>Email</a><button type="button" className="btn btn-muted" onClick={() => setCompartilhamento(null)}>Fechar</button></div>
   </div></div>}
-  <BottomNav activePath={rotaAtual} onNavigate={path => { if ((!alterada && !cadastroEmEdicao.current) || window.confirm("Há alterações não salvas. Deseja sair sem salvar?")) onNavigate(path); }} user={user} /></div>;
+  <BottomNav activePath={rotaAtual} onNavigate={path => { if ((!alterada && !cadastroEmEdicao.current && !empregadorAlterado) || window.confirm("Há alterações não salvas. Deseja sair sem salvar?")) onNavigate(path); }} user={user} /></div>;
 }
