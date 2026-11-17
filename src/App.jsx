@@ -19,7 +19,8 @@ import {conectarCicloMobile} from './services/cicloMobile';
 import {ambiente} from './services/firebase';
 import {App as AppNativo} from '@capacitor/app';
 
-const androidPush = () => !ambiente.emuladores && androidPushDisponivel();
+// O projeto FCM dedicado usa dados emulados; somente o destino demo exclui a ponte.
+const androidPush = () => ambiente.destino !== 'emuladores' && androidPushDisponivel();
 
 const NoBolsoConnection=lazy(()=>import('./pages/NoBolsoConnection'));
 const CadastroGrupo=lazy(()=>import('./pages/CadastroGrupo'));

@@ -1,5 +1,8 @@
 # Retomada no VS Code — 17/11/2026
 
+
+**Resultado vigente — roteiro43:** [FCM real Android](mobile/43-fcm-real-android.md). Corrigida montagem do componente de avisos no destino teste com dados emulados. Entrega real em primeiro/segundo plano, visual, toque para Alimentação e rejeição de outro UID/grupo aprovados no APK debug dedicado. 15 testes passaram; lint/build/sync/Gradle aprovados. Disparo de negócio e candidata final seguem pendentes. Próximo: V4/V5. Debug agora usa FCM dedicado e reverses9098→9097/8877→8876/5007→5006; demo anterior continua ativo e preservado. Ler roteiro antes de trocar ambiente. #16 Em andamento, sem publicação.
+
 **Resultado vigente — roteiro42:** [PDF/provedor e retorno](mobile/42-pdf-provedor-e-retorno.md). Corrigida colisão das autoridades FileProvider com classe PDF dedicada, mantendo cache privado. Compilação e teste instrumentado aprovados; APK debug atualizado preservando Play. Abrir PDF → Drive → documento completo → retorno ao modal/lista aprovado no Android; fechar prévia e preservar contexto aprovado no Chrome desktop. V2 local concluído nesses percursos; regressão PWA/mobile e acessibilidade/candidata continuam abertas. Próximo: V3, FCM real. #16 Em andamento, sem publicação/cobrança. Registros abaixo são históricos.
 
 
