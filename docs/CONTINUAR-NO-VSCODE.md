@@ -1,6 +1,9 @@
 # Retomada no VS Code — 17/11/2026
 
 
+**Resultado vigente — roteiro45:** [Interface Android V5](mobile/45-interface-integrada-android.md). V5 parcial: Planos/Compras/histórico/cadastro/terminal Free medidos na WebView em320/360/412/1280 e fonte raiz ampliada em360; teclado e foco reais, foto sintética salvar/remover/iniciais, histórico cinco→seis itens aprovados. Seis testes passaram. Sem mudança de produto ou instalação. Captura1280 limitada pelo compositor nativo; não aprovar desktop com base nela. Falta Chrome/PWA real, aguardando aba local selecionada. Fonte/viewport e conta administrativa restaurados, CDP removido. #16 Em andamento/#13 Em validação, sem publicação.
+
+
 **Resultado vigente — roteiro44:** [Cadastro/jornada/locais](mobile/44-cadastro-jornada-locais.md). V4 aprovado no Android debug/Firebase local: ficha existente salva, encaminhamento ao mesmo funcionário, vigência atual/futura e rejeições, cancelar/excluir futuro pelos botões nativos com histórico preservado, cadastro/vínculo de local fictício e isolamento entre duas fichas. 10 testes passaram; nenhuma alteração de produto ou nova instalação. GPS/ponto físico e regressão final não homologados nesta rodada. Próximo: V5, interface integrada. #16 Em andamento; #6 Em validação. Sem publicação.
 
 
