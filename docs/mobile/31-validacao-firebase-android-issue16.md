@@ -34,7 +34,7 @@ cadastro-callable-emulador.test.js: início frio excedeu o limite30s e uma asser
 - [x] Cancelar troca de funcionário com edição não salva e conferir aviso/rascunho preservado — titular confirmou em16/11.
 - [x] Conferir descarte explícito e encaminhamento após salvar Bruno, mantendo Bruno selecionado na Gestão — titular confirmou ambos em16/11.
 - [x] Conferir novas guardas de navegação inferior/Voltar Android — titular confirmou aviso e preservação da ficha/rascunho ao cancelar ambos em16/11.
-- [ ] Conferir erro real de gravação.
+- [x] Conferir erro real de gravação por indisponibilidade das Functions locais: rascunho preservado, sem sucesso indevido, banco inalterado; conexão restaurada e nova tentativa aprovada. Aviso próximo a Salvar reinspecionado no APK final; limites no roteiro36.
 - [ ] Homologar ponto Free com local autorizado, entrada/intervalo/saída e limites.
 - [ ] Homologar PDF, demais telas e fluxo da edição de loja/produção.
 
