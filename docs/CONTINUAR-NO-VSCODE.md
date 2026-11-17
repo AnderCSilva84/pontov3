@@ -1,4 +1,6 @@
-# Retomada no VS Code — 16/11/2026
+# Retomada no VS Code — 17/11/2026
+
+**Fonte vigente para fechar validações:** [matriz39](mobile/39-matriz-fechamento-validacoes.md). Contém V1–V10, separa testes aprovados, QA restante, implementação e configuração externa. Próxima execução: identidade do empregador e percurso PDF (#16); depois FCM/jornada/interface, #12 → #9/#15/#14 → #7. Melhorias futuras #18–25 permanecem backlog. As seções abaixo são histórico; não reabrir datas/rascunho/retomada curta por uma lista antiga.
 
 **Última rodada — roteiro38:** [PDF/notificação](mobile/38-pdf-notificacao-issue16.md): removidos dados pessoais fixos dos recibos; sem identificação, exibir Não informado. Consulta de recibo não deve anunciar gravação. 25 testes JS e1instrumentado aprovados; modal/seletor observados e fixture renderizada no Android, leitor externo/PWA e entrega FCM ainda pendentes. Debug reinstalado após Gradle connected; login Prata fictício restaurado. Preferir instrumentação manual nas próximas rodadas. #16 Em andamento, sem publicação.
 

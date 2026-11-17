@@ -1,0 +1,40 @@
+# Matriz vigente de fechamento — 17/11/2026
+
+Auditoria documental do Projects e roteiros27–38, código até f3a91ac e checklists atuais das #1/#6/#7/#9/#11/#12/#13/#14/#15/#16. Não executa nova homologação nem certifica estado remoto. Substitui listas intermediárias para decidir a próxima ação; mantém evidências anteriores válidas no ambiente/versão em que foram obtidas.
+
+## O que já passou e não precisa ser repetido agora
+
+Android debug/Firebase local: login, escalas distintas por funcionário, datas com ano digitável, ficha salva/persistida, troca/cancelamento/descarte de rascunho, proteção de navegação/Voltar, encaminhamento para o funcionário correto, criação/atribuição de cargo, indisponibilidade real das Functions com recuperação e retomada curta com processo mantido. Roteiros31 e33–37. PDF: três modelos sem identidade fixa,25testes JS e1renderização instrumentada de fixture curta aprovados; modal/seletor observados (roteiro38). Isso não certifica leitor externo ou FCM.
+
+Edição Play: envio interno7 e relato de atualização/sessão/abertura básica aprovados. Backend: lote42Functions/Rules publicado no roteiro26; catálogo de cargos posterior ainda local. RTDN: infraestrutura e teste do painel já comprovados. Não recriar produtos/tópicos/identidades nem repetir deploy antigo para cumprir caixas históricas.
+
+## Checklist único restante
+
+| ID | Falta de fato | Natureza e dono | Evidência de conclusão |
+| --- | --- | --- | --- |
+| V1 | Identificação do empregador nos documentos | Implementação/definição #16/#9. Gerador aceita empregadorNome, mas não há produtor desse campo no cadastro/Functions; Não informado é fallback seguro, não cadastro completo | Nome/origem do pagante definidos, persistidos no contexto correto e usados nos três modelos; ausência sem dados de terceiros |
+| V2 | PDF completo no cliente | QA #16 | Leitor externo abre e volta; salvar/cancelar; PWA visualiza/baixa; logo, nomes longos, contracheque/especial extensos sem corte; ausência do toast de gravação reinspecionada; sem necessidade de enviar documento a terceiros |
+| V3 | Notificação real | Configuração + QA #16, apoiada por #7 | Candidata com FCM do ambiente dedicado e conta fictícia; recebimento/visual em primeiro e segundo plano, toque/retorno e troca de contexto. Emuladores não comprovam entrega remota |
+| V4 | Cadastro → jornada → escala → locais | QA e correções se houver #16 | Mesmo funcionário ao longo do fluxo; data inicial permitida respeitando regras do produto42h; programação futura pode cancelar sem apagar histórico; conferir tratamento de vigência atual. Não criar exclusão de histórico como requisito novo |
+| V5 | Interface integrada | QA/implementação residual #16/#13 | Telas Planos/Compras/terminal/histórico/cadastro em celular pequeno/grande e desktop/PWA; teclado/barras/texto ampliado/foco/contraste; foto ou inicial e retorno correto nas ações de salvar/excluir. Registre ações concretas faltantes, sem redesenho global |
+| V6 | Ponto físico Free e pago | QA #9, #16 acompanha | Local/GPS autorizado, sequência completa, autoria/horários no backend; funcionário separado, fora do raio/sem GPS/repetição/conexão; seleção e cotaFree2. Paid no celular do funcionário. Roteiro27; local remoto ainda não comprovado no último inventário |
+| V7 | QR e regressão da edição Play | QA #1/#11/#7 | Ler cupom, cancelar/retomar, importar e preservar dados/sessão na candidata. PWA/iPhone da #5 continua backlog, sem virar nova implementação nesta rodada |
+| V8 | Cobrança ponta a ponta | Implementação/configuração/QA #12 → #9/#15 | Perfil/testadores/produtos controlados; compra de teste→validação→direito/cota→ACK/RTDN; pendência/renovação/cancelamento/expiração/restauração/duplicatas/troca de conta/grupo. Mercado Pago ainda exige integração; migração/cotas em todas as vias ainda sem aceite integral |
+| V9 | Direito do criador | Implementação e QA #14/#9 | Concessão Diamante protegida e auditável, identidade/grupo conferidos, conceder/revogar sem forjar assinatura ou permitir autoelevação. Já solicitado para a candidata completa, não entregue |
+| V10 | Candidata e entrega | Integração/publicação #7, #6/#11/#13 | Revisar diff novo Functions/Rules (inclui cargos), web/Android coerentes, versão nova após conferir maior código Play, regressão integrada, loja/privacidade/acesso de revisão; publicação e disponibilidade em suas etapas próprias |
+
+As linhas não são dez testes únicos nem dez tarefas prontas para execução: V1/V8/V9 têm implementação; V3/V6/V8 exigem ambiente/contas/local. Não contar caixas abertas antigas como número de defeitos. Morte do processo/suspensão prolongada não foi homologada; não converter isso automaticamente em requisito de guardar rascunhos pessoais em disco. Testar sessão/dados salvos na regressão; eventual recuperação de rascunho após encerramento exige definição própria.
+
+## Ordem para encerrar o escopo atual
+
+1. #16: V1 e V2, depois V3, V4/V5. Preparar FCM em paralelo à disponibilidade do ambiente, sem produção. Reutilizar os testes já aprovados; só repetir após mudança relevante ou na candidata integrada.
+2. #12: pré-requisitos de loja; #9/#15: V6 e V8. Acompanhar V7 na mesma candidata, evitando uma instalação por caso. #14/V9 integra os direitos da #9 e não pode desaparecer do lançamento previamente solicitado.
+3. #7/V10: consolidar candidata única e concluir homologação/entrega. #6 e #13 têm fechamento vinculado à publicação/aceite final; não tratá-las como código novo inteiro.
+
+Melhorias SaaS/DS2.0 #18–25, #5/#17 e importações futuras permanecem backlog, conforme prioridade do titular de fechar validações antes de ampliar o escopo. Não iniciar essas frentes nesta auditoria. Não foi tomada decisão de retirar Mercado Pago ou concessão do criador do lançamento.
+
+## Projects e critérios
+
+Quadro consultado em16/11:32cartões,9concluídos,5em validação,4em andamento,2a fazer,12backlog; estado deve ser relido antes de alterar status. #16 mantém Em andamento com painel vigente e histórico preservado; caixas históricas compostas abertas viram notas de rastreabilidade para não duplicar as pendências. #13/#11/#15 continuam Em validação. #9/#12/#7 mantêm Em andamento; #14 A fazer. Nenhuma issue encerrada somente por documentação.
+
+Ao terminar cada execução, registrar ID Vn, ambiente/versão, ação, resultado, evidência, limitação e issue; marcar concluído apenas o cenário inteiro, ou dividir explicitamente o parcial. Não repetir números de suítes históricas como testes executados nesta auditoria. Sem deploy, instalação, cobrança, ativação, alteração de dados remotos ou código de produto nesta rodada.
