@@ -27,6 +27,7 @@ cadastro-callable-emulador.test.js: início frio excedeu o limite30s e uma asser
 
 ## Checklist físico
 
+- [x] Retomada curta após Home/tela apagada com mesmo processo: etapa/rascunho preservados; erro real e nova tentativa no APK final aprovados. Roteiro37 limita o aceite; morte do processo e suspensão prolongada não homologadas.
 - [x] Instalar debug separado com backend local, preservar app Play.
 - [x] Login e abertura confirmados pelo titular.
 - [x] Escalas distintas por funcionário confirmadas no aparelho.

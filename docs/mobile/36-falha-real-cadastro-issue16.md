@@ -24,4 +24,6 @@ Sem deploy, push, AAB, publicação, ativação comercial ou cobrança. Não hou
 
 ## Ordem de execução
 
+Atualização posterior: roteiro37 confirmou retomada curta com processo mantido e nova tentativa bem-sucedida no APK final. Supera essas duas pendências específicas deste relato, sem certificar morte do processo/suspensão prolongada ou explicar a ocorrência anterior.
+
 Manter #16 Em andamento até os testes essenciais restantes. Depois #12 → #9 → #7. Não repetir os aceites já obtidos de datas, rascunho/cancelamento/descarte e encaminhamento. Atualizar resumo e checkboxes no Projects a cada rodada.
