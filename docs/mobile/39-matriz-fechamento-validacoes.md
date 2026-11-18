@@ -66,3 +66,7 @@ QA8 publicada somente no teste interno, Disponível para testadores internos con
 ## V6 — resultado físico Free parcial,18/11/2026 (roteiro60)
 
 Duas sequências completas feitas pelo titular no Android:8registros/2dias independentes/0jornadas abertas, autoria do titular/local/GPS coerentes. Checkbox, encerramento, terceiro fora da seleção, seleção2/2 e recusa de novo cadastro aprovados; backend confirmou3cadastros originais preservados no cenário com excedente legado. Terminal fica em Ponto. Restam rejeições GPS/raio/conexão, repetição pelo mesmo operacaoId e ponto pago. Não reabrir/apagar marcações nem fingir GPS/relógio para nova jornada. V6 permanece parcial; #9/#16 Em andamento.
+
+## Governança vigente — auditoria61 em18/11/2026
+
+Projects inteiro revisado após rodada60:32cartões,19issues/3rascunhos atualizados,8DS2.0 movidas para Backlog. Checklists vigentes consolidados em11issues, históricos preservados sem caixas ativas. #7/#9/#12/#16 Em andamento; #12 aguarda depósitoPlay. #1/#6/#11/#13/#15 Em validação. Nenhuma nova conclusão; V6/V8/V10 permanecem parciais. Roteiro61/JSON sanitizado registram conferência posterior; não executar checklist histórico como pendência nova. Sem nova homologação/deploy/cobrança/push.
