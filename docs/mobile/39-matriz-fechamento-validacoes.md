@@ -29,6 +29,8 @@ As linhas não são dez testes únicos nem dez tarefas prontas para execução: 
 
 ## Ordem para encerrar o escopo atual
 
+**V8 — Android/SDK local em18/11 (roteiro52):** painel QA e consulta sem compra aprovados no debug físico; SDK real diagnóstico na WebView exercitou callable/Auth locais, inclusive reserva e negações. Mensagem de build bloqueado corrigida;19 testes/lint/build/Gradle aprovados. Não certifica botão de início (oculto), pacote Play ou endpoint publicado. Próximo: revisão de implantação/candidata/grupo antes de habilitar. Zero direito/recibo QA; conta/config restauradas, sem publicação/cobrança.
+
 **Avanço V8 em18/11 (roteiro51):** início de compra QA implementado localmente, com autorização/reserva servidor e fila de eventos/consulta/retomada.19 testes cliente e19 de emuladores aprovados; geral403/68 ignorados/0falhas, lint/build aprovados. Não ativado nem publicado. Substitui a indicação anterior de início ausente; QA físico/SDK da candidata e compra/API/ACK/RTDN reais continuam abertos. #14/V9 cancelada.
 
 1. #16: V1 e V2, depois V3, V4/V5. Preparar FCM em paralelo à disponibilidade do ambiente, sem produção. Reutilizar os testes já aprovados; só repetir após mudança relevante ou na candidata integrada.

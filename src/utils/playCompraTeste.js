@@ -34,7 +34,9 @@ export function criarFluxoCompraTeste({ criarSessao, conferir, autorizar, entreg
   return {
     async carregar() {
       validar(); const c = await sessao.conectar(); validar(); nativo = c?.comprasHabilitadas === true;
-      loja = await sessao.consultarProdutos(); validar(); informar('Confira o meio de pagamento fictício na janela da Play antes de confirmar.');
+      loja = await sessao.consultarProdutos(); validar(); informar(nativo
+        ? 'Confira o meio de pagamento fictício na janela da Play antes de confirmar.'
+        : 'Compras desativadas nesta versão. Você pode consultar compras existentes.');
       return loja;
     },
     async consultar() {

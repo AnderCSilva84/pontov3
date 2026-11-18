@@ -25,6 +25,7 @@ function fixture() {
 }
 test('QA: gate nativo e oferta ausente impedem autorização e compra', async () => {
   const f = fixture(); f.config.nativo = false; await f.fluxo.carregar();
+  assert.match(f.estados.at(-1).mensagem, /Compras desativadas/);
   await assert.rejects(f.fluxo.comprar(f.produto), /indisponível/);
   const g = fixture(); await g.fluxo.carregar(); await assert.rejects(g.fluxo.comprar('forjado'), /indisponível/);
   assert.equal(f.autorizacoes.length + g.autorizacoes.length, 0);
