@@ -1,5 +1,9 @@
 # Retomada no VS Code — 17/11/2026
 
+**Resultado vigente — roteiro48:** [planos e candidata Play](mobile/48-revisao-planos-candidata-play.md). Três bases mensais Brasil reconfirmadas ao vivo:14,90/29,90/49,90, Rascunho, carência7/suspensão53. Forma de recebimento adicionada pelo titular, mas Console pede verificação bancária. Conta Android é publicadora/licenciada (roteiro47). Candidata não pronta para compras: flag Java=false, sessão cliente podeComprar=false e HomologacaoPlay só consulta compras existentes. Próxima implementação #9/#15: iniciar compra QA com autorização/gates, processar eventos/retomada e revisão antes de ativar planos ou gerar AAB. Sem publicação/ativação/cobrança; maior versionCode não reconfirmado. #12 Em andamento.
+
+**Confirmação após roteiro47:** conta Google do Android é a mesma publicadora observada no Console; documentação oficial já a considera testadora de licença. Não selecionar a lista inteira para esse teste individual. Pendência de identificar conta superada; recebimento/verificações, produtos/candidata e compra fictícia ponta a ponta continuam pendentes. #12 atualizada, Em andamento, sem ativação/publicação.
+
 **Resultado vigente — roteiro47:** [Play: recebimento/licença](mobile/47-play-prontidao-testadores.md). #12/Projects Em andamento P1, conferido ao vivo. Perfil mostra Adicionar forma de pagamento; lista AP1303 — teste fechado com7 usuários está desmarcada no Teste de licença. Titular precisa concluir/conferir recebimento e informar conta Google usada para instalar no Android. Aviso de status de comerciante até fevereiro de2027 registrado, sem declaração inferida. GET local de inventário bloqueado por impersonação403; não implica falha do runtime. Produtos não reconfirmados nesta rodada, sem IAM/ativação/cobrança/publicação. Compras seguem desligadas. Próximo: pré-requisitos #12, depois candidata compatível e V8 #9/#15. Roteiros abaixo são históricos.
 
 

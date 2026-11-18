@@ -16,6 +16,12 @@ GET de inventário tentou usar a identidade dedicada via credencial local e rece
 
 ## Próxima sequência
 
+### Confirmação posterior do titular
+
+Titular confirmou que instalou o app no Android com a mesma conta Google publicadora observada no Console. A conta publicadora já é considerada testadora de licença pela documentação oficial abaixo. Para esse teste individual, não é necessário selecionar a lista inteira de sete usuários. Cadastro da identidade de teste confirmado; compra, aviso de teste, produtos ativos e ciclo completo ainda não homologados. Não registrar o endereço pessoal no repositório.
+
+As referências abaixo a confirmar o e-mail ficam superadas por essa confirmação. Recebimento/verificações e candidata compatível continuam pendentes.
+
 1. Titular concluir/conferir recebimento e verificações diretamente na Play Console.
 2. Confirmar o e-mail Google que instalou o app no Android; preparar a licença de teste correspondente e verificar persistência da seleção.
 3. Conferir produtos/planos-base atuais e preparar ativação controlada para teste, após revisão dos gates e da candidata.
