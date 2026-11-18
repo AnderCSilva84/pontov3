@@ -1,6 +1,9 @@
 # Retomada no VS Code — 17/11/2026
 
 
+**Resultado vigente — roteiro46:** [V5 web/chaves de sessão](mobile/46-v5-web-e-chaves-sessao.md). V5 local concluído com Android45 e Chrome desktop/360px: Planos completos, Compras, Escritório/cadastro, histórico e navegação/foco conferidos. Corrigidas keys irmãs duplicadas em App.jsx com prefixos por componente, mantendo uid/grupo e recriação por sessão; lint/build final aprovados e aviso observado não repetiu após recarga. Sem APK novo/publicação. PWA instalada/offline e candidata final permanecem V10. #16 Em andamento, #13 Em validação. Próxima prioridade #12→#9→#7, preservando V3 integração e V6 ponto. Chrome restaurado, conta fictícia conectada.
+
+
 **Resultado vigente — roteiro45:** [Interface Android V5](mobile/45-interface-integrada-android.md). V5 parcial: Planos/Compras/histórico/cadastro/terminal Free medidos na WebView em320/360/412/1280 e fonte raiz ampliada em360; teclado e foco reais, foto sintética salvar/remover/iniciais, histórico cinco→seis itens aprovados. Seis testes passaram. Sem mudança de produto ou instalação. Captura1280 limitada pelo compositor nativo; não aprovar desktop com base nela. Falta Chrome/PWA real, aguardando aba local selecionada. Fonte/viewport e conta administrativa restaurados, CDP removido. #16 Em andamento/#13 Em validação, sem publicação.
 
 

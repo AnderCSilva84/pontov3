@@ -1,5 +1,7 @@
 # V5: interface integrada no Android — 17/11/2026
 
+Atualização: a parte web foi concluída localmente no [roteiro46](46-v5-web-e-chaves-sessao.md). As caixas abaixo preservam o estado da rodada Android; candidata final/PWA instalada continuam fora desse aceite local.
+
 ## Resultado parcial
 
 - [x] Planos, Compras, histórico vazio/preenchido, ficha existente e terminal Free carregados com dados locais fictícios; medir larguras320/360/412/1280 na mesma sessão de depuração. Em360, ampliar a fonte raiz de16px para32px e conferir quebras de texto.
