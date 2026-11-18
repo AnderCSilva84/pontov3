@@ -62,3 +62,7 @@ Candidata Play QA8 assinada gerada e verificada localmente após conferir maior 
 ## Avanço V8/V10 — 18/11/2026, roteiro59
 
 QA8 publicada somente no teste interno, Disponível para testadores internos confirmado no Console. Sem erros bloqueantes/perda de compatibilidade,2avisos de diagnóstico. Código8 consumido; hash58 preservado. Atualização física8 e compra fictícia/ciclo completo ainda pendentes. Perfil ainda solicita verificação bancária. Nenhuma ativação/gate/compra ou produção. Não marcar V8/V10 concluídos por causa do envio.
+
+## V6 — resultado físico Free parcial,18/11/2026 (roteiro60)
+
+Duas sequências completas feitas pelo titular no Android:8registros/2dias independentes/0jornadas abertas, autoria do titular/local/GPS coerentes. Checkbox, encerramento, terceiro fora da seleção, seleção2/2 e recusa de novo cadastro aprovados; backend confirmou3cadastros originais preservados no cenário com excedente legado. Terminal fica em Ponto. Restam rejeições GPS/raio/conexão, repetição pelo mesmo operacaoId e ponto pago. Não reabrir/apagar marcações nem fingir GPS/relógio para nova jornada. V6 permanece parcial; #9/#16 Em andamento.
