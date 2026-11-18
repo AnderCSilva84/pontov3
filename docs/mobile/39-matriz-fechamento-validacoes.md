@@ -25,7 +25,7 @@ Edição Play: envio interno7 e relato de atualização/sessão/abertura básica
 
 As linhas não são dez testes únicos nem dez tarefas prontas para execução: V1/V8/V9 têm implementação; V3/V6/V8 exigem ambiente/contas/local. Não contar caixas abertas antigas como número de defeitos. Morte do processo/suspensão prolongada não foi homologada; não converter isso automaticamente em requisito de guardar rascunhos pessoais em disco. Testar sessão/dados salvos na regressão; eventual recuperação de rascunho após encerramento exige definição própria.
 
-**V8 — conferência externa de17/11, roteiro47:** perfil Play ainda oferece Adicionar forma de pagamento; lista de7 testadores desmarcada em Teste de licença. Falta conta Google efetiva do Android e conclusão de recebimento/verificações pelo titular. #12 segue Em andamento. Inventário via credencial local403 por impersonação não homologa nem reprova runtime. Sem ativação/publicação/cobrança; detalhes em [roteiro47](47-play-prontidao-testadores.md).
+**V8 — estado atualizado pelos roteiros47–49:** titular confirmou conta Android igual à publicadora/licenciada e adicionou forma de recebimento; aguarda ação da Play para verificação bancária. Três bases mensais Brasil reconfirmadas em rascunho a14,90/29,90/49,90. #12 segue Em andamento com espera externa. Cliente ainda não inicia compra QA: flag nativa e podeComprar permanecem false. Próximo trabalho independente da loja: fluxo QA #9, depois concessão #14; sequência completa em [roteiro49](49-prioridades-espera-play.md). Não refazer cadastro bancário nem inferir aceite de compra/ACK/RTDN. Sem ativação/publicação/cobrança.
 
 ## Ordem para encerrar o escopo atual
 
