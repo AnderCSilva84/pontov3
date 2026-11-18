@@ -58,3 +58,7 @@ Ao terminar cada execução, registrar ID Vn, ambiente/versão, ação, resultad
 ## Avanço V8/V10 — 18/11/2026, roteiro58
 
 Candidata Play QA8 assinada gerada e verificada localmente após conferir maior código7 na lista completa da Play. Cinco testes QA, validador, Gradle/lint vital, bundletool, jarsigner e609payloads com assinatura conferidos. Assets/stamp extraídos do AAB; pacote final, sem emuladores/debug. Gates remotos continuam5false/0grupos; reserva57 expirada. Ainda sem envio/instalação ou compra, portanto V8 e V10 permanecem pendentes. Próximo: revisão/envio interno e sessão controlada para compra fictícia/API/direito/ACK/RTDN. Roteiro58 e JSON sanitizado registram hash/limites.
+
+## Avanço V8/V10 — 18/11/2026, roteiro59
+
+QA8 publicada somente no teste interno, Disponível para testadores internos confirmado no Console. Sem erros bloqueantes/perda de compatibilidade,2avisos de diagnóstico. Código8 consumido; hash58 preservado. Atualização física8 e compra fictícia/ciclo completo ainda pendentes. Perfil ainda solicita verificação bancária. Nenhuma ativação/gate/compra ou produção. Não marcar V8/V10 concluídos por causa do envio.
