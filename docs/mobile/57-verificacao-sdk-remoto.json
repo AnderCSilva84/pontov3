@@ -1,0 +1,40 @@
+{
+  "projeto": "ponto-app-1c55a",
+  "verificadoEm": "2026-11-18T14:26:19.164Z",
+  "fixture": "Free fictício da rodada27",
+  "sdk": "Firebase Web em página local, endpoints remotos",
+  "aprovado": true,
+  "consulta": {
+    "ok": true,
+    "modo": "ativo",
+    "titular": true,
+    "homologacao": true,
+    "inicio": true
+  },
+  "autorizacao": {
+    "ok": true,
+    "data": {
+      "autorizada": true,
+      "teste": true,
+      "produtoId": "ta_no_ponto_prata",
+      "validoAte": 1795012793344
+    }
+  },
+  "repeticao": {
+    "ok": false,
+    "code": "functions/resource-exhausted"
+  },
+  "preservacao": {
+    "configuracaoAusenteRestaurada": true,
+    "gatesLigados": 0,
+    "gruposPermitidos": 0,
+    "inventarioGrupoInalterado": true,
+    "direitosCriados": 0,
+    "comprasCriadas": 0,
+    "entregasCriadas": 0,
+    "reservaPrivadaCriada": true
+  },
+  "compraPlayIniciada": false,
+  "cobrancaIniciada": false,
+  "deployExecutado": false
+}

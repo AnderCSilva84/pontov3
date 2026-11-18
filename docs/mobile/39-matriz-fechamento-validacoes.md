@@ -29,6 +29,8 @@ As linhas não são dez testes únicos nem dez tarefas prontas para execução: 
 
 ## Ordem para encerrar o escopo atual
 
+**V8/V10 — SDK remoto57 em18/11:** titular fictício autenticado, disponibilidade e primeira reserva QA aprovadas; repetição negada. Cinco gates limitados à fixture durante teste, depois configuração original ausente restaurada. Inventário igual,0direito/compra/entrega; reserva15min preservada. Não é compra ou candidata Android homologada. Próximo: maior código, assinatura/config QA e candidata positiva; [roteiro57](57-sdk-remoto-autenticado.md). Sem novo deploy/publicação/cobrança.
+
 **V8/V10 — implantação56 em18/11:** lote2 implantado após autorização do titular: nova entrada criada+consulta atualizada, ACTIVE/Node24,401 anônimo.61 demais Functions, gates, Rules e inventários preservados; sem ativação/grupo/cobrança. Nova callable não está mais404. Próximo: grupo explícito, habilitação reversível e SDK remoto autenticado; candidata/compra seguem pendentes. [Roteiro56](56-deploy-seletivo-play-qa.md).
 
 **V8/V10 — revisão remota55 em18/11:**5 gates desligados,0grupos permitidos, Rules ainda iguais à base publicada. Fixture Free tem excesso1 funcionário; demoPlay antigo em transição. Ambos sem direito/compras/entregas/jornadas abertas; nenhum escolhido/alterado para compra. Lote seletivo2 Functions atualizado no manifesto55, sem Rules/RTDN. Próximo: implantação/smoke bloqueado e depois escolha de grupo/SDK remoto/candidata. Sem nova suíte, escrita ou publicação; [roteiro55](55-grupo-gates-regras-remotos.md).
