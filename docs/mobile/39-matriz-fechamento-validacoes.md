@@ -29,6 +29,8 @@ As linhas não são dez testes únicos nem dez tarefas prontas para execução: 
 
 ## Ordem para encerrar o escopo atual
 
+**V8/V10 — revisão remota55 em18/11:**5 gates desligados,0grupos permitidos, Rules ainda iguais à base publicada. Fixture Free tem excesso1 funcionário; demoPlay antigo em transição. Ambos sem direito/compras/entregas/jornadas abertas; nenhum escolhido/alterado para compra. Lote seletivo2 Functions atualizado no manifesto55, sem Rules/RTDN. Próximo: implantação/smoke bloqueado e depois escolha de grupo/SDK remoto/candidata. Sem nova suíte, escrita ou publicação; [roteiro55](55-grupo-gates-regras-remotos.md).
+
 **V8/V10 — configuração54 em18/11:** variante Play QA e assets isolados implementados; padrãofalse das três variantes e recusas de opt-in/assinatura conferidos no Gradle.9 testes direcionados, geral408/68 ignorados/0falhas. Sem build QA positivo/configuração aprovada ou geração de artefato. Próximo: revisão remota do grupo/gates/regras e lote seletivo, SDK remoto e candidata; detalhes no [roteiro54](54-configuracao-candidata-qa.md). Hashes do manifesto53 anteriores a esta mudança não autorizam execução.
 
 **V8/V10 — revisão53 em18/11:** lote QA2 endpoints; integrado4+Rules. Metadados remotos confirmam3 existentesACTIVE e nova callable404, sem verificar gates/regras efetivos. Código7 consumido, assinatura ausente no processo, assets release antigos e flag nativa=false sem variante QA separada. Próxima implementação: isolar configuração de candidata QA, sem habilitar nada; depois revisão/implantação seletiva e testes remotos/candidata. Manifesto e limites no [roteiro53](53-revisao-implantacao-candidata-play.md). Sem nova suíte ou publicação nesta revisão.
