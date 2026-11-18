@@ -1,6 +1,8 @@
 # Retomada no VS Code — 17/11/2026
 
-**Prioridade vigente — roteiro49:** [Projects durante espera da Play](mobile/49-prioridades-espera-play.md). Titular aguarda verificação bancária pela Play; não pedir novo cadastro. #12 Em andamento com espera externa. Avançar código QA #9 → concessão administrativa #14; ponto físico V6 e FCM negócio têm dependências de ambiente, sem depender de cobrar. Mercado Pago e revisão delta de entrega também podem avançar localmente. #7 resume apenas pendências reais; não repetir V1/V4/V5 locais aprovados. Esta rodada só auditou/documentou, sem implementar, ativar ou publicar.
+**Decisão vigente — roteiro50:** [#14 cancelada](mobile/50-cancelamento-acesso-criador.md). Titular quer assinar pelo fluxo normal, sem concessão especial Diamante. #14 fechada not_planned; Projects Concluído com título [Cancelada], sem checkboxes de implementação marcados. V9 retirado do lançamento; menções antigas à concessão são históricas. Seguir #9 fluxo QA → V6/FCM conforme ambiente → Mercado Pago/candidata. Nenhuma compra ou cobrança iniciada.
+
+**Prioridade vigente — roteiro49:** [Projects durante espera da Play](mobile/49-prioridades-espera-play.md). Titular aguarda verificação bancária pela Play; não pedir novo cadastro. #12 Em andamento com espera externa. Avançar código QA #9; #14 cancelada pelo titular; ponto físico V6 e FCM negócio têm dependências de ambiente, sem depender de cobrar. Mercado Pago e revisão delta de entrega também podem avançar localmente. #7 resume apenas pendências reais; não repetir V1/V4/V5 locais aprovados. Esta rodada só auditou/documentou, sem implementar, ativar ou publicar.
 
 **Resultado vigente — roteiro48:** [planos e candidata Play](mobile/48-revisao-planos-candidata-play.md). Três bases mensais Brasil reconfirmadas ao vivo:14,90/29,90/49,90, Rascunho, carência7/suspensão53. Forma de recebimento adicionada pelo titular, mas Console pede verificação bancária. Conta Android é publicadora/licenciada (roteiro47). Candidata não pronta para compras: flag Java=false, sessão cliente podeComprar=false e HomologacaoPlay só consulta compras existentes. Próxima implementação #9/#15: iniciar compra QA com autorização/gates, processar eventos/retomada e revisão antes de ativar planos ou gerar AAB. Sem publicação/ativação/cobrança; maior versionCode não reconfirmado. #12 Em andamento.
 
@@ -62,7 +64,7 @@ Guardas de noBolsoConsulta/comprasEstimativa/comprasRelatorio e gestão privada 
 | Cobrança | Contratação nativa desabilitada; backend aceita entrega controlada de compras de TESTE, sob gates ainda desligados |
 | Grupos | Principal e antigo `demo_play_ap1303_v1` em transição; somente o grupo próprio da conta fictícia confirmada foi habilitado no Free para homologação27 |
 | Mercado Pago | Aplicação/contas de teste preparadas; integração, segredos, checkout, webhook e ciclo completo pendentes |
-| Criador | Concessão Diamante solicitada na #14, ainda não implementada |
+| Criador | #14 cancelada pelo titular; usará assinatura normal, sem concessão administrativa |
 
 ## O que está implantado
 
@@ -82,7 +84,7 @@ RTDN: tópico `projects/ponto-app-1c55a/topics/assinaturas-play-rtdn`; retomada 
 2. **#9 — homologação dedicada:** rollout de Functions/regras concluído. Revisar filas, locais e seleção do ponto, preparar testes autenticados no grupo dedicado antes de ativar regime comercial. Não usar o grupo principal para ensaios de escrita.
 3. **#9/#12/#15 — cobrança Android:** concluir produtos/testadores e fluxo de compra controlado; verificar acesso, ACK, renovação, cancelamento, expiração, restauração e conflitos de canal. O AAB7 não abre compras.
 4. **#9 — Mercado Pago/PWA:** implementar e homologar canal web, com segredos exclusivamente no backend. Nenhuma credencial no chat, `VITE_*` ou repositório.
-5. **#13/#14:** validar refino visual no aparelho e implementar concessão do criador protegida no servidor, separada de pagamento/recibo.
+5. **#13:** validar refino na candidata final. #14 cancelada; não implementar concessão do criador.
 6. **#6/#7:** fechar publicação coordenada e critérios da versão completa. Aprovação de acesso à faixa Produção não significa aplicativo publicado.
 
 A prioridade atual de lançamento é homologar o cliente7 com o backend/regras já publicados, conforme roteiro26. Não repetir o deploy nem ativar assinaturas apenas para tentar acelerar essa validação.
