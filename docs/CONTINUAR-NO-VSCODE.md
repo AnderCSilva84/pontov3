@@ -1,5 +1,7 @@
 # Retomada no VS Code — 17/11/2026
 
+**Resultado vigente — roteiro47:** [Play: recebimento/licença](mobile/47-play-prontidao-testadores.md). #12/Projects Em andamento P1, conferido ao vivo. Perfil mostra Adicionar forma de pagamento; lista AP1303 — teste fechado com7 usuários está desmarcada no Teste de licença. Titular precisa concluir/conferir recebimento e informar conta Google usada para instalar no Android. Aviso de status de comerciante até fevereiro de2027 registrado, sem declaração inferida. GET local de inventário bloqueado por impersonação403; não implica falha do runtime. Produtos não reconfirmados nesta rodada, sem IAM/ativação/cobrança/publicação. Compras seguem desligadas. Próximo: pré-requisitos #12, depois candidata compatível e V8 #9/#15. Roteiros abaixo são históricos.
+
 
 **Resultado vigente — roteiro46:** [V5 web/chaves de sessão](mobile/46-v5-web-e-chaves-sessao.md). V5 local concluído com Android45 e Chrome desktop/360px: Planos completos, Compras, Escritório/cadastro, histórico e navegação/foco conferidos. Corrigidas keys irmãs duplicadas em App.jsx com prefixos por componente, mantendo uid/grupo e recriação por sessão; lint/build final aprovados e aviso observado não repetiu após recarga. Sem APK novo/publicação. PWA instalada/offline e candidata final permanecem V10. #16 Em andamento, #13 Em validação. Próxima prioridade #12→#9→#7, preservando V3 integração e V6 ponto. Chrome restaurado, conta fictícia conectada.
 

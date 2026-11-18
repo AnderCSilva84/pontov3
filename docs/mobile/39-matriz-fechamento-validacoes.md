@@ -25,6 +25,8 @@ Edição Play: envio interno7 e relato de atualização/sessão/abertura básica
 
 As linhas não são dez testes únicos nem dez tarefas prontas para execução: V1/V8/V9 têm implementação; V3/V6/V8 exigem ambiente/contas/local. Não contar caixas abertas antigas como número de defeitos. Morte do processo/suspensão prolongada não foi homologada; não converter isso automaticamente em requisito de guardar rascunhos pessoais em disco. Testar sessão/dados salvos na regressão; eventual recuperação de rascunho após encerramento exige definição própria.
 
+**V8 — conferência externa de17/11, roteiro47:** perfil Play ainda oferece Adicionar forma de pagamento; lista de7 testadores desmarcada em Teste de licença. Falta conta Google efetiva do Android e conclusão de recebimento/verificações pelo titular. #12 segue Em andamento. Inventário via credencial local403 por impersonação não homologa nem reprova runtime. Sem ativação/publicação/cobrança; detalhes em [roteiro47](47-play-prontidao-testadores.md).
+
 ## Ordem para encerrar o escopo atual
 
 1. #16: V1 e V2, depois V3, V4/V5. Preparar FCM em paralelo à disponibilidade do ambiente, sem produção. Reutilizar os testes já aprovados; só repetir após mudança relevante ou na candidata integrada.
