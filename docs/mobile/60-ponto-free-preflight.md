@@ -15,3 +15,15 @@ Solicitado ao titular abrir a edição atualizada pela Play, entrar na conta fic
 Ordem: confirmar terminal e bloqueio sem confirmação individual; validar GPS/local; executar sequência de func1 e func2; conferir autoria/horários/registros no backend; validar seleção máxima de dois, recusa de novo cadastro e bloqueios em ensaios controlados. Preservar terceiro/histórico; não fabricar GPS nem simular marcações com Admin SDK. Teste de repetição precisa provar mesmo operacaoId, não apenas cliques sucessivos.
 
 Sem mudança funcional ou suíte repetida. Backend valida titular e funcionário separadamente, utiliza relógio do servidor e recibo transacional para impedir duplicação. A existência do local no banco não substitui esse percurso físico. #9/#16 seguem Em andamento; banco da Play não é dependência deste ensaio Free.
+
+## Primeira marcação física — 18/11/2026
+
+Titular localizou o terminal na seção **Ponto**, corrigindo a orientação anterior de Gestão, e informou entrada confirmada. Leitura independente do backend confirmou Teste func1, ENTRADA em18/11/2026 às18:30 (Fortaleza), status confirmado, origem terminal_titular, autor titular e autoria coerentes, local/GPS presentes. Coordenadas/IDs omitidos. Um registro e uma jornada aberta, sem outras marcações. Evidência local qa60-marcacoes.json.
+
+Disponibilidade e entrada com GPS/local aprovadas neste cenário. Bloqueio antes da confirmação individual não observado; não aprovado. Próximo: intervalo, retorno e saída de func1, depois func2; limites/rejeições/repetição ainda pendentes. Nenhuma marcação pelo agente ou mudança de código/deploy/cobrança. #9/#16 atualizadas; V6 parcial.
+
+**Intervalo confirmado:** titular informou confirmação; leitura backend18/11 encontrou SAIDA_INTERVALO de func1 às18:32, entrada18:30 preservada. Dois registros com autoria do titular/local/GPS coerentes; retorno e saída ainda nulos. Jornada aberta em intervalo; próximo Retornar do intervalo. Projects #9/#16 atualizado, sem escrita pelo agente ou nova suíte.
+
+**Retorno confirmado:** leitura backend18/11 confirmou ENTRADA_INTERVALO de func1 às18:34, entrada18:30 e intervalo18:32 preservados. Três registros com autoria do titular/local/GPS coerentes; saída nula. Próximo Registrar saída, depois func2. Projects #9/#16 atualizado; V6 parcial, sem escrita pelo agente ou nova suíte.
+
+**Jornada func1 encerrada:** backend18/11 confirmou saída18:35, com entrada18:30/intervalo18:32/retorno18:34 preservados. Quatro registros confirmados, origem terminal_titular/autoria/local/GPS coerentes. Sequência física de func1 aprovada; func2, limites e rejeições/repetição continuam pendentes. Projects #9/#16 atualizado. Próximo selecionar func2 e conferir horários independentes antes da entrada.
