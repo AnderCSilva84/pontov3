@@ -1,5 +1,7 @@
 # Retomada no VS Code — 18/11/2026
 
+**Rodada60 — sequências Free concluídas:** func1 entrada18:30/intervalo18:32/retorno18:34/saída18:35; func2 18:37/18:40/18:41/18:42. Backend confirmou8registros,2dias independentes,0jornadas abertas, autoria/local/GPS coerentes. Titular confirmou isolamento visual e checkbox. Terminal fica em Ponto, não Gestão. Próximo: jornada encerrada, terceiro/limite2, rejeições e repetição controlada; ponto pago pendente. V6 parcial, #9/#16 atualizadas, sem deploy/cobrança. Não repetir sequências como se estivessem pendentes.
+
 **Rodada60 — ponto Free físico:** [pré-checagem](mobile/60-ponto-free-preflight.md) concluída por leitura remota: titular/grupo corretos, Free comercial, func1/func2 selecionados,1local ativo autorizado para ambos,3funcionários preservados,0jornadas abertas/0registros. Android USB conectado. Aguardando titular abrir conta fictícia na edição Play e confirmar terminal; ainda sem marcação/GPS físico/limites aprovados. Não repetir ativação27 nem alterar coordenadas/seleção. Sem escrita/deploy/compra. #9/#16 Em andamento.
 
 **Retorno após roteiro59 — 18/11/2026:** titular confirmou atualização com abertura normal e conta preservada. Checagem básica pós-atualização aprovada por relato; sem leitura independente do código instalado ou compra homologada. Próximo: prontidão externa bancária/produtos e sessão controlada de compra fictícia. Não repetir pedido de abertura/login.

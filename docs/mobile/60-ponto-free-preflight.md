@@ -27,3 +27,13 @@ Disponibilidade e entrada com GPS/local aprovadas neste cenário. Bloqueio antes
 **Retorno confirmado:** leitura backend18/11 confirmou ENTRADA_INTERVALO de func1 às18:34, entrada18:30 e intervalo18:32 preservados. Três registros com autoria do titular/local/GPS coerentes; saída nula. Próximo Registrar saída, depois func2. Projects #9/#16 atualizado; V6 parcial, sem escrita pelo agente ou nova suíte.
 
 **Jornada func1 encerrada:** backend18/11 confirmou saída18:35, com entrada18:30/intervalo18:32/retorno18:34 preservados. Quatro registros confirmados, origem terminal_titular/autoria/local/GPS coerentes. Sequência física de func1 aprovada; func2, limites e rejeições/repetição continuam pendentes. Projects #9/#16 atualizado. Próximo selecionar func2 e conferir horários independentes antes da entrada.
+
+**Func2: isolamento/checkbox e entrada:** titular confirmou horários vazios ao trocar para func2 e botão desabilitado até marcar a confirmação do nome. Proteção antes da confirmação individual agora aprovada por relato físico. Backend18/11 confirmou entrada de func2 às18:37, com origem/autoria/local/GPS coerentes; func1 permaneceu encerrado18:35 com quatro horários preservados. Cinco registros/duas jornadas independentes, só func2 aberto. Próximo iniciar intervalo de func2. Projects #9/#16 atualizado, V6 parcial.
+
+**Intervalo func2:** backend18/11 confirmou SAIDA_INTERVALO às18:40, entrada18:37 preservada e retorno/saída nulos. Origem terminal_titular/autoria/local/GPS coerentes; func1 intacto, seis registros/duas jornadas independentes. Próximo Retornar do intervalo de func2. Projects #9/#16 atualizado; V6 parcial, sem escrita pelo agente.
+
+**Retorno func2:** backend18/11 confirmou ENTRADA_INTERVALO às18:41, com entrada18:37/intervalo18:40 preservados e saída nula. Origem/autoria/local/GPS coerentes; func1 encerrado intacto. Sete registros/duas jornadas independentes, só func2 aberto após retorno. Próximo Registrar saída de func2. Projects #9/#16 atualizado, V6 parcial, sem escrita pelo agente.
+
+## Resultado consolidado das duas sequências
+
+Backend18/11 confirmou saída de func2 às18:42. Func1:18:30→18:32→18:34→18:35; func2:18:37→18:40→18:41→18:42. Oito registros confirmados, dois dias independentes, nenhuma jornada aberta; origem terminal_titular/autoria/local/GPS coerentes em todos. Isolamento visual e checkbox aprovados por relato físico do titular. Não comprova idempotência por mesmo operacaoId nem rejeições de GPS/conexão/raio/cota. Ponto pago continua pendente. Próximo: confirmar botão Jornada encerrada desabilitado, depois terceiro fora da seleção e limite de dois, sem arquivar/excluir funcionários. #9/#16 atualizadas; V6 parcial, sem alteração funcional/deploy/cobrança.
