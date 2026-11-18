@@ -29,6 +29,8 @@ As linhas não são dez testes únicos nem dez tarefas prontas para execução: 
 
 ## Ordem para encerrar o escopo atual
 
+**V8/V10 — implantação56 em18/11:** lote2 implantado após autorização do titular: nova entrada criada+consulta atualizada, ACTIVE/Node24,401 anônimo.61 demais Functions, gates, Rules e inventários preservados; sem ativação/grupo/cobrança. Nova callable não está mais404. Próximo: grupo explícito, habilitação reversível e SDK remoto autenticado; candidata/compra seguem pendentes. [Roteiro56](56-deploy-seletivo-play-qa.md).
+
 **V8/V10 — revisão remota55 em18/11:**5 gates desligados,0grupos permitidos, Rules ainda iguais à base publicada. Fixture Free tem excesso1 funcionário; demoPlay antigo em transição. Ambos sem direito/compras/entregas/jornadas abertas; nenhum escolhido/alterado para compra. Lote seletivo2 Functions atualizado no manifesto55, sem Rules/RTDN. Próximo: implantação/smoke bloqueado e depois escolha de grupo/SDK remoto/candidata. Sem nova suíte, escrita ou publicação; [roteiro55](55-grupo-gates-regras-remotos.md).
 
 **V8/V10 — configuração54 em18/11:** variante Play QA e assets isolados implementados; padrãofalse das três variantes e recusas de opt-in/assinatura conferidos no Gradle.9 testes direcionados, geral408/68 ignorados/0falhas. Sem build QA positivo/configuração aprovada ou geração de artefato. Próximo: revisão remota do grupo/gates/regras e lote seletivo, SDK remoto e candidata; detalhes no [roteiro54](54-configuracao-candidata-qa.md). Hashes do manifesto53 anteriores a esta mudança não autorizam execução.
