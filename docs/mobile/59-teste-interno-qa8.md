@@ -29,3 +29,7 @@ Titular orientado a atualizar pela mesma conta da Play, sem desinstalar/limpar d
 Antes da compra: confirmar prontidão externa dos produtos e conta licenciada, atualização8 e fixture correta. Preparar habilitação controlada somente para a fixture e execução acompanhada; conferir meio fictício na janela da loja e cancelar se aparecer pagamento real. Depois validar compra→API→direito/cota→ACK/RTDN e demais estados. Nenhuma compra fictícia ou real iniciada nesta rodada.
 
 #7/#9/#12 permanecem Em andamento; #11 acompanha em validação. Publicação de produção, Mercado Pago, GPS/ponto físico e regressão integrada permanecem pendentes. #14 cancelada.
+
+## Retorno do titular — 18/11/2026
+
+Após o pedido de atualizar pela Play sem desinstalar/limpar dados, titular confirmou: “Abriu e manteve a conta”. Abertura e preservação da sessão após a atualização aprovadas por relato do usuário. Sem leitura independente do versionCode instalado; não comprova compra, persistência integral, GPS ou regressão completa. Supera a pendência de retorno básico acima. Prontidão externa bancária/produtos e compra fictícia completa continuam pendentes; nenhuma ativação ou cobrança nesta confirmação.
