@@ -1,11 +1,18 @@
 apply plugin: 'com.android.application'
 
+// Opt-in restrito à variante Play QA; não muda debug/release público.
+def playQaOptIn = project.findProperty('ap1303PlayQa') == 'true'
+if (playQaOptIn && (project.findProperty('ap1303Assinatura') != 'true' || gradle.startParameter.taskNames.any { it.toLowerCase().contains('debug') || it.toLowerCase().contains('release') })) {
+    throw new GradleException('Opt-in Play QA exige assinatura autorizada e tarefas somente PlayQa.')
+}
+
 android {
     sourceSets {
         // Assets de teste nunca entram no release por heranca de main.
         main.assets.srcDirs = []
         debug.assets.srcDirs = ['src/main/assets']
         release.assets.srcDirs = ['src/release/assets']
+        playQa.assets.srcDirs = ['src/playQa/assets']
     }
     buildFeatures { buildConfig true }
     namespace = "br.dev.acstech.ap1303.dev"
@@ -32,12 +39,19 @@ android {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }
+        playQa {
+            initWith release
+            matchingFallbacks = ['release']
+            debuggable false
+            buildConfigField 'boolean', 'BILLING_COMPRAS_HABILITADAS', playQaOptIn ? 'true' : 'false'
+        }
     }
 }
 
 // Identidade apenas da variante final. Release continua bloqueado abaixo.
 androidComponents {
-    onVariants(selector().withBuildType('release')) { variant ->
+    onVariants(selector().all()) { variant ->
+        if (!(variant.buildType in ['release', 'playQa'])) return
         variant.applicationId.set('br.dev.acstech.ap1303')
         variant.outputs.each { output ->
             output.versionName.set('1.0.0')
@@ -92,6 +106,23 @@ repositories {
     flatDir{
         dirs '../capacitor-cordova-android-plugins/src/main/libs', 'libs'
     }
+}
+
+def validarPlayQa = tasks.register('validarCandidataPlayQa') {
+    doLast {
+        if (!playQaOptIn || project.findProperty('ap1303Assinatura') != 'true') throw new GradleException('Play QA desativado: exige opt-in e assinatura autorizada.')
+        if (project.findProperty('ap1303ArtefatoLocal') == 'true') throw new GradleException('Play QA não aceita dispensa de requisitos de distribuição.')
+        def nodeLocal = rootProject.file('../node_modules/node/bin/' + (System.getProperty('os.name').toLowerCase().contains('windows') ? 'node.exe' : 'node'))
+        def resultado = providers.exec {
+            workingDir rootProject.projectDir.parentFile
+            commandLine nodeLocal.absolutePath, 'scripts/android-play-qa-validacao.mjs'
+            ignoreExitValue = true
+        }.result.get()
+        if (resultado.exitValue != 0) throw new GradleException('Candidata Play QA bloqueada pelos requisitos acima.')
+    }
+}
+tasks.configureEach { task ->
+    if (task.name.toLowerCase().contains('playqa') && task.name != 'validarCandidataPlayQa') task.dependsOn(validarPlayQa)
 }
 
 dependencies {

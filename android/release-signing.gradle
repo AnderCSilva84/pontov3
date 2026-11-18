@@ -38,6 +38,7 @@ android.signingConfigs {
     }
 }
 android.buildTypes.release.signingConfig = android.signingConfigs.upload
+android.buildTypes.playQa.signingConfig = android.signingConfigs.upload
 
 tasks.register('validarChaveUpload') {
     doLast {

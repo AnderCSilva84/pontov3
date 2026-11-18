@@ -1,0 +1,8 @@
+{
+  "canal": "teste_interno",
+  "versionCode": null,
+  "comprasTesteAprovadas": false,
+  "backendQaValidado": false,
+  "grupoQaValidado": false,
+  "contaLicenciadaConfirmada": false
+}

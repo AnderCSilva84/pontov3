@@ -29,6 +29,8 @@ As linhas não são dez testes únicos nem dez tarefas prontas para execução: 
 
 ## Ordem para encerrar o escopo atual
 
+**V8/V10 — configuração54 em18/11:** variante Play QA e assets isolados implementados; padrãofalse das três variantes e recusas de opt-in/assinatura conferidos no Gradle.9 testes direcionados, geral408/68 ignorados/0falhas. Sem build QA positivo/configuração aprovada ou geração de artefato. Próximo: revisão remota do grupo/gates/regras e lote seletivo, SDK remoto e candidata; detalhes no [roteiro54](54-configuracao-candidata-qa.md). Hashes do manifesto53 anteriores a esta mudança não autorizam execução.
+
 **V8/V10 — revisão53 em18/11:** lote QA2 endpoints; integrado4+Rules. Metadados remotos confirmam3 existentesACTIVE e nova callable404, sem verificar gates/regras efetivos. Código7 consumido, assinatura ausente no processo, assets release antigos e flag nativa=false sem variante QA separada. Próxima implementação: isolar configuração de candidata QA, sem habilitar nada; depois revisão/implantação seletiva e testes remotos/candidata. Manifesto e limites no [roteiro53](53-revisao-implantacao-candidata-play.md). Sem nova suíte ou publicação nesta revisão.
 
 **V8 — Android/SDK local em18/11 (roteiro52):** painel QA e consulta sem compra aprovados no debug físico; SDK real diagnóstico na WebView exercitou callable/Auth locais, inclusive reserva e negações. Mensagem de build bloqueado corrigida;19 testes/lint/build/Gradle aprovados. Não certifica botão de início (oculto), pacote Play ou endpoint publicado. Próximo: revisão de implantação/candidata/grupo antes de habilitar. Zero direito/recibo QA; conta/config restauradas, sem publicação/cobrança.

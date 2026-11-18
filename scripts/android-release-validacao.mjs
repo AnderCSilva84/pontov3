@@ -3,7 +3,7 @@ import {pathToFileURL} from 'node:url';
 import process from 'node:process';
 
 // Valida somente arquivos locais. Não inicializa SDK, não consulta rede e não habilita release.
-export function validarConfiguracaoRelease(c,{capacitor={},stamp={},google={},assinatura={},arquivoExiste=existsSync,env={},somenteArtefato=false}={}){
+export function validarConfiguracaoRelease(c,{capacitor={},stamp={},google={},assinatura={},arquivoExiste=existsSync,env={},somenteArtefato=false,canalPlayQa=false}={}){
  const erros=[];
  const exigir=(ok,mensagem)=>{if(!ok)erros.push(mensagem);};
  const texto=v=>typeof v==='string'&&v.trim().length>0&&!/exemplo|example|placeholder|definir|pendente/i.test(v);
@@ -23,6 +23,7 @@ export function validarConfiguracaoRelease(c,{capacitor={},stamp={},google={},as
  exigir(!capacitor.server?.url&&!capacitor.server?.allowNavigation,'Remover navegação remota/server.url do pacote.');
  exigir(capacitor.android?.allowMixedContent===false,'Mixed content deve continuar desabilitado.');
  exigir(stamp.destino==='producao'&&stamp.emuladores===false&&!stamp.host&&stamp.projectId===c.firebaseProjectId,'Assets não são de lançamento: destino, projeto e ausência de emuladores precisam corresponder.');
+ exigir(canalPlayQa ? stamp.canalDistribuicao==='play-qa' : !stamp.canalDistribuicao,'Assets QA não podem ser usados como release público.');
  exigir(google.project_info?.project_id===c.firebaseProjectId&&google.client?.some(x=>x.client_info?.android_client_info?.package_name===c.applicationId),'Configuração Firebase Android final ausente ou divergente.');
  exigir(texto(assinatura.storeFile)&&arquivoExiste(assinatura.storeFile),'Keystore de upload autorizada não disponível localmente.');
  exigir(texto(assinatura.keyAlias),'Alias de assinatura não configurado.');
