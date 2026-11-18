@@ -29,6 +29,8 @@ As linhas não são dez testes únicos nem dez tarefas prontas para execução: 
 
 ## Ordem para encerrar o escopo atual
 
+**Avanço V8 em18/11 (roteiro51):** início de compra QA implementado localmente, com autorização/reserva servidor e fila de eventos/consulta/retomada.19 testes cliente e19 de emuladores aprovados; geral403/68 ignorados/0falhas, lint/build aprovados. Não ativado nem publicado. Substitui a indicação anterior de início ausente; QA físico/SDK da candidata e compra/API/ACK/RTDN reais continuam abertos. #14/V9 cancelada.
+
 1. #16: V1 e V2, depois V3, V4/V5. Preparar FCM em paralelo à disponibilidade do ambiente, sem produção. Reutilizar os testes já aprovados; só repetir após mudança relevante ou na candidata integrada.
 2. #12: pré-requisitos de loja; #9/#15: V6 e V8. Acompanhar V7 na mesma candidata, evitando uma instalação por caso. #14/V9 cancelada pelo titular; criador usará assinatura normal.
 3. #7/V10: consolidar candidata única e concluir homologação/entrega. #6 e #13 têm fechamento vinculado à publicação/aceite final; não tratá-las como código novo inteiro.

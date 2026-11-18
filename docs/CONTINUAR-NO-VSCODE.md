@@ -1,4 +1,6 @@
-# Retomada no VS Code — 17/11/2026
+# Retomada no VS Code — 18/11/2026
+
+**Resultado vigente — roteiro51:** [início QA Play](mobile/51-inicio-compra-qa-play.md). #9 avançou localmente: autorização inicial servidor, reserva15min por grupo, controle de sessão/compra existente/retorno/pendência/retomada e UI QA.19 testes cliente e19 nos emuladores aprovados; suíte geral403/68 ignorados/0falhas, lint/build/sintaxe aprovados. Fixture FCM antiga corrigida, sem mudar produto. BuildConfig continua false e novo gate inicioCompraTesteAtivo não ativado. Sem APK/AAB/deploy/cobrança. Próximo: QA visual/SDK do fluxo e revisão de candidata/grupo antes de habilitar; compra/ACK/RTDN reais e duplicidade entre canais continuam pendentes. #12 aguarda banco; #14 cancelada. Registros anteriores abaixo são históricos.
 
 **Decisão vigente — roteiro50:** [#14 cancelada](mobile/50-cancelamento-acesso-criador.md). Titular quer assinar pelo fluxo normal, sem concessão especial Diamante. #14 fechada not_planned; Projects Concluído com título [Cancelada], sem checkboxes de implementação marcados. V9 retirado do lançamento; menções antigas à concessão são históricas. Seguir #9 fluxo QA → V6/FCM conforme ambiente → Mercado Pago/candidata. Nenhuma compra ou cobrança iniciada.
 

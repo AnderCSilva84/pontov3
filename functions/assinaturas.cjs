@@ -25,7 +25,8 @@ async function consultarAssinatura(raiz, request, agora = Date.now()) {
       && c?.homologacaoAtiva === true && c.entregaTesteAtiva === true && c.direitosHomologados === true
       && c.reconhecimentoTesteAtivo === true && Array.isArray(c.gruposPermitidos) && c.gruposPermitidos.includes(banco.grupoId);
     return { modo, assinatura: modo === 'ativo' ? resolverAssinatura(assinatura.data(), agora) : null,
-      titular, catalogo, contratacaoDisponivel: false, homologacaoPlayDisponivel };
+      titular, catalogo, contratacaoDisponivel: false, homologacaoPlayDisponivel,
+      inicioCompraPlayDisponivel: homologacaoPlayDisponivel && c.inicioCompraTesteAtivo === true && !assinatura.exists };
   });
 }
 

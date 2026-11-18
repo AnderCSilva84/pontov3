@@ -3,11 +3,13 @@ import { auth, functions } from './firebase';
 import { httpsCallable } from 'firebase/functions';
 import { obterGrupoAtual } from './dadosGrupo';
 import { criarSessaoPlayBilling } from '../utils/playBilling';
+import { criarFluxoCompraTeste } from '../utils/playCompraTeste';
 
 const ponte = registerPlugin('PlayBilling');
 export const playBillingDisponivel = () => Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
-export function abrirSessaoPlayBilling() {
+export function abrirSessaoPlayBilling(opcoes = {}) {
   return criarSessaoPlayBilling({
+    ...opcoes,
     ponte,
     contexto: () => auth.currentUser ? { uid: auth.currentUser.uid, grupoId: obterGrupoAtual() } : null,
     novoId: () => crypto.randomUUID(),
@@ -16,6 +18,17 @@ export function abrirSessaoPlayBilling() {
       return Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, '0')).join('');
     },
   });
+}
+
+export function abrirFluxoCompraTestePlay(user, aoEstado) {
+  if (!playBillingDisponivel()) throw Error('Teste disponível somente no Android.');
+  const conferir = () => {
+    if (auth.currentUser?.uid !== user.uid || obterGrupoAtual() !== user.grupoId) throw Error('A sessão mudou. Abra os planos novamente.');
+  };
+  conferir();
+  return criarFluxoCompraTeste({ criarSessao: abrirSessaoPlayBilling, conferir, aoEstado,
+    autorizar: async produtoId => (await httpsCallable(functions, 'autorizarInicioCompraPlayTeste')({ produtoId })).data,
+    entregar: async token => (await httpsCallable(functions, 'processarCompraPlayTeste', { timeout: 60000 })({ token })).data });
 }
 
 export async function restaurarComprasTestePlay(user) {

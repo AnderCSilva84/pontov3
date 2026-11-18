@@ -15,8 +15,9 @@ export default function Planos({ user, onNavigate }) {
     if (!android || !user?.grupoId) return;
     let atual = true;
     const sessao = abrirSessaoPlayBilling();
-    sessao.consultarProdutos().then(r => { if (atual) setLoja({ estado: 'pronto', ...r }); })
-      .catch(() => { if (atual) setLoja({ estado: 'indisponivel' }); });
+    // Libera a ponte antes de montar o fluxo QA; duas sessões simultâneas se invalidam.
+    sessao.consultarProdutos().then(async r => { await sessao.encerrar(); if (atual) setLoja({ estado: 'pronto', ...r }); })
+      .catch(async () => { await sessao.encerrar().catch(() => {}); if (atual) setLoja({ estado: 'indisponivel' }); });
     return () => { atual = false; sessao.encerrar().catch(() => {}); };
   }, [android, user?.uid, user?.grupoId]);
   useEffect(() => {
@@ -31,7 +32,7 @@ export default function Planos({ user, onNavigate }) {
     <PageHeader title="Planos" back={() => onNavigate('/conta')} />
     <section className="planos-introducao planos-status"><p className="planos-aviso" role="status">Contratação em breve · nenhuma cobrança ativa nesta tela.</p>{consulta.estado==="carregando"&&<p role="status">Consultando plano…</p>}{consulta.estado==="erro"&&<button className="btn btn-secondary" onClick={()=>{setConsulta({estado:"carregando"});setTentativa(v=>v+1);}}>Tentar novamente</button>}{dados?.modo==="ativo"&&<p>Seu plano: <strong>{dados.assinatura.direitos.nome}</strong>{dados.assinatura.validoAte&&<> · até {new Date(dados.assinatura.validoAte).toLocaleDateString("pt-BR",{timeZone:"America/Fortaleza"})}</>}</p>}</section>
     <PlanosCatalogo android={android} loja={loja} planoAtual={dados?.modo === 'ativo' ? dados.assinatura?.plano : null} />
-    {android && dados?.homologacaoPlayDisponivel && <HomologacaoPlay key={`${user.uid}:${user.grupoId}`} user={user} />}
+    {android && loja && dados?.homologacaoPlayDisponivel && <HomologacaoPlay key={`${user.uid}:${user.grupoId}`} user={user} inicioDisponivel={dados.inicioCompraPlayDisponivel} />}
     {dados?.homologacaoPlayDisponivel && <button className="btn btn-secondary" onClick={() => { setConsulta({estado:'carregando'});setTentativa(v=>v+1); }}>Atualizar consulta do plano</button>}
     <details className="card planos-condicoes"><summary>Renovação e cancelamento</summary><p>Renovação mensal automática após contratar. Ao cancelar, o acesso continua até o fim do período pago. Seu histórico é preservado.</p><p>No Free, selecione até dois funcionários para novas entradas. Jornadas abertas podem ser concluídas.</p></details>
   </main></div>;

@@ -64,7 +64,12 @@ test('FCM emulado não lê dados nem chama mensageria; caminho normal continua d
 
 test('push Android fica fora da montagem em emuladores e permanece normal fora deles', () => {
   const codigo = readFileSync('src/App.jsx', 'utf8').match(/const androidPush = .*;/)[0];
-  for (const emuladores of [true, false]) assert.equal(vm.runInNewContext(codigo + '\nandroidPush()', { ambiente: { emuladores }, androidPushDisponivel: () => true }), !emuladores);
+  // O ambiente híbrido usa dados emulados e FCM dedicado; destino, não emuladores,
+  // distingue esse cenário do demo inteiramente local (roteiro43).
+  for (const [destino, emuladores, esperado] of [['emuladores', true, false], ['teste', true, true], ['producao', false, true]]) {
+    assert.equal(vm.runInNewContext(codigo + '\nandroidPush()', { ambiente: { destino, emuladores }, androidPushDisponivel: () => true }), esperado);
+    assert.equal(vm.runInNewContext(codigo + '\nandroidPush()', { ambiente: { destino, emuladores }, androidPushDisponivel: () => false }), false);
+  }
 });
 
 test('entrada real do SDK carrega somente o backend local, com rede bloqueada no processo do teste', () => {
