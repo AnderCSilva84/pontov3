@@ -29,6 +29,8 @@ As linhas não são dez testes únicos nem dez tarefas prontas para execução: 
 
 ## Ordem para encerrar o escopo atual
 
+**V8/V10 — revisão53 em18/11:** lote QA2 endpoints; integrado4+Rules. Metadados remotos confirmam3 existentesACTIVE e nova callable404, sem verificar gates/regras efetivos. Código7 consumido, assinatura ausente no processo, assets release antigos e flag nativa=false sem variante QA separada. Próxima implementação: isolar configuração de candidata QA, sem habilitar nada; depois revisão/implantação seletiva e testes remotos/candidata. Manifesto e limites no [roteiro53](53-revisao-implantacao-candidata-play.md). Sem nova suíte ou publicação nesta revisão.
+
 **V8 — Android/SDK local em18/11 (roteiro52):** painel QA e consulta sem compra aprovados no debug físico; SDK real diagnóstico na WebView exercitou callable/Auth locais, inclusive reserva e negações. Mensagem de build bloqueado corrigida;19 testes/lint/build/Gradle aprovados. Não certifica botão de início (oculto), pacote Play ou endpoint publicado. Próximo: revisão de implantação/candidata/grupo antes de habilitar. Zero direito/recibo QA; conta/config restauradas, sem publicação/cobrança.
 
 **Avanço V8 em18/11 (roteiro51):** início de compra QA implementado localmente, com autorização/reserva servidor e fila de eventos/consulta/retomada.19 testes cliente e19 de emuladores aprovados; geral403/68 ignorados/0falhas, lint/build aprovados. Não ativado nem publicado. Substitui a indicação anterior de início ausente; QA físico/SDK da candidata e compra/API/ACK/RTDN reais continuam abertos. #14/V9 cancelada.

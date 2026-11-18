@@ -1,0 +1,120 @@
+{
+  "data": "2026-11-18",
+  "headRevisado": "a958798b5d1d65abd711c5a9cbdf626b7b390b8a",
+  "basePublicada": "681ac8a78724e88f307d6bde8cf546b0d06f24b6",
+  "projeto": "ponto-app-1c55a",
+  "regiao": "us-central1",
+  "somenteRevisao": true,
+  "deployAutorizadoPorEsteArquivo": false,
+  "loteQa": [
+    "autorizarInicioCompraPlayTeste",
+    "consultarAssinatura"
+  ],
+  "loteIntegrado": [
+    "autorizarInicioCompraPlayTeste",
+    "consultarAssinatura",
+    "escritorioOperacao",
+    "criarLancamentoFinanceiro"
+  ],
+  "rulesNoLoteQa": false,
+  "rulesNaEntregaIntegrada": true,
+  "metadadosRemotos": {
+    "consultarAssinatura": {
+      "estado": "ACTIVE",
+      "runtime": "nodejs24",
+      "updateTime": "2026-11-16T01:42:44.650394281Z"
+    },
+    "autorizarInicioCompraPlayTeste": {
+      "estado": "NOT_FOUND"
+    },
+    "escritorioOperacao": {
+      "estado": "ACTIVE",
+      "runtime": "nodejs24",
+      "updateTime": "2026-11-16T01:42:54.176262439Z"
+    },
+    "criarLancamentoFinanceiro": {
+      "estado": "ACTIVE",
+      "runtime": "nodejs24",
+      "updateTime": "2026-11-16T01:42:56.995849098Z"
+    }
+  },
+  "candidata": {
+    "novoAabGerado": false,
+    "maiorCodigoPlayReconfirmado": false,
+    "codigoConfigurado": 7,
+    "disponivel": false,
+    "nativoComprasHabilitadas": false,
+    "assetsReleaseContemInicioQa": false,
+    "backendRemotoQaHomologado": false
+  },
+  "fontesRevisadas": [
+    {
+      "path": "functions/assinaturas-play-inicio.cjs",
+      "sha256": "a0207fc258e0365148e51daa48f3745291e3025e6f84acf00c4345ba5e9c46c6"
+    },
+    {
+      "path": "functions/assinaturas.cjs",
+      "sha256": "11ff0ede70bc6b0dfa83975656762ef064a16f9af434fc3030f10eb96cb27afa"
+    },
+    {
+      "path": "functions/index.js",
+      "sha256": "464561270c6a5f11ba6e908cf5482c10b743d39ce064021f88ce2d8deb944a66"
+    },
+    {
+      "path": "functions/escritorio-operacoes.cjs",
+      "sha256": "df011783f51e9e9cf54ddb12bd0463a5d9a337273f8dc9bc5cd127e5b9d04032"
+    },
+    {
+      "path": "functions/empregador.cjs",
+      "sha256": "1f8ffd415328289c1d3b0e1729026bc020a0108b424c27c65676e410f548be6c"
+    },
+    {
+      "path": "functions/adiantamentos.cjs",
+      "sha256": "e480655d900c93983adaa9f078ac59097cf52e9d30bc8afa1b5aae1e93ba1d9f"
+    },
+    {
+      "path": "functions/folha-pagamento.cjs",
+      "sha256": "7aeff2c95836062ec64c39b25859095d2c15b3df97bd16fa748b7c6480fc27c5"
+    },
+    {
+      "path": "functions/pagamentos-especiais.cjs",
+      "sha256": "7e9484eb326afc320083cb8887c3b701c7dbe1efa63cd333a20183c261180327"
+    },
+    {
+      "path": "firestore.rules",
+      "sha256": "1bf41acc2e7b71c739891788234155ad8149c353d385e171568eabe2a97df7e0"
+    },
+    {
+      "path": "src/utils/playCompraTeste.js",
+      "sha256": "71697aa1ad745d5063267e2b30487e14eb8f1283373c96882a3b9898ebe393bb"
+    },
+    {
+      "path": "src/utils/playBilling.js",
+      "sha256": "ac727b0f1b00d6aed0a19c034ea627810c5834e5cb3e25c38bccbd6a6c6b6b05"
+    },
+    {
+      "path": "src/services/playBilling.js",
+      "sha256": "5d6f1488858d183ca4a1d59f3b6401700c086ce341bf655e9ad4c243cc540e85"
+    },
+    {
+      "path": "src/pages/Planos.jsx",
+      "sha256": "ff5f160678314a795d29a1ce04895f0122b4e2778897387d2d628b359d697467"
+    },
+    {
+      "path": "src/components/HomologacaoPlay.jsx",
+      "sha256": "adecfb67c53452bb48eeffae68ac9323b801600a0ba54cd3e71c256edea50776"
+    },
+    {
+      "path": "android/app/build.gradle",
+      "sha256": "b6288d8ec0d45f6d901cf97cb9b2c91e5094c6fcfd22c9a8c4b215994a604933"
+    },
+    {
+      "path": "scripts/android-release-preparar.mjs",
+      "sha256": "3f55ec6dd204f74d3694ce5aa9b498e6d01df9101ac8b1fd518f35fd1335a481"
+    },
+    {
+      "path": "scripts/android-release-validacao.mjs",
+      "sha256": "547ce9571f1f2b8a2264ea6f494f74c94291624495dec11c522cda9abd5661bc"
+    }
+  ]
+}
