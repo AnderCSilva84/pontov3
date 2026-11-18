@@ -54,3 +54,7 @@ Melhorias SaaS/DS2.0 #18–25, #5/#17 e importações futuras permanecem backlog
 Quadro consultado em16/11:32cartões,9concluídos,5em validação,4em andamento,2a fazer,12backlog; estado deve ser relido antes de alterar status. #16 mantém Em andamento com painel vigente e histórico preservado; caixas históricas compostas abertas viram notas de rastreabilidade para não duplicar as pendências. #13/#11/#15 continuam Em validação. #9/#12/#7 mantêm Em andamento; #14 A fazer. Nenhuma issue encerrada somente por documentação.
 
 Ao terminar cada execução, registrar ID Vn, ambiente/versão, ação, resultado, evidência, limitação e issue; marcar concluído apenas o cenário inteiro, ou dividir explicitamente o parcial. Não repetir números de suítes históricas como testes executados nesta auditoria. Sem deploy, instalação, cobrança, ativação, alteração de dados remotos ou código de produto nesta rodada.
+
+## Avanço V8/V10 — 18/11/2026, roteiro58
+
+Candidata Play QA8 assinada gerada e verificada localmente após conferir maior código7 na lista completa da Play. Cinco testes QA, validador, Gradle/lint vital, bundletool, jarsigner e609payloads com assinatura conferidos. Assets/stamp extraídos do AAB; pacote final, sem emuladores/debug. Gates remotos continuam5false/0grupos; reserva57 expirada. Ainda sem envio/instalação ou compra, portanto V8 e V10 permanecem pendentes. Próximo: revisão/envio interno e sessão controlada para compra fictícia/API/direito/ACK/RTDN. Roteiro58 e JSON sanitizado registram hash/limites.

@@ -1,0 +1,67 @@
+{
+  "data": "2026-11-18",
+  "roteiro": 58,
+  "play": {
+    "maiorCodigoConferido": 7,
+    "pacotesListados": [
+      7,
+      6,
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "consulta": "bundle-explorer-selector",
+    "uploadNestaRodada": false
+  },
+  "artefato": {
+    "path": "output/Ta-no-Ponto-8-1.0.0-Play-QA.aab",
+    "bytes": 10520831,
+    "sha256": "ad646d3a602eabab6ac1d8b564ac6d8008019284a1bb700af9a6b13041f52d1a",
+    "applicationId": "br.dev.acstech.ap1303",
+    "versionName": "1.0.0",
+    "versionCode": 8,
+    "canal": "play-qa",
+    "debuggable": false,
+    "billingNativoQa": true,
+    "certificadoSha256": "d000f2d0df9ac8df6d0f1b1bcf2ea8f01c09f53e9c3dcfc837c9437691156734",
+    "payloadsAssinadosVerificados": 609,
+    "fontePlayQaSha256": "565c266eb300b596828d15a6e6750e6830768b13fdf53f843e8a52e84f73f00a",
+    "emuladores": false
+  },
+  "validacoes": {
+    "validadorQa": true,
+    "gradleBundlePlayQa": true,
+    "lintVital": true,
+    "bundletool": true,
+    "jarsigner": true,
+    "jarFileTodosPayloads": true,
+    "testesQa": 5,
+    "falhas": 0,
+    "powershellSintaxe": true,
+    "diffCheck": true
+  },
+  "remoto": {
+    "gates": {
+      "homologacaoAtiva": false,
+      "inicioCompraTesteAtivo": false,
+      "entregaTesteAtiva": false,
+      "direitosHomologados": false,
+      "reconhecimentoTesteAtivo": false
+    },
+    "gruposPermitidos": 0,
+    "direitoExiste": false,
+    "reservaVigente": false,
+    "escritasNestaRodada": 0
+  },
+  "pendencias": [
+    "Envio ao teste interno",
+    "Verificações externas Play e produtos controlados",
+    "Compra fictícia e API/direitos/ACK/RTDN/ciclo completo",
+    "Regressão integrada Android/PWA e lançamento"
+  ],
+  "publicacao": false,
+  "compra": false,
+  "cobranca": false
+}

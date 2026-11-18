@@ -1,4 +1,4 @@
-param([ValidateSet('chave','release','bundle','bundleLocal','apkLocal')][string]$Acao = 'chave')
+param([ValidateSet('chave','release','bundle','bundleLocal','apkLocal','qaValidar','qaBundle')][string]$Acao = 'chave')
 # Credenciais DPAPI somente no processo. Nunca imprime segredos nem libera guards.
 $ErrorActionPreference = 'Stop'
 $raiz = Split-Path -Parent $PSScriptRoot
@@ -17,13 +17,15 @@ try {
     $secure.Dispose()
 }
 try {
-    if ($Acao -eq 'release') {
+    if ($Acao -in @('release','qaValidar')) {
         Push-Location $raiz
-        try { & (Join-Path $raiz 'node_modules\node\bin\node.exe') scripts/android-release-validacao.mjs }
+        $validador = if ($Acao -eq 'qaValidar') { 'scripts/android-play-qa-validacao.mjs' } else { 'scripts/android-release-validacao.mjs' }
+        try { & (Join-Path $raiz 'node_modules\node\bin\node.exe') $validador }
         finally { Pop-Location }
     } else {
-        $tarefa = if ($Acao -in @('bundle','bundleLocal')) { ':app:bundleRelease' } elseif ($Acao -eq 'apkLocal') { ':app:assembleRelease' } else { ':app:validarChaveUpload' }
+        $tarefa = if ($Acao -eq 'qaBundle') { ':app:bundlePlayQa' } elseif ($Acao -in @('bundle','bundleLocal')) { ':app:bundleRelease' } elseif ($Acao -eq 'apkLocal') { ':app:assembleRelease' } else { ':app:validarChaveUpload' }
         $argumentos = @('-p',(Join-Path $raiz 'android'),$tarefa,'-Pap1303Assinatura=true','--offline','--no-daemon','--console=plain')
+        if ($Acao -eq 'qaBundle') { $argumentos += '-Pap1303PlayQa=true' }
         if ($Acao -in @('bundleLocal','apkLocal')) { $argumentos += '-Pap1303ArtefatoLocal=true' }
         # Windows PowerShell trata stderr informativo de processo nativo como erro.
         # O exit code continua obrigatório; não interromper antes de recebê-lo.
