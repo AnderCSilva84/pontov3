@@ -1,0 +1,47 @@
+{
+  "verificadoEm": "2026-11-20T13:05:48.346Z",
+  "paginas": [
+    {
+      "url": "https://ponto.acstech.dev.br/privacidade/",
+      "status": 200,
+      "titulo": "Privacidade — Tá no Ponto",
+      "igualFonteLocal": true
+    },
+    {
+      "url": "https://ponto.acstech.dev.br/suporte/",
+      "status": 200,
+      "titulo": "Suporte — Tá no Ponto",
+      "igualFonteLocal": true
+    },
+    {
+      "url": "https://ponto.acstech.dev.br/excluir-conta/",
+      "status": 200,
+      "titulo": "Excluir conta — Tá no Ponto",
+      "igualFonteLocal": true
+    }
+  ],
+  "revisao": {
+    "grupoExiste": true,
+    "ativo": true,
+    "demonstracao": true,
+    "modoComercial": false,
+    "contasAtivas": 2,
+    "claimsCorretas": 2,
+    "vinculosCorretos": 2,
+    "senhaTestada": false,
+    "credenciaisConsoleConferidas": false
+  },
+  "pwa": {
+    "fonte": "6a7e97e7f0f759ad36f2cd26f0172f85578fcab2",
+    "clienteBase": "1624c01",
+    "projectId": "ponto-app-1c55a",
+    "emuladores": false,
+    "pasta": "output/pwa-free-9",
+    "quantidadeArquivos": 80,
+    "sha256Index": "ce30bd3102969a5f1a7dfb44fa40a5233c0bb987878b457a0fca33f425b921ce",
+    "sha256Shell": "61ad3466bc4b7f89a278169c7595cd76eb34ef94f12dc489ef45f677245b84ce",
+    "publicado": false
+  },
+  "aab9Alterada": false,
+  "consoleAlterada": false
+}

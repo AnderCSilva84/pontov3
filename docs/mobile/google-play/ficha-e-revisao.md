@@ -1,5 +1,7 @@
 # Ficha Google Play — rascunho
 
+> Histórico de preparação. Para o lançamento Free atual, usar a [ficha e checklist vigentes no roteiro64](../64-prontidao-lancamento-free.md). As referências abaixo a AP1303, recursos pagos e dependência de USB não representam o estado atual. Preservadas como histórico; não copiar para a Console.
+
 Nome proposto: **AP1303** (6 caracteres; limite30).
 
 Descrição curta proposta (abaixo do limite80):
