@@ -25,7 +25,7 @@ Maior código na Play conferido visualmente:8. Candidata9/1.0.0 gerada em releas
 
 Arquivo `output/Ta-no-Ponto-9-1.0.0-Free.aab`, SHA256 `c61a3931e0f3ab91241caeb7689e002979a71d61fb00db66a4556fa9961e69a7`. Bundletool aprovou estrutura; 609payloads tiveram assinatura criptográfica e certificado de upload aprovado conferidos. Build e validador release aprovados sem bypass dos guards.
 
-Upload e revisão na faixa interna concluídos; publicação ainda aguardando conclusão na interface. ReleaseID8 é o formulário da candidata de versionCode9. Não confundir os dois números. Revisão mostra dois avisos de desofuscação/símbolos nativos, nenhum dispositivo perdeu compatibilidade. Não promovida a produção. PWA público não publicado.
+Upload, revisão e publicação interna concluídos. A Play confirmou “Disponível para testadores internos” em 20/11/2026. ReleaseID8 contém versionCode9. Revisão mostrou dois avisos de desofuscação/símbolos nativos, nenhum dispositivo perdeu compatibilidade. Instalação e aceite físico pendentes. Não promovida a produção. PWA público não publicado.
 
 ## Único roteiro de aceite do delta
 
