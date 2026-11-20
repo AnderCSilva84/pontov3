@@ -1,5 +1,7 @@
 # Retomada no VS Code — 20/11/2026
 
+**Aceite66 vigente:** [AAB9 parcial e banco validado](mobile/66-aceite-parcial-aab9.md). Titular esclareceu que no ponto testou somente a recusa fora do local; bloqueio aprovado, sequência positiva no login do funcionário ainda pendente. Demais itens do roteiro aceitos por relato, sem repetir. Banco Play validado por relato/#12 atualizada; pagos posteriores. Não usar os8registros antigos do titular como prova do ponto individual novo.
+
 **Rodada65 vigente:** [PWA/cache e ficha Free](mobile/65-validacao-pwa-e-ficha-free.md). Login fictício/recarga/Gestão e bloqueio Escritório observados. Corrigido cache de bootstrap no gerador Vite; teste do build aprovado e abertura offline do shell validada em origem local limpa. Play concedeu acesso à produção, faixa pública ainda inativa; textos e ícone Tá no Ponto salvos somente como rascunho. Restam Android9/notificação, capturas/declarações/acesso de revisão e publicação própria. Não gerar outro AAB pela correção de cache web.
 
 **Preparação64:** [Checklist único do lançamento Free](mobile/64-prontidao-lancamento-free.md). Páginas públicas HTTP200 e iguais às fontes; duas contas demo com claims/vínculos válidos, sem testar senha ou editar Console. PWA preparado em `output/pwa-free-9`, sem publicação e sem alterar o cliente/AAB9. Proposta de ficha Free pronta. Restam aceite agrupado AAB9/notificação, PWA/cache, conferência da loja/revisão e decisão final de publicação. Não gerar AAB10 sem defeito concreto.
