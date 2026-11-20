@@ -45,7 +45,7 @@ const podeVer=(p,uid,perfil)=>perfil.role==='admin'||p.destinatarios==='todos'||
 async function operarAlimentacao(db,request,agora=Date.now()){
  const uid=request.auth?.uid,d=request.data||{};if(!uid)falha('unauthenticated','Entre no aplicativo.');
  return db.runTransaction(async tx=>{
-    await exigirOperacaoCompartilhada(tx, db, uid);
+    await exigirOperacaoCompartilhada(tx, db, uid, { modulo: 'alimentacao' });
   const perfil=(await tx.get(db.doc('users/'+uid))).data();if(!ativo(perfil))falha('permission-denied','Conta sem acesso.');
   if(d.operacao==='alimentacaoListar'){
    if(d.visao!==undefined&&!['minhas','criadas'].includes(d.visao))falha('invalid-argument','Escolha suas refeições ou as programações que criou.');

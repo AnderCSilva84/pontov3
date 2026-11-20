@@ -20,7 +20,7 @@ async function operarLembretes(db, request, agora = Date.now()) {
   if(['listarPratos','salvarPrato','arquivarPrato','obterPrato'].includes(d.operacao))return require('./pratos-dia.cjs').operarPratos(db,request);
   if (['listarCuidados', 'salvarCuidado'].includes(d.operacao)) return operarCuidados(db, request);
   return db.runTransaction(async tx => {
-    await exigirOperacaoCompartilhada(tx, db, uid);
+    await exigirOperacaoCompartilhada(tx, db, uid, { modulo: 'cuidados' });
     const perfil = (await tx.get(db.doc(`users/${uid}`))).data();
     if (!perfil || perfil.ativo === false) falha('permission-denied', 'Acesso não autorizado.');
     const admin = perfil.role === 'admin';

@@ -21,7 +21,7 @@ async function operarPratos(db,request){
  const diaAtual=diaPrato();
  const uid=request.auth?.uid,d=request.data||{};if(!uid)falha('unauthenticated','Entre no app.');
  return db.runTransaction(async tx=>{
-    await exigirOperacaoCompartilhada(tx, db, uid);
+    await exigirOperacaoCompartilhada(tx, db, uid, { modulo: 'alimentacao' });
   const perfil=(await tx.get(db.doc('users/'+uid))).data();
   if(!perfil||perfil.ativo===false||!['admin','funcionario'].includes(perfil.role))falha('permission-denied','Acesso não autorizado aos pratos do dia.');
   const admin=perfil.role==='admin';

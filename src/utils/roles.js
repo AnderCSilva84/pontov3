@@ -94,7 +94,7 @@ export function getUserPermissions(user) {
   }
 
   if (roleNormalizado === ROLE_FUNCIONARIO) {
-    return getDefaultPermissionsForRole(ROLE_FUNCIONARIO);
+    return { ...merged, accessAdmin: false, manageUsers: false, createTasks: false, realizarCompras: false };
   }
 
   if (roleNormalizado === ROLE_CONSULTA) {

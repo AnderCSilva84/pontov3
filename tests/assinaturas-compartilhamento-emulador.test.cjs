@@ -48,12 +48,13 @@ test('compartilhamento: acesso transacional, expiração, regras, ponto e preser
     assert.equal((await f.db.doc('users/' + vencedor).get()).data().permissions.manageUsers, false);
     assert.equal((await f.db.collection('usuariosAuditoria').get()).size, 1);
   });
-  await t.test('suspensão no Free preserva login/histórico e não permite reativar compartilhamento', async () => {
+  await t.test('suspensão no Free preserva login/histórico e permite reativar funcionário pelo titular', async () => {
     const f = await fixture('free'), dados = { operacao: 'suspender', uid: membro, operacaoId: randomUUID() };
     await f.gerir(dados); assert.equal((await f.gerir(dados)).jaProcessada, true);
     assert.equal((await f.db.doc('users/' + membro).get()).data().ativo, true);
     assert.equal((await admin.auth().getUser(membro)).disabled, false);
-    await assert.rejects(f.gerir({ operacao: 'alterar', uid: membro, role: 'funcionario', permissions: {} }), { code: 'failed-precondition' });
+    await f.gerir({ operacao: 'alterar', uid: membro, role: 'funcionario', permissions: {} });
+    await f.gerir({ operacao: 'suspender', uid: membro });
     await assert.rejects(f.comprar(), e => e.details?.recurso === 'compartilhamento');
     await signInWithEmailAndPassword(auth, emailMembro, senha);
     assert.equal((await getDocs(query(collection(client, 'grupos', f.grupoId, 'financeiro'), where('funcionarioId', '==', 'f')))).size, 1);
@@ -69,13 +70,14 @@ test('compartilhamento: acesso transacional, expiração, regras, ponto e preser
     await updateDoc(doc(client, 'grupos', f.grupoId, 'tarefas', 'tarefa'), { concluida: true, concluidaEm: (await import('firebase/firestore')).serverTimestamp(), concluidaPor: 'f' });
     await f.db.doc('tarefas/apos-expiracao').set({ titulo: 'Não consultada antes', concluida: false });
     await f.assinatura.update({ validoAte: Date.now() - 1 });
-    await assert.rejects(f.comprar(), { code: 'failed-precondition' });
+    await f.comprar();
+    await f.gerir({ operacao: 'alterar', uid: membro, role: 'funcionario', permissions: { accessTarefas: false } });
     const consultarServidor = async id => {
       const token = await auth.currentUser.getIdToken();
       return fetch('http://' + process.env.FIRESTORE_EMULATOR_HOST + '/v1/projects/' + process.env.GCLOUD_PROJECT + '/databases/(default)/documents/grupos/' + f.grupoId + '/tarefas/' + id, { headers: { Authorization: 'Bearer ' + token }, signal: AbortSignal.timeout(15000) });
     };
     const expirada = await consultarServidor('apos-expiracao');
-    assert.equal(expirada.status, 403, 'Leitura nova com direito expirado deve ser recusada');
+    assert.equal(expirada.status, 403, 'Leitura de módulo revogado deve ser recusada');
     await f.assinatura.update({ validoAte: Date.now() + 600000, verificado: false });
     assert.equal((await consultarServidor('tarefa')).status, 403);
     await f.assinatura.update({ verificado: true });
@@ -90,6 +92,7 @@ test('compartilhamento: acesso transacional, expiração, regras, ponto e preser
     const op = (p, ms) => registrarOperacao(raiz, { auth: { uid: membro }, data: p }, ms);
     const entrada = payload('ENTRADA', agora); assert.equal((await op(entrada, agora)).status, 'confirmado');
     await f.assinatura.update({ validoAte: agora - 1 });
+    await f.gerir({ operacao: 'suspender', uid: membro });
     await assert.rejects(op(payload('ENTRADA', agora + 60000), agora + 60000), { code: 'failed-precondition' });
     assert.equal((await op(payload('SAIDA', agora + 120000), agora + 120000)).status, 'confirmado');
     assert.equal((await f.db.collection('registros').get()).size, 2);
@@ -97,6 +100,7 @@ test('compartilhamento: acesso transacional, expiração, regras, ponto e preser
   });
   await t.test('offline após expiração é preservado sem prova de autorização comercial', async () => {
     const f = await fixture('free'), agora = Date.now(), dataKey = partesOperacionais(agora).dataKey;
+    await f.gerir({ operacao: 'suspender', uid: membro });
     const p = { versao: 1, operacaoId: randomUUID(), uid: membro, contexto: { tipo: 'grupo', id: f.grupoId }, funcionarioId: 'f', tipo: 'ENTRADA', modalidade: 'offline_pendente', jornadaData: dataKey, capturadoEmMs: agora - 60000, fuso: 'America/Fortaleza', offsetMin: 180, amostra: { latitude: 0, longitude: 0, precisaoMetros: 10, instanteMs: agora - 60000 } };
     assert.equal((await registrarOperacao(raiz, { auth: { uid: membro }, data: p }, agora)).status, 'recebida');
     const pendencia = (await f.db.collection('pontoPendencias').get()).docs.find(d => d.data().payload.operacaoId === p.operacaoId).data();
@@ -107,6 +111,7 @@ test('compartilhamento: acesso transacional, expiração, regras, ponto e preser
   await t.test('revisão offline respeita autorização do recebimento, sem confiar no relógio declarado', async () => {
     for (const plano of ['prata', 'free']) {
       const f = await fixture(plano), agora = Date.now(), dataKey = partesOperacionais(agora).dataKey;
+      if (plano === 'free') await f.gerir({ operacao: 'suspender', uid: membro });
       const p = { versao: 1, operacaoId: randomUUID(), uid: membro, contexto: { tipo: 'grupo', id: f.grupoId }, funcionarioId: 'f', tipo: 'ENTRADA', modalidade: 'offline_pendente', jornadaData: dataKey, capturadoEmMs: agora - 60000, fuso: 'America/Fortaleza', offsetMin: 180, amostra: { latitude: 0, longitude: 0, precisaoMetros: 10, instanteMs: agora - 60000 } };
       await registrarOperacao(raiz, { auth: { uid: membro }, data: p }, agora);
       const pendencia = (await f.db.collection('pontoPendencias').get()).docs[0];
@@ -127,6 +132,7 @@ test('compartilhamento: acesso transacional, expiração, regras, ponto e preser
 
   await t.test('API anterior também permite saída própria aberta e bloqueia entrada no Free', async () => {
     const f = await fixture('free'), dataKey = partesOperacionais(Date.now()).dataKey;
+    await f.gerir({ operacao: 'suspender', uid: membro });
     await f.db.doc('dias/f_' + dataKey).set({ funcionarioId: 'f', dataKey, entrada: '00:01' });
     const chamar = tipo => api.registrarPonto.run({ auth: { uid: membro }, data: { funcionarioId: 'f', tipo, latitude: 0, longitude: 0 } });
     await assert.rejects(chamar('ENTRADA'), { code: 'failed-precondition' });

@@ -34,3 +34,9 @@ test("funcionária acessa ponto mas não cria tarefas por padrão", () => {
   assert.equal(canAccessPonto(funcionaria), true);
   assert.equal(canCreateTasks(funcionaria), false);
 });
+
+test('administrador controla módulos sem delegar gestão de usuários ao funcionário',()=>{
+ const user={role:'funcionario',permissions:{accessPonto:false,accessCompras:false,accessTarefas:true,accessAdmin:true,manageUsers:true,createTasks:true}};
+ assert.equal(canAccessPonto(user),false);assert.equal(canManageUsers(user),false);assert.equal(canCreateTasks(user),false);
+ assert.equal(resolverRotaUsuario(user,'/ponto'),'/conta');assert.equal(resolverRotaUsuario(user,'/lista-compras'),'/conta');assert.equal(resolverRotaUsuario(user,'/tarefas'),'/tarefas');
+});

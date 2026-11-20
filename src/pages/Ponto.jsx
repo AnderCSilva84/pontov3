@@ -1,3 +1,4 @@
+import modulos from '../../functions/permissoes-modulos.cjs';
 import { cadastroPontoSelecionado } from '../utils/cadastroPonto';
 import { jornadaNaData, cargaNaData } from '../../functions/jornada.mjs';
 import PontoAcompanhamento from '../components/PontoAcompanhamento';
@@ -234,6 +235,8 @@ function formatMinutosComSinal(min) {
 
 export default function Ponto({ user, onNavigate, rotaAtual }) {
   const podeAcessarPonto = canAccessPonto(user);
+  const podeVerTarefas = modulos.permiteModulo(user, 'tarefas');
+  const podeVerAvisos = modulos.permiteModulo(user, 'avisos');
   const administrador = normalizeRole(user?.role) === 'admin';
   const podeRegistrar = podeAcessarPonto && normalizeRole(user?.role) === 'funcionario';
   const [funcionariosPonto, setFuncionariosPonto] = useState([]);
@@ -274,7 +277,8 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   const [notificacoesAbertas, setNotificacoesAbertas] = useState(false);
 
   const funcionarioId = !podeAcessarPonto ? '' : administrador ? funcionarioConsulta : user?.funcionarioId || '';
-  const rotinaFuncionarioId=podeRegistrar?funcionarioId:'';
+  const rotinaFuncionarioId=podeRegistrar && podeVerTarefas?funcionarioId:'';
+  const avisosFuncionarioId=podeRegistrar && podeVerAvisos?funcionarioId:'';
   const [cadastroConsulta,setCadastroConsulta]=useState(null);
   const chaveCadastro=funcionarioId?JSON.stringify([user?.uid,user?.grupoId||'',funcionarioId]):'';
   const cadastroAtual=cadastroPontoSelecionado(cadastroConsulta,chaveCadastro);
@@ -414,8 +418,8 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   }, [rotinaFuncionarioId]);
 
   useEffect(() => {
-    if (!rotinaFuncionarioId) return undefined;
-    const storageKey = `notificacoesLidas:${rotinaFuncionarioId}`;
+    if (!avisosFuncionarioId) return undefined;
+    const storageKey = `notificacoesLidas:${avisosFuncionarioId}`;
     const lidaAte = Number(localStorage.getItem(storageKey) || 0);
     return onSnapshot(collection(db, "notificacoes"), (snapshot) => {
       const itens = snapshot.docs
@@ -425,7 +429,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
       setNotificacoes(itens);
       setQuantidadeNovasTarefas(itens.length);
     });
-  }, [rotinaFuncionarioId]);
+  }, [avisosFuncionarioId]);
 
   function marcarNotificacoesComoLidas() {
     if (funcionarioId) localStorage.setItem(`notificacoesLidas:${funcionarioId}`, String(Date.now()));
@@ -578,7 +582,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   }
 
   async function handleConcluirTarefa(tarefaId) {
-    if (!funcionarioId) return;
+    if (!funcionarioId || !podeVerTarefas) return;
 
     try {
       await updateDoc(doc(db, "tarefas", tarefaId), {
@@ -593,7 +597,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   }
 
   async function handleConcluirTarefaFixa(tarefaId) {
-    if (!funcionarioId || tarefasFixasConcluidas.has(tarefaId) || tarefaFixaSalvando) return;
+    if (!podeVerTarefas || !funcionarioId || tarefasFixasConcluidas.has(tarefaId) || tarefaFixaSalvando) return;
 
     const hojeDataKey = dataKeyDeDate(agoraNoFusoPonto());
     setTarefaFixaSalvando(tarefaId);
@@ -725,13 +729,13 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
     <div className="page-bg page-ponto">
       <main className="page-shell">
         <header className="ui-header ponto-cabecalho"><div className="ui-header-top"><BrandMark /><AccountButton /><div className="ui-header-actions">
-          <div className="notificacoes-wrap">
+          {podeVerAvisos && <div className="notificacoes-wrap">
             <button type="button" className="notificacoes-balao" aria-label={`${quantidadeNovasTarefas} notificações não lidas`} aria-expanded={notificacoesAbertas} onClick={() => setNotificacoesAbertas((aberta) => !aberta)}>
               <Icon name="bell" />
               {quantidadeNovasTarefas > 0 && <b>{quantidadeNovasTarefas > 9 ? "9+" : quantidadeNovasTarefas}</b>}
             </button>
             {notificacoesAbertas && <PainelNotificacoes itens={notificacoes} fechar={() => setNotificacoesAbertas(false)} marcarLidas={marcarNotificacoesComoLidas}/>}
-          </div>
+          </div>}
         </div></div><SessionIdentity /><section className="ponto-identidade" aria-label="Identificação da funcionária"><AvatarPerfil className="ponto-avatar" usuario={user?.funcionarioId===funcionarioId && ['funcionario','funcionaria'].includes(user?.role)?{...user,nome:nomeExibicao}:{...funcionarioNome,nome:nomeExibicao}}/><div className="ponto-identidade-nome"><span className="ponto-identidade-rotulo">Registro de ponto</span><h1>{nomeExibicao}</h1></div><div className="ponto-identidade-data"><Icon name="clock" /><span>{dataHojeExibicao}</span></div></section></header>
 
         {administrador && <section className="card"><label className="field"><span>Funcionária</span><select value={funcionarioConsulta} onChange={e => setFuncionarioConsulta(e.target.value)}><option value="">Selecione</option>{funcionariosPonto.map(f => <option key={f.id} value={f.id}>{f.nome}</option>)}</select></label></section>}
@@ -759,8 +763,8 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
         </div>
         {podeRegistrar && <PontoOperacoes fila={filaPonto} />}
         {podeRegistrar && <PontoRevisao key={`${user.uid}:${user.grupoId||''}`} user={user} />}
-        {['admin','funcionario','consulta'].includes(user.role) && <PratosDia user={user} apenasHoje />}
-        <ResumoTarefas titulo="Tarefas fixas" concluidas={tarefasFixasHoje.filter(t => tarefasFixasConcluidas.has(t.id)).length} total={tarefasFixasHoje.length}>
+        {modulos.permiteModulo(user, 'alimentacao') && ['admin','funcionario','consulta'].includes(user.role) && <PratosDia user={user} apenasHoje />}
+        {podeVerTarefas && <><ResumoTarefas titulo="Tarefas fixas" concluidas={tarefasFixasHoje.filter(t => tarefasFixasConcluidas.has(t.id)).length} total={tarefasFixasHoje.length}>
           <p className="text-muted">{dataHojeExibicao}</p>
           {!tarefasFixasHoje.length && <p>Nenhuma tarefa fixa para hoje.</p>}
           <div className="tarefas-fixas-lista">{tarefasFixasHoje.map((tarefa) => {
@@ -775,7 +779,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
           {!loadingTarefas && tarefasPendentes.length === 0 && <p className="text-muted">Nenhuma tarefa pendente.</p>}
           {!loadingTarefas && tarefasPendentes.length > 0 && <div className="tarefas-itens">{tarefasPendentes.map((tarefa) => <div key={tarefa.id} className={`tarefas-item ${tarefa.atrasada ? "atrasada" : "vence-hoje"}`}><div><strong>{tarefa.titulo}</strong>{tarefa.solicitadoPorNome && <span className="tarefas-por">Solicitado por: {tarefa.solicitadoPorNome}</span>}{tarefa.dataAgendada && <span className="tarefas-por">Agendada para: {formatarDataBr(tarefa.dataAgendada)}</span>}{tarefa.diaSemana && <span className="tarefas-por">Dia: <span className={tarefa.atrasada ? "tarefas-dia-atrasada" : "tarefas-dia-selecionado"}>{tarefa.diaSemana}</span></span>}</div><button type="button" className="btn btn-secondary tarefas-concluir" disabled={usuarioSemLogin} onClick={() => handleConcluirTarefa(tarefa.id)}>Concluir</button></div>)}</div>}
           {avulsasConcluidasHoje.map(tarefa => <p className="tarefa-resumo-concluida" key={tarefa.id}>✓ {tarefa.titulo} — concluída hoje</p>)}
-        </ResumoTarefas>
+        </ResumoTarefas></>}
 
 
 

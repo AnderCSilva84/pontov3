@@ -1,0 +1,227 @@
+{
+  "data": "2026-11-20",
+  "escopo": "Free com login do funcionário e módulos autorizados pelo administrador",
+  "localSomente": true,
+  "cotaFuncionarios": 2,
+  "escritorioContabil": false,
+  "importacaoQr": false,
+  "validacao": {
+    "geral": {
+      "aprovados": 411,
+      "ignoradosCondicionais": 69,
+      "falhas": 0
+    },
+    "integracaoAmpliada": {
+      "aprovados": 38,
+      "falhas": 0
+    },
+    "integracaoCadastroFinal": {
+      "aprovados": 7,
+      "falhas": 0
+    },
+    "lint": true,
+    "build": true,
+    "diffCheck": true,
+    "observacao": "38 e7 são lotes sobrepostos, não45cenários únicos; integração final7 repetida após padrão de acesso restrito e Rule de rotina."
+  },
+  "fonteArquivos": [
+    {
+      "path": "docs/CONTINUAR-NO-VSCODE.md",
+      "sha256": "746595526bf8621b9e221ef8eb8b4c5c3e635ac62a02fe51301e4aa069de7057"
+    },
+    {
+      "path": "docs/mobile/39-matriz-fechamento-validacoes.md",
+      "sha256": "7c80fd87b4d483d2c4c750ab06d852f5cba5b715766dee4781864d5de80c6988"
+    },
+    {
+      "path": "firestore.rules",
+      "sha256": "63f9c8d6a624357fd4be4e165449ddec708be9de2401309106c776d4bee95ec6"
+    },
+    {
+      "path": "functions/alimentacao.cjs",
+      "sha256": "5ca948edc190c4c0932a95f021f7739f0db098eb76ea11f828ae0b1eb97eab27"
+    },
+    {
+      "path": "functions/assinaturas-acesso.cjs",
+      "sha256": "1b5f766e3863d72830c2007ebad03d2af1c5e3d060f263545126609f94f64df8"
+    },
+    {
+      "path": "functions/assinaturas-migracao.cjs",
+      "sha256": "f1e2c46674cbe498b74d2dc1afbc5cb50a876dd879371a231c2339eee8ee88d6"
+    },
+    {
+      "path": "functions/assinaturas-planos.json",
+      "sha256": "5d9ca278406bb135a538c23e434ad74f30aa3580902fe5e8311b323503362f52"
+    },
+    {
+      "path": "functions/central-precos.cjs",
+      "sha256": "89254496f2d73308d4d8363f528ff168c9bdf7e7cdd78d3e010bcddbcfb8553a"
+    },
+    {
+      "path": "functions/compartilhamento.cjs",
+      "sha256": "bfb54aa8ac7ee41e4a92bc76cea9c92e2a92625e1fdb94bc5d7a51564113b76b"
+    },
+    {
+      "path": "functions/compras-associacoes.cjs",
+      "sha256": "e382416d8f57a6eaf938cbd9c7336ed073fc3e9676c09bf0246ee759558cdd1d"
+    },
+    {
+      "path": "functions/compras-correspondencias.cjs",
+      "sha256": "cb1d18f960d3494a623605e6f921a60a2fb7ed789a615298e34b67ee3ae24b96"
+    },
+    {
+      "path": "functions/compras-estimativa.cjs",
+      "sha256": "2e89ada89eb2ac1ef1187da2e2c85e468c15c970b9c13951ccda75dd2f49efc6"
+    },
+    {
+      "path": "functions/compras.cjs",
+      "sha256": "2912b6fc312bef91a544dfad5b4078e82012003906616811befd2a9704e7e953"
+    },
+    {
+      "path": "functions/gestao-acessos.cjs",
+      "sha256": "3ef2890311a4f9ecc1d1d76b612b611d59b0b01ee7ac706db0fc0f1f6c1b8b35"
+    },
+    {
+      "path": "functions/grupos.cjs",
+      "sha256": "c383c7f74943820d7b711a05f95abcb760837f1e1fef061d42f349160dc853bc"
+    },
+    {
+      "path": "functions/index.js",
+      "sha256": "486f73349ae77bdee7822daebcdb8f9983c72cfefc57d24a562921b196a6400e"
+    },
+    {
+      "path": "functions/lembretes-anexos.cjs",
+      "sha256": "4ed89fe1abf74fbbcba828cd21307892c4a252f40aa66533be8c69789dbc9639"
+    },
+    {
+      "path": "functions/lembretes-cuidados.cjs",
+      "sha256": "a5c2ffcdc9e6a27818001ae86ddb121fda42aba6d13ff278b26d31d800609c9b"
+    },
+    {
+      "path": "functions/lembretes-gerais.cjs",
+      "sha256": "87059cfe2783bb28b2b4e3c6fd3ae6e36a02162196123035428a0295a0e96751"
+    },
+    {
+      "path": "functions/lembretes.cjs",
+      "sha256": "efc1145cab7f76def3937e7a60b9e46f32982ca651a028c019d61d0025d2def4"
+    },
+    {
+      "path": "functions/no-bolso-consulta.cjs",
+      "sha256": "24a0f123b3efb79a25eac610a55ca475334ac79d7424854f961ba6b72f3f3b52"
+    },
+    {
+      "path": "functions/ponto-operacoes.cjs",
+      "sha256": "9e09a6b69be1057989c56cdff4f6f0467f3013419b25650dadceed2a8a961154"
+    },
+    {
+      "path": "functions/ponto-revisao.cjs",
+      "sha256": "a20c3d7ed6562f95a3b36726c8ef0dc877f5a4164becc78821c211bc2947e41c"
+    },
+    {
+      "path": "functions/ponto-titular.cjs",
+      "sha256": "8c4ddb000ab38aff284f2cb491fbe1f9d977af4ba134565a7f471094a96da9a8"
+    },
+    {
+      "path": "functions/pratos-dia.cjs",
+      "sha256": "68aba24246bcd40fc9f922053f40edf6fe1cdeb450b11f1f5faa2e19a28f5f15"
+    },
+    {
+      "path": "functions/push-acoes.cjs",
+      "sha256": "6557928ad4cbdc8974cdc80cfab4e082d57c16ac3e665cf55947b0c1c573c2e9"
+    },
+    {
+      "path": "functions/push.cjs",
+      "sha256": "66868853116b0781d0d7d79a0ce6b50c02ecbdc31b4a282c0837e62fadcc11c2"
+    },
+    {
+      "path": "functions/tarefas-cadastro.cjs",
+      "sha256": "701d81dc52a9877c0d87f3f666d6af2b260a252b212d9c84919279a1c7fdba09"
+    },
+    {
+      "path": "src/App.jsx",
+      "sha256": "fded0aefbf3f337345f0e2e9d394fdff12978a473a2d1d2dc976f5f76c7414df"
+    },
+    {
+      "path": "src/components/AcessoRecurso.jsx",
+      "sha256": "6752346c99bba8d4422cf2252b50feb3b540056bdc26b109c2b241d78fb8ee7a"
+    },
+    {
+      "path": "src/components/BottomNav.jsx",
+      "sha256": "c1d9eb581f5812a936a114b7b13170f50db5e08dc0993603483c0b019e667950"
+    },
+    {
+      "path": "src/components/PlanosCatalogo.jsx",
+      "sha256": "9640045ed2269be767b64df2b75573e1327003536a378117aa3d9cebf7d34ea2"
+    },
+    {
+      "path": "src/components/PontoTitular.jsx",
+      "sha256": "de5e1edc9975a0831814c49f162c790c3c31c91a905b56e2f6a83b66a55db630"
+    },
+    {
+      "path": "src/pages/Admin.jsx",
+      "sha256": "73e21161d91c922fd774eb0b26f0038b7e9ca32302597bbb3756bebf40f9284a"
+    },
+    {
+      "path": "src/pages/Planos.jsx",
+      "sha256": "50f37a3d71a6a233b9baefb4f2907588312b7a85a60dbbd79189e27c7818a530"
+    },
+    {
+      "path": "src/pages/Ponto.jsx",
+      "sha256": "9c7d1f2f372eb4336bd86004f94fa3bc8f2fca52ed89317803d73ee5fc3cbff6"
+    },
+    {
+      "path": "src/services/auth.js",
+      "sha256": "e379d46f7e73d80522ded9c86a962e761e5005b472605c3c18b782402f3f6864"
+    },
+    {
+      "path": "src/utils/roles.js",
+      "sha256": "6ef0d8ff3c59ae613d4764bfca0b7413b3ad40e301c9b9de58eb26314cdd2bae"
+    },
+    {
+      "path": "src/utils/rotas.js",
+      "sha256": "077685d263cb1a0315c90011a16b027c3cd864b9f6e12b9ea6efa16c4d5a5a07"
+    },
+    {
+      "path": "tests/android-sem-cuidados.test.cjs",
+      "sha256": "8ef39343a4e96718586a874df7e447bd7f7c23f9809daaf077610c299ea7bace"
+    },
+    {
+      "path": "tests/assinaturas-compartilhamento-emulador.test.cjs",
+      "sha256": "c76d3674bd449928a754207238a8a5d1ac6473b954480281f3fd7a4f138cd98f"
+    },
+    {
+      "path": "tests/ponto-titular-emulador.test.cjs",
+      "sha256": "0acbd5f6b43ff057cf71b54a82627da07449ff25aef45342ca847ac264e15a14"
+    },
+    {
+      "path": "tests/roles.test.js",
+      "sha256": "ed3aa0c6304fbd10173911f2199581f862ad59c97674ff6a1e6233241e2eac3a"
+    },
+    {
+      "path": "functions/permissoes-modulos.cjs",
+      "sha256": "adf4b80f917b51fdc83b16a7e8242c42dff20960f009e29967e67f79d01a1e0c"
+    },
+    {
+      "path": "tests/free-login.test.cjs",
+      "sha256": "d1d980de776205af75601193a881d4e90fc1393c732b4575d0f97997cda63f73"
+    },
+    {
+      "path": "tests/free-login-emulador.test.cjs",
+      "sha256": "163ee1a9566b9fcc8aff5a8d1b5e61481cfb585ad2e2bd40513131ff17300b8d"
+    },
+    {
+      "path": "docs/mobile/62-free-login-funcionario.md",
+      "sha256": "bfee1e80cab00a5fa5676eff643ba2a4986d0d8a654251a497ddf8dec7575745"
+    }
+  ],
+  "semDeploy": true,
+  "semNovoAab": true,
+  "semContaRemotaAlterada": true,
+  "semCobranca": true,
+  "pendencias": [
+    "Revisar implantação/provisionamentoFree/migração",
+    "Candidata atualizada",
+    "QA Android/PWA agrupado",
+    "Publicação Free"
+  ]
+}

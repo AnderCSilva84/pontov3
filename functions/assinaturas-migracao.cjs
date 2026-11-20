@@ -34,10 +34,10 @@ async function inventariarAssinaturas(raiz, grupoId, agora = Date.now()) {
       lembretes: lembretes.filter(d => d.data().ativo === true).length };
     const excedentes = Object.fromEntries(Object.entries(uso).map(([k,v]) => [k, Math.max(0,v-direitos[k])]));
     if (Object.values(excedentes).some(Boolean)) alertas.push('acima_das_cotas_preservar_dados');
-    if (pessoas.some(p => ativo(p) && p.id !== g.titularUid) && plano === 'free') alertas.push('compartilhamento_sera_restrito');
+    if (pessoas.some(p => ativo(p) && p.id !== g.titularUid && p.data().role !== 'funcionario') && plano === 'free') alertas.push('compartilhamento_sera_restrito');
     const abertas = dias.filter(d => d.data().entrada && !d.data().saida);
     if (abertas.length) alertas.push('jornadas_abertas_preservar_e_conciliar');
-    if (plano === 'free') alertas.push('titular_deve_confirmar_selecao_do_ponto');
+    if (plano === 'free') alertas.push('revisar_logins_e_permissoes_funcionarios');
     if (funcionarios.some(p => ativo(p) && (!p.data().nome || !Array.isArray(p.data().locaisPermitidos) || !p.data().locaisPermitidos.length))) alertas.push('revisar_cadastro_e_locais_do_ponto');
     const versoes = [grupo,assinatura,...snapshots.flatMap(s=>s.docs),...adicionais]
       .map(s => [s.ref.path,s.exists ? `${s.updateTime.seconds}:${s.updateTime.nanoseconds}` : null]).sort((a,b)=>a[0].localeCompare(b[0]));

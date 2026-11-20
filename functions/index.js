@@ -92,7 +92,7 @@ exports.registrarPonto = onCall(async (request) => {
     }
     if (!localAutorizado) throw new HttpsError("permission-denied", "Você está fora do local autorizado.");
     const dia = (await transaction.get(diaRef)).data();
-    await require('./compartilhamento.cjs').exigirOperacaoCompartilhada(transaction, db, request.auth.uid, { continuidade: tipo !== 'ENTRADA' && Boolean(dia?.entrada && !dia?.saida) });
+    await require('./compartilhamento.cjs').exigirOperacaoCompartilhada(transaction, db, request.auth.uid, { modulo: 'ponto', continuidade: tipo !== 'ENTRADA' && Boolean(dia?.entrada && !dia?.saida) });
     let alteracoes;
     try { alteracoes = aplicarAcao(dia, tipo, hora, funcionario, diaSemana, dataKey); }
     catch (error) { throw new HttpsError("failed-precondition", error.message); }

@@ -296,6 +296,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
   const [usuarioNome, setUsuarioNome] = useState("");
   const [usuarioEmail, setUsuarioEmail] = useState("");
   const [usuarioSenha, setUsuarioSenha] = useState("");
+  const [usuarioFuncionarioId, setUsuarioFuncionarioId] = useState("");
   const [usuarioRole, setUsuarioRole] = useState(ROLE_FUNCIONARIO);
   const [usuarioSalvando, setUsuarioSalvando] = useState(false);
   const [usuarioSucesso, setUsuarioSucesso] = useState("");
@@ -597,18 +598,19 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
         email,
         senha: usuarioSenha,
         role: usuarioRole,
+        funcionarioId: usuarioRole === ROLE_FUNCIONARIO ? usuarioFuncionarioId || undefined : undefined,
         criadoPor: user?.uid || null,
       });
 
       setUsuarioNome("");
       setUsuarioEmail("");
       setUsuarioSenha("");
-      setUsuarioRole(ROLE_FUNCIONARIO);
+      setUsuarioRole(ROLE_FUNCIONARIO); setUsuarioFuncionarioId("");
       setUsuarioSucesso("Usuário criado. Complete o cadastro e configure sua jornada."); avisarAcao("Usuário criado com sucesso.");
       await carregarUsuarios();
       if (usuarioRole === ROLE_FUNCIONARIO) {
         const lista = await listarFuncionarios();
-        setFuncionarios(lista); if(criado?.funcionarioId){setFuncionarioSelecionado(criado.funcionarioId);setMostrarAdmPonto(true);sessionStorage.setItem("ap1303:cadastro-escritorio",JSON.stringify({uid:user.uid,grupoId:user.grupoId||"",id:criado.funcionarioId}));onNavigate("/admin/financeiro");}
+        setFuncionarios(lista); if(criado?.funcionarioId){setFuncionarioSelecionado(criado.funcionarioId);setMostrarAdmPonto(true);sessionStorage.setItem("ap1303:cadastro-escritorio",JSON.stringify({uid:user.uid,grupoId:user.grupoId||"",id:criado.funcionarioId}));onNavigate("/admin");}
       }
     } catch (error) {
       console.error("[ADMIN][ERRO] Falha ao criar usuario:", error);
@@ -1490,6 +1492,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
                 </select>
               </label>
 
+              {user?.grupoId && usuarioRole === ROLE_FUNCIONARIO && <label className="field"><span>Vincular a funcionário cadastrado</span><select value={usuarioFuncionarioId} onChange={event => setUsuarioFuncionarioId(event.target.value)}><option value="">Criar novo cadastro (consome vaga)</option>{funcionarios.filter(f => f.ativo !== false).map(f => <option key={f.id} value={f.id}>{f.nome}</option>)}</select><small>Um login por funcionário. Vincular preserva o cadastro, a jornada e o histórico.</small></label>}
               <button type="submit" className="btn btn-primary" disabled={usuarioSalvando}>
                 {usuarioSalvando ? "Criando..." : "Criar usuário"}
               </button>
@@ -1559,17 +1562,19 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
                             <label className="jornada-dia-header">
                               <input
                                 type="checkbox"
+                                disabled={normalizeRole(usuarioEdicaoRole) === ROLE_FUNCIONARIO}
                                 checked={Boolean(usuarioEdicaoPermissoes.accessAdmin)}
                                 onChange={(event) =>
                                   handlePermissaoEdicaoChange("accessAdmin", event.target.checked)
                                 }
                               />
-                              <span>Acessar admin</span>
+                              <span>Acessar gestão (somente perfis autorizados)</span>
                             </label>
 
                             <label className="jornada-dia-header">
                               <input
                                 type="checkbox"
+                                disabled={normalizeRole(usuarioEdicaoRole) === ROLE_FUNCIONARIO}
                                 checked={Boolean(usuarioEdicaoPermissoes.manageUsers)}
                                 onChange={(event) =>
                                   handlePermissaoEdicaoChange("manageUsers", event.target.checked)
@@ -1581,6 +1586,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
                             <label className="jornada-dia-header">
                               <input
                                 type="checkbox"
+                                disabled={normalizeRole(usuarioEdicaoRole) === ROLE_FUNCIONARIO}
                                 checked={Boolean(usuarioEdicaoPermissoes.createTasks)}
                                 onChange={(event) =>
                                   handlePermissaoEdicaoChange("createTasks", event.target.checked)
@@ -1589,6 +1595,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
                               <span>Criar tarefas</span>
                             </label>
 
+                            {normalizeRole(usuarioEdicaoRole) === ROLE_FUNCIONARIO && [['accessTarefas','Tarefas'],['accessCompras','Compras'],['accessAlimentacao','Alimentação'],['accessAvisos','Lembretes'],['accessCuidados','Cuidados']].map(([campo, titulo]) => <label className="jornada-dia-header" key={campo}><input type="checkbox" checked={usuarioEdicaoPermissoes[campo] !== false} onChange={event => handlePermissaoEdicaoChange(campo, event.target.checked)} /><span>{titulo}</span></label>)}
                             {cuidadosDisponiveis && normalizeRole(usuarioEdicaoRole) === ROLE_FUNCIONARIO && <label className="jornada-dia-header"><input type="checkbox" checked={usuarioEdicaoCuidadora} onChange={e => setUsuarioEdicaoCuidadora(e.target.checked)} /><span>Babá/Cuidadora — liberar aba Lembretes</span></label>}
                             {cuidadosDisponiveis && normalizeRole(usuarioEdicaoRole) === ROLE_ADMIN && <label className="jornada-dia-header"><input type="checkbox" checked={usuarioEdicaoCuidadora} onChange={e => setUsuarioEdicaoCuidadora(e.target.checked)} /><span>Receber lembretes — disponível 24 horas</span></label>}
                             <button

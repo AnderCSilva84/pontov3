@@ -5,7 +5,7 @@ const { bancoDoUsuario } = require('./grupos-contexto.cjs');
 const { exigirRecurso } = require('./assinaturas-recursos.cjs');
 const { resolverAssinatura, verificarCota } = require('./assinaturas-dominio.cjs');
 const falha = (c,m) => { throw new HttpsError(c,m); };
-const permissoesPadrao = role => ({ accessPonto: role === 'funcionario' || role === 'admin', accessAdmin: role !== 'funcionario', manageUsers: role === 'admin', createTasks: role !== 'funcionario', realizarCompras: role === 'admin' });
+const permissoesPadrao = role => ({ accessPonto: role === 'funcionario' || role === 'admin', accessAdmin: role !== 'funcionario', manageUsers: role === 'admin', createTasks: role !== 'funcionario', realizarCompras: role === 'admin', accessTarefas: true, accessCompras: true, accessAlimentacao: true, accessAvisos: true, accessCuidados: true });
 
 async function gerirAcesso(raiz, request) {
   const uid = request.auth?.uid, d = request.data || {};
@@ -29,7 +29,7 @@ async function gerirAcesso(raiz, request) {
     if (comercial && uid !== titular) falha('permission-denied', 'Somente o titular gerencia acessos.');
     if (d.uid === titular && (d.operacao === 'suspender' || d.role !== 'admin')) falha('failed-precondition', 'O titular permanece como administrador ativo.');
     if (comercial && d.operacao === 'alterar' && d.role === 'admin' && d.uid !== titular) falha('failed-precondition', 'O grupo possui um único administrador: o titular.');
-    if (comercial && d.operacao === 'alterar' && d.uid !== titular) await exigirRecurso(tx, db, uid, 'compartilhamento');
+    if (comercial && d.operacao === 'alterar' && d.uid !== titular && d.role !== 'funcionario') await exigirRecurso(tx, db, uid, 'compartilhamento');
     if (operacao.exists) {
       if (operacao.data().assinatura !== assinaturaPedido) falha('already-exists', 'Esta tentativa já foi utilizada com outros dados.');
       return { uid: d.uid, jaProcessada: true };
@@ -52,7 +52,7 @@ async function gerirAcesso(raiz, request) {
     const agora = FieldValue.serverTimestamp();
     if (d.operacao === 'suspender') tx.update(ref, { acessoCompartilhado: false, atualizadoEm: agora, atualizadoPor: uid });
     else {
-      const permissions = d.role === 'consulta' ? { ...permissoesPadrao(d.role), ...d.permissions, accessPonto: false, manageUsers: false, realizarCompras: false } : permissoesPadrao(d.role);
+      const permissions = d.role === 'consulta' ? { ...permissoesPadrao(d.role), ...d.permissions, accessPonto: false, manageUsers: false, realizarCompras: false } : d.role === 'funcionario' ? { ...permissoesPadrao(d.role), ...d.permissions, accessAdmin: false, manageUsers: false, createTasks: false, realizarCompras: false } : permissoesPadrao(d.role);
       tx.update(ref, { role: d.role, permissions, funcionarioId, acessoCompartilhado: true,
         ...(d.babaCuidadora !== undefined ? { babaCuidadora: d.role === 'funcionario' && d.babaCuidadora } : {}),
         ...(d.lembretesHabilitados !== undefined ? { lembretesHabilitados: d.role === 'admin' && d.lembretesHabilitados } : {}), atualizadoEm: agora, atualizadoPor: uid });

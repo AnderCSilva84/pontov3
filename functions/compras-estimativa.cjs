@@ -11,7 +11,7 @@ async function estimarCompras(db, request, agora = Date.now()) {
   if (!perfil || perfil.ativo === false) throw new HttpsError('permission-denied', 'Acesso não autorizado.');
   const listaId = request.data?.listaId;
   if (typeof listaId !== 'string' || !/^[\w-]{1,128}$/.test(listaId)) throw new HttpsError('invalid-argument', 'Lista inválida.');
-  await exigirConsultaCompartilhada(db, request.auth.uid);
+  await exigirConsultaCompartilhada(db, request.auth.uid, 'compras');
   const lista = db.doc(`comprasListas/${listaId}`);
   const listaSnapshot=await lista.get();
   if (!listaSnapshot.exists) throw new HttpsError('not-found', 'Lista não encontrada.');
@@ -26,7 +26,7 @@ async function estimarCompras(db, request, agora = Date.now()) {
     const snap = await consultas.get(chave);
     referencias[doc.id] = resumirPreco(snap.docs.filter(d=>tipoCompra(d.data())===tipoCompra(listaSnapshot.data())).map(d => ({ ...d.data(), id: d.id, compradoEmMs: d.data().compradoEm?.toMillis() })), item, agora);
   }));
-  await exigirConsultaCompartilhada(db, request.auth.uid);
+  await exigirConsultaCompartilhada(db, request.auth.uid, 'compras');
   return { referencias, consultadoEmMs: agora };
 }
 module.exports = { estimarCompras, criarEstimativaCompras: ({ admin }) => ({ comprasEstimativa: onCall({ timeoutSeconds: 60 }, async request => estimarCompras(await bancoDoUsuario(admin.firestore(), request.auth?.uid), request)) }) };

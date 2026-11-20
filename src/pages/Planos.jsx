@@ -34,6 +34,6 @@ export default function Planos({ user, onNavigate }) {
     <PlanosCatalogo android={android} loja={loja} planoAtual={dados?.modo === 'ativo' ? dados.assinatura?.plano : null} />
     {android && loja && dados?.homologacaoPlayDisponivel && <HomologacaoPlay key={`${user.uid}:${user.grupoId}`} user={user} inicioDisponivel={dados.inicioCompraPlayDisponivel} />}
     {dados?.homologacaoPlayDisponivel && <button className="btn btn-secondary" onClick={() => { setConsulta({estado:'carregando'});setTentativa(v=>v+1); }}>Atualizar consulta do plano</button>}
-    <details className="card planos-condicoes"><summary>Renovação e cancelamento</summary><p>Renovação mensal automática após contratar. Ao cancelar, o acesso continua até o fim do período pago. Seu histórico é preservado.</p><p>No Free, selecione até dois funcionários para novas entradas. Jornadas abertas podem ser concluídas.</p></details>
+    <details className="card planos-condicoes"><summary>Renovação e cancelamento</summary><p>Renovação mensal automática após contratar. Ao cancelar, o acesso continua até o fim do período pago. Seu histórico é preservado.</p><p>No Free, até dois funcionários podem entrar com login próprio e usar os módulos autorizados pelo administrador.</p></details>
   </main></div>;
 }

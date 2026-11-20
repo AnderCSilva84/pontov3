@@ -76,7 +76,7 @@ async function registrarOperacao(raiz,request,agoraMs=Date.now()) {
     let resultado;
     if(p.modalidade==='offline_pendente') {
       let autorizada = true;
-      try { await require('./compartilhamento.cjs').exigirOperacaoCompartilhada(tx, db, uid, { agora: agoraMs, grupoVerificado }); }
+      try { await require('./compartilhamento.cjs').exigirOperacaoCompartilhada(tx, db, uid, { modulo: 'ponto', agora: agoraMs, grupoVerificado }); }
       catch (e) { if (e.code !== 'failed-precondition') throw e; autorizada = false; }
       const regimeComercial = grupoVerificado?.data()?.assinaturasAtivas === true;
       const autorizacaoCompartilhamento = { autorizada: Boolean(autorizada && regimeComercial), regimeComercial: Boolean(regimeComercial), uid, funcionarioId: p.funcionarioId, grupoId: grupo, recebidaEmMs: agoraMs };
@@ -95,7 +95,7 @@ async function registrarOperacao(raiz,request,agoraMs=Date.now()) {
       }
       if(!localId)return recusar('Você está fora do local autorizado.');
       const diaRef=db.collection('dias').doc(`${p.funcionarioId}_${tempo.dataKey}`),dia=(await tx.get(diaRef)).data();
-      await require('./compartilhamento.cjs').exigirOperacaoCompartilhada(tx, db, uid, { agora: agoraMs, grupoVerificado, continuidade: p.tipo !== 'ENTRADA' && Boolean(dia?.entrada && !dia?.saida) });
+      await require('./compartilhamento.cjs').exigirOperacaoCompartilhada(tx, db, uid, { modulo: 'ponto', agora: agoraMs, grupoVerificado, continuidade: p.tipo !== 'ENTRADA' && Boolean(dia?.entrada && !dia?.saida) });
       let alteracoes;try{alteracoes=aplicarAcao(dia,p.tipo,tempo.hora,funcionario,new Date(tempo.dataKey+'T12:00Z').getUTCDay(),tempo.dataKey);}
       catch(e){return recusar(e.message);}
       resultado={operacaoId:p.operacaoId,status:'confirmado',dataKey:tempo.dataKey,hora:tempo.hora,recebidoEmMs:agoraMs};

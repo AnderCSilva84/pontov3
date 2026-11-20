@@ -64,7 +64,7 @@ function criarPush({ admin, somenteEnvio = false, db = admin.firestore(), soment
         permitidos = pessoa => require('./compartilhamento.cjs').permiteCompartilhamento(grupo, pessoa.data(), assinatura, pessoa.id);
       }
     }
-    const ativos = new Set(users.docs.filter(doc => doc.data().ativo !== false && (!apenasAdmins || doc.data().role === 'admin') && permitidos(doc)).map(doc => doc.id));
+    const ativos = new Set(users.docs.filter(doc => doc.data().ativo !== false && (!apenasAdmins || doc.data().role === 'admin') && permitidos(doc) && require('./permissoes-modulos.cjs').permiteModulo(doc.data(), opcoes.acao?.tipo?.startsWith('tarefa') || url?.startsWith('/tarefas') ? 'tarefas' : url?.startsWith('/alimentacao') ? 'alimentacao' : url?.startsWith('/lembretes') ? 'cuidados' : 'avisos')).map(doc => doc.id));
     const elegiveis = devices.docs.filter((doc) => ativos.has(doc.data().uid) && permiteEnvio(doc.data(),url,opcoes.acao));
     if(opcoes.diagnostico)opcoes.diagnostico.dispositivos=elegiveis.length;
     let enviados = 0;

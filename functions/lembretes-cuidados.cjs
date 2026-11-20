@@ -13,7 +13,7 @@ async function operarCuidados(db, request) {
   if (!request.auth?.uid) erro('unauthenticated', 'Entre no app.');
   const uid = request.auth.uid, d = request.data || {};
   return db.runTransaction(async tx => {
-    await exigirOperacaoCompartilhada(tx, db, uid);
+    await exigirOperacaoCompartilhada(tx, db, uid, { modulo: 'cuidados' });
     const perfil = (await tx.get(db.doc(`users/${uid}`))).data();
     if (!perfil || perfil.ativo === false) erro('permission-denied', 'Acesso não autorizado.');
     if (d.operacao === 'listarCuidados') {

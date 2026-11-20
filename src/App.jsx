@@ -118,15 +118,15 @@ function AppConteudo({ user }) {
     return <Ponto user={null} onNavigate={navegarPara} rotaAtual={rotaEfetiva} />;
   }
 
-  if (rotaEfetiva === '/avisos') return <AcessoRecurso user={user} recurso="compartilhamento" onNavigate={navegarPara}><Avisos key={user.uid+':'+user.grupoId} user={user} onNavigate={navegarPara} /></AcessoRecurso>;
-  if (rotaEfetiva === '/alimentacao') return <AcessoRecurso user={user} recurso="compartilhamento" onNavigate={navegarPara}><Alimentacao user={user} onNavigate={navegarPara}/></AcessoRecurso>;
-  if (rotaEfetiva === '/lembretes') return <AcessoRecurso user={user} recurso="compartilhamento" onNavigate={navegarPara}><Lembretes key={user.uid} user={user} onNavigate={navegarPara} /></AcessoRecurso>;
+  if (rotaEfetiva === '/avisos') return <AcessoRecurso user={user} recurso="compartilhamento" modulo="avisos" onNavigate={navegarPara}><Avisos key={user.uid+':'+user.grupoId} user={user} onNavigate={navegarPara} /></AcessoRecurso>;
+  if (rotaEfetiva === '/alimentacao') return <AcessoRecurso user={user} recurso="compartilhamento" modulo="alimentacao" onNavigate={navegarPara}><Alimentacao user={user} onNavigate={navegarPara}/></AcessoRecurso>;
+  if (rotaEfetiva === '/lembretes') return <AcessoRecurso user={user} recurso="compartilhamento" modulo="cuidados" onNavigate={navegarPara}><Lembretes key={user.uid} user={user} onNavigate={navegarPara} /></AcessoRecurso>;
   if (ehRotaCompras(rotaEfetiva)) {
-    return <AcessoRecurso user={user} recurso="compartilhamento" onNavigate={navegarPara}><ListaCompras user={user} onNavigate={navegarPara} rotaAtual={rotaEfetiva} /></AcessoRecurso>;
+    return <AcessoRecurso user={user} recurso="compartilhamento" modulo="compras" onNavigate={navegarPara}><ListaCompras user={user} onNavigate={navegarPara} rotaAtual={rotaEfetiva} /></AcessoRecurso>;
   }
 
   if (rotaEfetiva === "/tarefas") {
-    return <AcessoRecurso user={user} recurso="compartilhamento" onNavigate={navegarPara}><Tarefas user={user} onNavigate={navegarPara} rotaAtual={rotaEfetiva} /></AcessoRecurso>;
+    return <AcessoRecurso user={user} recurso="compartilhamento" modulo="tarefas" onNavigate={navegarPara}><Tarefas user={user} onNavigate={navegarPara} rotaAtual={rotaEfetiva} /></AcessoRecurso>;
   }
 
   if (rotaEfetiva === "/admin") {

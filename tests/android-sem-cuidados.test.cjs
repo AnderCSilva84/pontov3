@@ -11,7 +11,7 @@ test('servidor exclui inscrições Android antigas e novas de cuidados; preserva
 });
 test('edição loja recusa rotas e intenções antigas antes de consultar; edição completa preservada',async()=>{
  const carregar=async(arquivo,completa)=>{
-  let s=fs.readFileSync(arquivo,'utf8').replace(/^import .*edicaoBuild.*;\r?\n/m,`const cuidadosDisponiveis=${completa};\n`);
+  let s=fs.readFileSync(arquivo,'utf8').replace("'../../functions/permissoes-modulos.cjs'", JSON.stringify(require('node:url').pathToFileURL(require('node:path').resolve('functions/permissoes-modulos.cjs')).href)).replace(/^import .*edicaoBuild.*;\r?\n/m,`const cuidadosDisponiveis=${completa};\n`);
   if(arquivo.endsWith('rotas.js'))s=s.replace(/^import .*roles.js.*;\r?\n/m,"const normalizeRole=r=>r,ROLE_FUNCIONARIO='funcionario',canAccessPonto=()=>true;\n");
   return import('data:text/javascript;base64,'+Buffer.from(s).toString('base64'));
  };

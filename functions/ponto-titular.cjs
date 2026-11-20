@@ -71,6 +71,7 @@ async function operarPontoTitular(raiz, request, agora = Date.now()) {
     let f, diaRef, localId = null, distancia = null, alteracoes;
     try {
     if (!comercial || plano !== 'free') falha('failed-precondition', 'Este terminal atende ao ponto do titular no plano Free.');
+    if (d.tipo === 'ENTRADA') falha('failed-precondition', 'Entre com o login do funcionário para iniciar a jornada no próprio celular.');
     if (d.dataEsperada !== tempo.dataKey) falha('failed-precondition', 'A data mudou. Esta tentativa não criou uma marcação em outro dia.');
     f = (await tx.get(db.doc(`funcionarios/${d.funcionarioId}`))).data();
     if (!f) falha('not-found', 'Funcionário não encontrado neste grupo.');

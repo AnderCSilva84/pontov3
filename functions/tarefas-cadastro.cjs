@@ -30,7 +30,7 @@ async function cadastrarTarefa(raiz, request) {
   const campos = d.operacao === 'criar' ? validar(d.dados, d.tipo) : null;
   const banco = await bancoDoUsuario(raiz, uid), ref = banco.doc(`${d.tipo === 'fixa' ? 'tarefasSemanais' : 'tarefas'}/${d.id}`);
   return raiz.runTransaction(async tx => {
-    await exigirOperacaoCompartilhada(tx, banco, uid);
+    await exigirOperacaoCompartilhada(tx, banco, uid, { modulo: 'tarefas' });
     const perfil = (await tx.get(banco.doc(`users/${uid}`))).data();
     if (perfil?.role !== 'admin' || perfil.ativo === false) falha('permission-denied', 'Somente administradores gerenciam tarefas.');
     const anterior = (await tx.get(ref)).data();

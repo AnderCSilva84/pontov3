@@ -89,7 +89,7 @@ async function operarRevisao(raiz,request){
       const autorizacao = pendencia.autorizacaoCompartilhamento;
       if (original.tipo === 'ENTRADA' && autorizacao?.regimeComercial === true && autorizacao.autorizada !== true) falhar('failed-precondition', 'Captura preservada, mas sem autorização comercial verificada. Não foi criada uma nova entrada.');
       const preAutorizada = autorizacao?.autorizada === true && autorizacao.uid === pendencia.uid && autorizacao.funcionarioId === fid && autorizacao.grupoId === c.gid;
-      if (!preAutorizada) await require('./compartilhamento.cjs').exigirOperacaoCompartilhada(tx, db, pendencia.uid, { continuidade: original.tipo !== 'ENTRADA' && Boolean(dia?.entrada && !dia?.saida) });
+      if (!preAutorizada) await require('./compartilhamento.cjs').exigirOperacaoCompartilhada(tx, db, pendencia.uid, { modulo: 'ponto', continuidade: original.tipo !== 'ENTRADA' && Boolean(dia?.entrada && !dia?.saida) });
       if(alerta)falhar('failed-precondition',alerta);
       if(d.revisaoDia!==revisaoDia(diaSnap))falhar('aborted','A jornada mudou após abrir o detalhe. Atualize e examine novamente.');
       if(Object.values({entrada:dia?.entrada,saidaIntervalo:dia?.saidaIntervalo,entradaIntervalo:dia?.entradaIntervalo}).some(h=>h&&h>=d.horaRevisada))falhar('failed-precondition','Horário sobreposto ou anterior à última marcação.');

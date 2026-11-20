@@ -98,11 +98,11 @@ export function observeAuth(callback) {
   return () => { versao++; pararPerfil?.(); pararVinculo?.(); pararAuth(); };
 }
 
-export async function criarUsuario({ nome, email, senha, role, criadoPor }) {
+export async function criarUsuario({ nome, email, senha, role, criadoPor, funcionarioId }) {
   if (obterGrupoAtual()) {
-    const chave = `${auth.currentUser?.uid}:${obterGrupoAtual()}:${email.trim().toLowerCase()}:${normalizeRole(role)}`;
+    const chave = `${auth.currentUser?.uid}:${obterGrupoAtual()}:${email.trim().toLowerCase()}:${normalizeRole(role)}:${funcionarioId || "novo"}`;
     if (!cadastrosPendentes.has(chave)) cadastrosPendentes.set(chave, crypto.randomUUID());
-    const resposta = await httpsCallable(functions, 'criarMembroGrupo')({ nome, email, senha, role: normalizeRole(role), chaveOperacao: cadastrosPendentes.get(chave) });
+    const resposta = await httpsCallable(functions, 'criarMembroGrupo')({ nome, email, senha, role: normalizeRole(role), chaveOperacao: cadastrosPendentes.get(chave), ...(funcionarioId ? { funcionarioId } : {}) });
     cadastrosPendentes.delete(chave);
     return resposta.data;
   }

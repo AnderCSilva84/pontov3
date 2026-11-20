@@ -70,3 +70,7 @@ Duas sequências completas feitas pelo titular no Android:8registros/2dias indep
 ## Governança vigente — auditoria61 em18/11/2026
 
 Projects inteiro revisado após rodada60:32cartões,19issues/3rascunhos atualizados,8DS2.0 movidas para Backlog. Checklists vigentes consolidados em11issues, históricos preservados sem caixas ativas. #7/#9/#12/#16 Em andamento; #12 aguarda depósitoPlay. #1/#6/#11/#13/#15 Em validação. Nenhuma nova conclusão; V6/V8/V10 permanecem parciais. Roteiro61/JSON sanitizado registram conferência posterior; não executar checklist histórico como pendência nova. Sem nova homologação/deploy/cobrança/push.
+
+## Mudança de escopo vigente — roteiro62,20/11/2026
+
+Titular aprovou primeiro lançamentoFree com refino existente e planos pagos posteriores. Free passa a login próprio do funcionário, módulos autorizados pelo admin, cota2; Escritório e QR continuam bloqueados. Implementação local62/testes aprovados, sem rollout/novoAndroid. V6 terminal60 preservado como história da versão anterior; novo ponto individualFree requer QA agrupado. V8 cobrança adiada, não bloqueia lançamentoFree; V10 ainda exige provisionamento/migração/rollout integrado/regressão/publicação. Novas entradas no terminal do titular descontinuadas no código, mantendo fechamento/recibos legados. Não reaproveitar AAB8 para testar mudança nova.

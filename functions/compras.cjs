@@ -26,7 +26,7 @@ exports.comprasOperacao = onCall({ timeoutSeconds: 60 }, async request => {
   const identidade=await import('./produtos-identidade.mjs');
   try {
     return await db.runTransaction(async tx => {
-    await exigirOperacaoCompartilhada(tx, db, uid);
+    await exigirOperacaoCompartilhada(tx, db, uid, { modulo: 'compras' });
       const perfil = (await tx.get(db.doc(`users/${uid}`))).data();
       if (!perfil || perfil.ativo === false) falha('permission-denied', 'Acesso não autorizado.');
       if(['consultarCategoriasCompras','salvarCategoriasCompras'].includes(dados.operacao))return configurarTipos(tx,db,perfil,uid,dados);
@@ -262,8 +262,8 @@ exports.comprasRelatorio = onCall({ timeoutSeconds: 60 }, async request => {
   if (!request.auth) falha('unauthenticated', 'Entre no app para consultar.');
   const db = await bancoDoUsuario(admin.firestore(), request.auth.uid), perfil = (await db.doc(`users/${request.auth.uid}`).get()).data();
   if (!perfil || perfil.ativo === false) falha('permission-denied', 'Acesso não autorizado.');
-  await exigirConsultaCompartilhada(db, request.auth.uid);
+  await exigirConsultaCompartilhada(db, request.auth.uid, 'compras');
   const resultado=await require('./compras-relatorio.cjs').lerRelatorioCompras(db,request.data);
-  await exigirConsultaCompartilhada(db, request.auth.uid);
+  await exigirConsultaCompartilhada(db, request.auth.uid, 'compras');
   return {...resultado,rankings:calcularRelatorios(resultado.registros.map(r=>({...r,nomeSnapshot:r.nomeCanonico})))};
 });

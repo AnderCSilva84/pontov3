@@ -338,8 +338,9 @@ service cloud.firestore {
       }
       function membroOperacional() {
         return userExists() && (!assinaturasAtivas() || isTitular(request.auth.uid)
-          || (userDoc().get('acessoCompartilhado', true) != false && planoCompartilhavel()));
+          || (userDoc().get('acessoCompartilhado', true) != false && (planoCompartilhavel() || userDoc().role == 'funcionario')));
       }
+      function membroModulo(campo) { return membroOperacional() && (isTitular(request.auth.uid) || userDoc().get('permissions', {}).get(campo, true) != false); }
       function myFuncionarioId() { return userDoc().get('funcionarioId', null); }
       function myFuncionarioDocPath() { return /databases/$(database)/documents/grupos/$(grupoId)/funcionarios/$(myFuncionarioId()); }
       // Estes auxiliares são usados após userExists/membroOperacional no envelope da regra.
@@ -385,7 +386,7 @@ service cloud.firestore {
     // Conclusões diárias das tarefas da rotina fixa.
     match /funcionarios/{funcionarioId}/conclusoesRotina/{conclusaoId} {
       allow read: if userExists() && (isAdmin() || myFuncionarioId() == funcionarioId);
-      allow create: if membroOperacional() && (userExists() && (
+      allow create: if membroModulo('accessTarefas') && (userExists() && (
         isAdmin() ||
         (
           myFuncionarioId() == funcionarioId &&
@@ -398,7 +399,7 @@ service cloud.firestore {
           request.resource.data.dataKey is string
         )
       ));
-      allow update, delete: if membroOperacional() && (false);
+      allow update, delete: if membroModulo('accessTarefas') && (false);
     }
 
     // LOCAIS (GPS)
@@ -432,42 +433,42 @@ service cloud.firestore {
 
     // CATÁLOGO DE COMPRAS (lista de itens da casa)
     match /catalogoCompras/{itemId} {
-      allow read: if membroOperacional();
-      allow write: if membroOperacional() && (false); // Validação e escrita pelas funções de compras.
+      allow read: if membroModulo('accessCompras');
+      allow write: if membroModulo('accessCompras') && (false); // Validação e escrita pelas funções de compras.
     }
 
     match /categoriasCompras/{id} {
-      allow read: if membroOperacional();
-      allow write: if membroOperacional() && (false);
+      allow read: if membroModulo('accessCompras');
+      allow write: if membroModulo('accessCompras') && (false);
     }
     match /supermercados/{id} {
-      allow read: if membroOperacional();
-      allow write: if membroOperacional() && (false);
+      allow read: if membroModulo('accessCompras');
+      allow write: if membroModulo('accessCompras') && (false);
     }
     match /comprasListas/{listaId} {
-      allow read: if membroOperacional();
-      allow write: if membroOperacional() && (false);
+      allow read: if membroModulo('accessCompras');
+      allow write: if membroModulo('accessCompras') && (false);
       match /itens/{itemId} {
-        allow read: if membroOperacional();
-        allow write: if membroOperacional() && (false);
+        allow read: if membroModulo('accessCompras');
+        allow write: if membroModulo('accessCompras') && (false);
       }
     }
     match /comprasPrecos/{id} {
-      allow read, write: if membroOperacional() && (false); // Apenas backend e relatório autenticado.
+      allow read, write: if membroModulo('accessCompras') && (false); // Apenas backend e relatório autenticado.
     }
 
     // LISTA DE COMPRAS ATIVA
     match /listaCompras/{itemId} {
 
       // todos logados podem ver
-      allow read: if membroOperacional();
+      allow read: if membroModulo('accessCompras');
 
       // funcionária pode solicitar itens
-      allow create: if membroOperacional() && (userExists() && !exists(/databases/$(database)/documents/grupos/$(grupoId)/comprasListas/legado-v1) &&
+      allow create: if membroModulo('accessCompras') && (userExists() && !exists(/databases/$(database)/documents/grupos/$(grupoId)/comprasListas/legado-v1) &&
         (isAdmin() || request.resource.data.solicitadoPor == myFuncionarioId()));
 
       // admin atualiza tudo; funcionária altera apenas sua própria solicitação
-      allow update: if membroOperacional() && (userExists() && !exists(/databases/$(database)/documents/grupos/$(grupoId)/comprasListas/legado-v1) && (
+      allow update: if membroModulo('accessCompras') && (userExists() && !exists(/databases/$(database)/documents/grupos/$(grupoId)/comprasListas/legado-v1) && (
         isAdmin() ||
         (
           request.resource.data.diff(resource.data).affectedKeys().hasOnly([
@@ -481,18 +482,18 @@ service cloud.firestore {
       ));
 
       // apenas admin pode apagar
-      allow delete: if membroOperacional() && (isAdmin() && !exists(/databases/$(database)/documents/grupos/$(grupoId)/comprasListas/legado-v1));
+      allow delete: if membroModulo('accessCompras') && (isAdmin() && !exists(/databases/$(database)/documents/grupos/$(grupoId)/comprasListas/legado-v1));
     }
 
     // TAREFAS
     match /tarefas/{tarefaId} {
-      allow read: if membroOperacional();
+      allow read: if membroModulo('accessTarefas');
 
       // só admin cria tarefas
-      allow create: if membroOperacional() && (isAdmin() && !assinaturasAtivas());
+      allow create: if membroModulo('accessTarefas') && (isAdmin() && !assinaturasAtivas());
 
       // admin pode atualizar tudo; funcionária só pode concluir
-      allow update: if membroOperacional() && ((
+      allow update: if membroModulo('accessTarefas') && ((
         (userDoc().role == 'admin' && (!assinaturasAtivas() || !(resource.data.get('concluida', false) == true && request.resource.data.get('concluida', false) != true))) ||
         (
           resource.data.concluida == false &&
@@ -509,21 +510,21 @@ service cloud.firestore {
         )
       ));
 
-      allow delete: if membroOperacional() && (isAdmin());
+      allow delete: if membroModulo('accessTarefas') && (isAdmin());
     }
 
     match /tarefasSemanais/{tarefaId} {
-      allow read: if membroOperacional();
-      allow create: if membroOperacional() && (isAdmin() && !assinaturasAtivas());
-      allow update: if membroOperacional() && (isAdmin() && (!assinaturasAtivas() || !(resource.data.get('ativa', true) == false && request.resource.data.get('ativa', true) != false)));
-      allow delete: if membroOperacional() && (isAdmin());
+      allow read: if membroModulo('accessTarefas');
+      allow create: if membroModulo('accessTarefas') && (isAdmin() && !assinaturasAtivas());
+      allow update: if membroModulo('accessTarefas') && (isAdmin() && (!assinaturasAtivas() || !(resource.data.get('ativa', true) == false && request.resource.data.get('ativa', true) != false)));
+      allow delete: if membroModulo('accessTarefas') && (isAdmin());
     }
 
     // NOTIFICAÇÕES — alterações publicadas pelo Admin para a funcionária
     match /notificacoes/{notificacaoId} {
-      allow read: if membroOperacional();
-      allow create: if membroOperacional() && (isAdmin());
-      allow update, delete: if membroOperacional() && (false);
+      allow read: if membroModulo('accessAvisos');
+      allow create: if membroModulo('accessAvisos') && (isAdmin());
+      allow update, delete: if membroModulo('accessAvisos') && (false);
     }
 
     // Assinaturas e recibos de push são gerenciados somente pelas Cloud Functions.

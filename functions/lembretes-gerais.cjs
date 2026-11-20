@@ -24,7 +24,7 @@ const resumo=(doc,uid)=>{const l=doc.data();return {id:doc.id,titulo:l.titulo,ob
 async function operarGerais(db,request,agora=Date.now()){
  const uid=request.auth?.uid,d=request.data||{};if(!uid)fail('unauthenticated','Entre no aplicativo.');
  return db.runTransaction(async tx=>{
-    await exigirOperacaoCompartilhada(tx, db, uid);
+    await exigirOperacaoCompartilhada(tx, db, uid, { modulo: 'avisos' });
   const perfil=(await tx.get(db.doc('users/'+uid))).data();if(!ativo(perfil))fail('permission-denied','Conta sem acesso.');
   if(d.operacao==='geralLidos'){
    if(!Number.isSafeInteger(d.marcador)||d.marcador<0)fail('invalid-argument','Marcador inválido.');
