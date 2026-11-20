@@ -20,6 +20,10 @@ function shellManifest() {
       }
     }
     for(const m of String(bundle['index.html'].source).matchAll(/(?:src|href)="\/(assets\/[^"?]+)"/g))incluir(m[1]);
+    // main.jsx inicia App por import() mesmo na primeira abertura. Essa divisão
+    // não pode deixar o bootstrap fora do shell; telas opcionais seguem lazy.
+    for(const item of Object.values(bundle))if(item.type==='chunk'&&item.isEntry)
+      for(const nome of item.dynamicImports)incluir(nome);
     const assets=[...necessarios],publicos=['icon-192.png','icon-512.png','marca-ta-no-ponto.png','apple-touch-icon-ta-no-ponto-v1.png','manifest.json'];
     const hash=createHash('sha256');
     for(const n of [...assets].sort())hash.update(n).update(bundle[n].type==='asset'?bundle[n].source:bundle[n].code);

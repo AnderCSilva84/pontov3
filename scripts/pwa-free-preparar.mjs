@@ -18,6 +18,6 @@ const arquivos={};
 function listar(dir){for(const nome of readdirSync(dir)){const p=resolve(dir,nome);if(statSync(p).isDirectory())listar(p);else arquivos[relative(pasta,p).split(sep).join('/')]=createHash('sha256').update(readFileSync(p)).digest('hex');}}
 listar(pasta);
 for(const p of ['index.html','firebase-messaging-sw.js','app-shell-manifest.js','manifest.json','privacidade/index.html','suporte/index.html','excluir-conta/index.html'])if(!arquivos[p])throw Error('Arquivo obrigatório ausente: '+p);
-const registro={preparadoEm:new Date().toISOString(),fonte:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),clienteBase:'1624c01',projectId:a.config.projectId,emuladores:false,edicao:'PWA completa, permissões e cotas Free',pasta:'output/pwa-free-9',publicado:false,arquivos};
+const registro={preparadoEm:new Date().toISOString(),fonte:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),clienteBase:'1624c01',configuracaoBuildSha256:createHash('sha256').update(readFileSync('vite.config.js')).digest('hex'),projectId:a.config.projectId,emuladores:false,edicao:'PWA completa, permissões e cotas Free',pasta:'output/pwa-free-9',publicado:false,arquivos};
 writeFileSync('output/pwa-free-9-manifesto.json',JSON.stringify(registro,null,2)+'\n');
 console.log(JSON.stringify({pasta:registro.pasta,arquivos:Object.keys(arquivos).length,projectId:a.config.projectId,publicado:false}));
