@@ -20,8 +20,10 @@
     "payloadsAssinados": 609,
     "billing": false,
     "uploadInterno": true,
-    "publicacaoInternaConfirmada": false,
-    "instalacaoValidada": false
+    "publicacaoInternaConfirmada": true,
+    "instalacaoValidada": false,
+    "statusPlay": "Dispon?vel para testadores internos",
+    "publicacaoConfirmadaEm": "2026-11-20T12:59:11.611Z"
   },
   "gatesPagosAtivos": 0,
   "gruposCompraPermitidos": 0,

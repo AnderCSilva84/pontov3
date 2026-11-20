@@ -78,4 +78,4 @@ Titular aprovou primeiro lançamentoFree com refino existente e planos pagos pos
 
 ## Entrega63 ? 20/11/2026
 
-Backend/regras coordenados publicados e verificados:37Functions/28recusas sem login/26preservadas; Rules remotas com hash id?ntico. Provisionamento autom?ticoFree de grupos novos testado; existentes sem migra??o em massa. Candidata9 assinada com billingfalse enviada ? faixa interna, confirma??o de publica??o ainda pendente. Aceite f?sico do novo login/permiss?es/ponto continua aberto; n?o reabrir testes antigos sem delta. Evid?ncias e ?nico roteiro:63-entrega-free-coordenada.md.
+Backend/regras coordenados publicados e verificados:37Functions/28recusas sem login/26preservadas; Rules remotas com hash id?ntico. Provisionamento autom?ticoFree de grupos novos testado; existentes sem migra??o em massa. Candidata9 assinada com billingfalse publicada na faixa interna e confirmada como dispon?vel para testadores internos. Instala??o/aceite f?sico pendentes. Aceite f?sico do novo login/permiss?es/ponto continua aberto; n?o reabrir testes antigos sem delta. Evid?ncias e ?nico roteiro:63-entrega-free-coordenada.md.
