@@ -74,3 +74,8 @@ Projects inteiro revisado após rodada60:32cartões,19issues/3rascunhos atualiza
 ## Mudança de escopo vigente — roteiro62,20/11/2026
 
 Titular aprovou primeiro lançamentoFree com refino existente e planos pagos posteriores. Free passa a login próprio do funcionário, módulos autorizados pelo admin, cota2; Escritório e QR continuam bloqueados. Implementação local62/testes aprovados, sem rollout/novoAndroid. V6 terminal60 preservado como história da versão anterior; novo ponto individualFree requer QA agrupado. V8 cobrança adiada, não bloqueia lançamentoFree; V10 ainda exige provisionamento/migração/rollout integrado/regressão/publicação. Novas entradas no terminal do titular descontinuadas no código, mantendo fechamento/recibos legados. Não reaproveitar AAB8 para testar mudança nova.
+
+
+## Entrega63 ? 20/11/2026
+
+Backend/regras coordenados publicados e verificados:37Functions/28recusas sem login/26preservadas; Rules remotas com hash id?ntico. Provisionamento autom?ticoFree de grupos novos testado; existentes sem migra??o em massa. Candidata9 assinada com billingfalse enviada ? faixa interna, confirma??o de publica??o ainda pendente. Aceite f?sico do novo login/permiss?es/ponto continua aberto; n?o reabrir testes antigos sem delta. Evid?ncias e ?nico roteiro:63-entrega-free-coordenada.md.
