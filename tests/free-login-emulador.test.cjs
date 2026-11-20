@@ -2,7 +2,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),{randomUUID
 test('Free: login vinculado, cota, módulos e isolamento no servidor e nas Rules',{skip:!process.env.FIRESTORE_EMULATOR_HOST||!process.env.FIREBASE_AUTH_EMULATOR_HOST},async t=>{
  assert.match(process.env.GCLOUD_PROJECT,/^demo-/);process.env.FIREBASE_CONFIG=JSON.stringify({projectId:process.env.GCLOUD_PROJECT});
  const admin=require('../functions/node_modules/firebase-admin'),api=require('../functions/index.js'),db=admin.firestore();
- const {criarMembro}=require('../functions/grupos.cjs'),{gerirAcesso}=require('../functions/gestao-acessos.cjs'),{registrarOperacao,partesOperacionais}=require('../functions/ponto-operacoes.cjs');
+ const {criarGrupo,criarMembro}=require('../functions/grupos.cjs'),{gerirAcesso}=require('../functions/gestao-acessos.cjs'),{registrarOperacao,partesOperacionais}=require('../functions/ponto-operacoes.cjs');
  const {initializeApp,deleteApp}=await import('firebase/app'),{getAuth,connectAuthEmulator,signInWithEmailAndPassword}=await import('firebase/auth');
  const {getFirestore,connectFirestoreEmulator,getDoc,updateDoc,setDoc,serverTimestamp,doc,terminate}=await import('firebase/firestore');
  const gid='free_'+randomUUID(),owner='titular_'+randomUUID(),base=db.doc('grupos/'+gid),senha='Ficticia-123456';
@@ -43,8 +43,10 @@ test('Free: login vinculado, cota, módulos e isolamento no servidor e nas Rules
  assert.equal((await registrarOperacao(db,{auth:{uid:r.uid},data:payload('SAIDA')},agora)).status,'confirmado');
  assert.equal((await base.collection('funcionarios').get()).size,2);
  // Grupo novo: a liberação de logins não transforma cota de cadastro em ilimitada.
- const gid2='free_'+randomUUID(),owner2='titular_'+randomUUID(),b2=db.doc('grupos/'+gid2);
- await b2.set({ativo:true,titularUid:owner2,assinaturasAtivas:true});await db.doc('vinculosUsuarios/'+owner2).set({grupoId:gid2,ativo:true});await b2.collection('users').doc(owner2).set({role:'admin',ativo:true});
+ const owner2='titular_'+randomUUID(),pedido={auth:{uid:owner2,token:{email:'ficticio@example.test'}},data:{nome:'Titular fictício',nomeGrupo:'Free novo'}};
+ const {grupoId:gid2}=await criarGrupo(db,pedido),b2=db.doc('grupos/'+gid2);
+ assert.equal((await b2.get()).data().assinaturasAtivas,true);
+ assert.equal((await criarGrupo(db,pedido)).jaCriado,true);
  const criarNovo=()=>criarMembro(db,admin.auth(),{auth:{uid:owner2},data:{nome:'Fictício',email:randomUUID()+'@example.test',senha,role:'funcionario',chaveOperacao:randomUUID()}});
  const novos=await Promise.all([criarNovo(),criarNovo()]);assert.equal(novos.length,2);
  await assert.rejects(criarNovo(),{code:'resource-exhausted'});assert.equal((await b2.collection('funcionarios').get()).size,2);

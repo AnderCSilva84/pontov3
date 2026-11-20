@@ -17,6 +17,12 @@ test('grupos: identidades independentes, dados isolados e permissões no cliente
  const A=(await chamada('criarGrupo',a,{nome:'Titular A',nomeGrupo:'Casa A'})).grupoId;
  const B=(await chamada('criarGrupo',b,{nome:'Titular B',nomeGrupo:'Casa B'})).grupoId;
  const ba=bancoDoGrupo(db,A),bb=bancoDoGrupo(db,B);
+ // Grupos novos entram no Free. Os cenários legados abaixo continuam exercitando
+ // explicitamente o regime de transição, sem migrar dados existentes.
+ assert.equal((await db.doc('grupos/'+A).get()).data().assinaturasAtivas,true);
+ assert.equal((await db.doc('grupos/'+B).get()).data().assinaturasAtivas,true);
+ await db.doc('grupos/'+A).update({assinaturasAtivas:false});
+ await db.doc('grupos/'+B).update({assinaturasAtivas:false});
  const op=(uid,operacao,dados={})=>chamada('comprasOperacao',uid,{operacao,...dados});
  let empregado,colega;
  await t.test('cadastro idempotente preserva titular e cria contas próprias sem aceitar grupo escolhido pelo cliente',async()=>{
@@ -30,6 +36,8 @@ test('grupos: identidades independentes, dados isolados e permissões no cliente
   assert.equal((await bb.doc('users/'+empregado.uid).get()).exists,false);
   assert.equal((await chamada('criarMembroGrupo',a,dados)).jaCriado,true);
   colega=await chamada('criarMembroGrupo',a,{...dados,nome:'Colega A',email:'colega-a@example.test',chaveOperacao:'22222222-2222-4222-8222-222222222222'});
+  // Compartilhamento exige autorização explícita para contas novas.
+  await ba.doc('users/'+empregado.uid).update({'permissions.accessCompras':true});
   await assert.rejects(chamada('criarMembroGrupo',empregado.uid,{...dados,email:'terceira@example.test'}),/administradores/);
  });
  await t.test('compras do mesmo grupo são compartilhadas; IDs iguais em grupos diferentes não se misturam',async()=>{

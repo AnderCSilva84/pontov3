@@ -22,7 +22,7 @@ async function criarGrupo(raiz, request) {
     if (antigo.exists) falha('failed-precondition', 'Esta conta já possui dados. Use a migração do grupo existente para preservá-los.');
     if (grupo.exists) falha('failed-precondition', 'Grupo em preparação. Entre em contato com o responsável.');
     const agora = FieldValue.serverTimestamp();
-    tx.create(grupoRef, { nome: nomeGrupo, titularUid: uid, ativo: true, criadoEm: agora, schemaVersion: 1 });
+    tx.create(grupoRef, { nome: nomeGrupo, titularUid: uid, ativo: true, assinaturasAtivas: true, criadoEm: agora, schemaVersion: 1 });
     tx.create(vinculo, { grupoId, ativo: true, criadoEm: agora });
     tx.create(bancoDoGrupo(raiz, grupoId).doc(`users/${uid}`), { nome, email: request.auth.token?.email || '', role: 'admin', ativo: true, funcionarioId: null, permissions: permissoes('admin'), criadoPor: uid, criadoEm: agora });
     return { grupoId };
