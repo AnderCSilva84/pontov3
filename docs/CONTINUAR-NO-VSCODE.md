@@ -1,5 +1,7 @@
 # Retomada no VS Code — 20/11/2026
 
+**Aceite67 vigente:** [Ponto individual AAB9 concluído](mobile/67-aceite-ponto-individual-aab9.md). Titular executou sequência positiva; backend confirmou8registros novos com autoria dos funcionários,2jornadas encerradas/0abertas,16registros totais preservando8históricos. Ponto positivo aprovado; #11 concluída. Não repetir esse ensaio. Próximo: ficha/capturas/Acesso ao app e publicação própria com #7; pagos e grupos existentes seguem seus escopos.
+
 **Aceite66 vigente:** [AAB9 parcial e banco validado](mobile/66-aceite-parcial-aab9.md). Titular esclareceu que no ponto testou somente a recusa fora do local; bloqueio aprovado, sequência positiva no login do funcionário ainda pendente. Demais itens do roteiro aceitos por relato, sem repetir. Banco Play validado por relato/#12 atualizada; pagos posteriores. Não usar os8registros antigos do titular como prova do ponto individual novo.
 
 **Rodada65 vigente:** [PWA/cache e ficha Free](mobile/65-validacao-pwa-e-ficha-free.md). Login fictício/recarga/Gestão e bloqueio Escritório observados. Corrigido cache de bootstrap no gerador Vite; teste do build aprovado e abertura offline do shell validada em origem local limpa. Play concedeu acesso à produção, faixa pública ainda inativa; textos e ícone Tá no Ponto salvos somente como rascunho. Restam Android9/notificação, capturas/declarações/acesso de revisão e publicação própria. Não gerar outro AAB pela correção de cache web.
