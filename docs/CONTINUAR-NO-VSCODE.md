@@ -1,5 +1,8 @@
 # Retomada no VS Code — 21/11/2026
 
+**Rodada71 — 21/11/2026:** [Reconciliação saúde/finanças](mobile/71-reconciliacao-saude-financas.md). Revisão técnica concluída: build Android exclui cuidados clínicos, mas preserva farmácia/conteúdos; Free preserva histórico/comprovantes financeiros. Propostas concretas Outro/Outro prontas, aguardando aprovação para salvar na Play; nenhuma declaração alterada. Cliente9 preservado. Depois: salvar/conferir formulários aprovados e percurso Android demo, sem repetir67–70. Modernização adicional somente após o lançamento.
+
+
 **Rodada70 — 21/11/2026:** [Acesso de revisão e declarações](mobile/70-acesso-revisao-e-declaracoes.md). Dois cadastros privados conferidos; senha do administrador na Play divergente corrigida com autorização, salva/reaberta e comparada com a credencial existente. Firebase preservado; funcionário já conferia. Dez declarações concluídas no painel; CSV confirma17subtipos/9categorias. Saúde/finanças salvos como ausência de recursos divergem das propostas históricas Outro: reconciliar com o escopo acessível da9 antes do envio. Navegação Android demo ainda pendente; não repetir ponto67/login68. Sem envio à análise, novoAAB,deploy ou cobrança.
 
 
