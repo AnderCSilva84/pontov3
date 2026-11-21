@@ -1,0 +1,24 @@
+{
+  "verificadoEm": "2026-11-21T01:52:21.405Z",
+  "projeto": "ponto-app-1c55a",
+  "resultados": [
+    {
+      "papel": "admin",
+      "loginValido": true,
+      "claimCorreta": true,
+      "consultaAutenticadaDemo": true,
+      "registrosSimulados": 1
+    },
+    {
+      "papel": "funcionario",
+      "loginValido": true,
+      "claimCorreta": true,
+      "consultaAutenticadaDemo": true,
+      "registrosSimulados": 1
+    }
+  ],
+  "contasCriadas": 0,
+  "senhasAlteradas": false,
+  "marcacoesCriadas": 0,
+  "credenciaisNaConsoleConferidas": false
+}

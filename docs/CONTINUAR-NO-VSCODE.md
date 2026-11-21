@@ -1,5 +1,7 @@
 # Retomada no VS Code — 20/11/2026
 
+**Rodada68 vigente:** [Acesso de revisão e três capturas](mobile/68-acesso-revisao-e-capturas.md). Dois logins demo e consultas autenticadas remotas aprovados sem exibir credenciais/criar contas/marcações. Conferência de Acesso ao app na Console e navegação final ainda pendentes. Titular está sem Android e fará capturas amanhã: Ponto, Tarefas e Compras fictícios da versão9; não repetir ensaios funcionais. Ficha/arte e publicação pública continuam na #7.
+
 **Aceite67 vigente:** [Ponto individual AAB9 concluído](mobile/67-aceite-ponto-individual-aab9.md). Titular executou sequência positiva; backend confirmou8registros novos com autoria dos funcionários,2jornadas encerradas/0abertas,16registros totais preservando8históricos. Ponto positivo aprovado; #11 concluída. Não repetir esse ensaio. Próximo: ficha/capturas/Acesso ao app e publicação própria com #7; pagos e grupos existentes seguem seus escopos.
 
 **Aceite66 vigente:** [AAB9 parcial e banco validado](mobile/66-aceite-parcial-aab9.md). Titular esclareceu que no ponto testou somente a recusa fora do local; bloqueio aprovado, sequência positiva no login do funcionário ainda pendente. Demais itens do roteiro aceitos por relato, sem repetir. Banco Play validado por relato/#12 atualizada; pagos posteriores. Não usar os8registros antigos do titular como prova do ponto individual novo.
