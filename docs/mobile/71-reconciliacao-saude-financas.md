@@ -1,5 +1,7 @@
 # Reconciliação de saúde e finanças — 21/11/2026
 
+**Atualização72:** titular aprovou as duas propostas; respostas salvas e reabertas na Play. Saúde resumida ao limite de250caracteres. Resultado e textos efetivos em [72-declaracoes-aprovadas-salvas.md](72-declaracoes-aprovadas-salvas.md). A espera por aprovação descrita abaixo é histórica.
+
 ## Resultado técnico
 
 Revisão delimitada da pendência70, sem alteração do aplicativo, build, deploy ou resposta salva na Play. `git diff 1624c01 -- src public` não mostrou mudanças: os caminhos examinados correspondem ao cliente preservado da candidata9.

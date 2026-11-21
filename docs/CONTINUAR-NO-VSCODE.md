@@ -1,5 +1,8 @@
 # Retomada no VS Code — 21/11/2026
 
+**Rodada72 — 21/11/2026:** [Declarações aprovadas e salvas](mobile/72-declaracoes-aprovadas-salvas.md). Titular aprovou Outro/Outro; Saúde (resumo246/250caracteres) e Finanças salvos e reabertos/conferidos na Play, Pronta para revisão. Console não exigiu documentação adicional nas etapas exibidas; sem garantia futura. Próximo: percurso Android demo. Sem envio à análise/publicação/novoAAB/deploy/cobrança. Não repetir67–70.
+
+
 **Rodada71 — 21/11/2026:** [Reconciliação saúde/finanças](mobile/71-reconciliacao-saude-financas.md). Revisão técnica concluída: build Android exclui cuidados clínicos, mas preserva farmácia/conteúdos; Free preserva histórico/comprovantes financeiros. Propostas concretas Outro/Outro prontas, aguardando aprovação para salvar na Play; nenhuma declaração alterada. Cliente9 preservado. Depois: salvar/conferir formulários aprovados e percurso Android demo, sem repetir67–70. Modernização adicional somente após o lançamento.
 
 
