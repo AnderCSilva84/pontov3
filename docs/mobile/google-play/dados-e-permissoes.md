@@ -1,5 +1,7 @@
 # Inventário e Segurança dos dados — rascunho para conferência
 
+**Conferência atual — 21/11/2026:** ver [rodada70](../70-acesso-revisao-e-declaracoes.md) e a exportação original da Play. Painel:17subtipos em9categorias, coleta/exclusão declaradas e criptografia em trânsito Não. Saúde e finanças estão salvos como ausência de recursos, diferentemente das propostas históricas Outro abaixo. Essa diferença ainda exige reconciliação com o escopo acessível da versão9; não copiar propostas antigas nem considerar a conformidade final resolvida apenas pelo status Concluídas. Nenhuma resposta dessas declarações foi alterada na rodada70.
+
 **Consolidação de 25/10/2026:** usar o mapeamento exato e as decisões de destinatários ao final deste arquivo; os quadros iniciais são o inventário histórico. Sem preenchimento/publicação nesta rodada. Referência: https://support.google.com/googleplay/android-developer/answer/10787469?hl=pt-BR .
 
 Abrange o código local completo, inclusive alterações ainda sem commit. A declaração final deve corresponder ao destino e SDKs efetivamente distribuídos; não preencher o Console automaticamente a partir desta tabela.

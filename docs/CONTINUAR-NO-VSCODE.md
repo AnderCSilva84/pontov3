@@ -1,5 +1,8 @@
 # Retomada no VS Code — 21/11/2026
 
+**Rodada70 — 21/11/2026:** [Acesso de revisão e declarações](mobile/70-acesso-revisao-e-declaracoes.md). Dois cadastros privados conferidos; senha do administrador na Play divergente corrigida com autorização, salva/reaberta e comparada com a credencial existente. Firebase preservado; funcionário já conferia. Dez declarações concluídas no painel; CSV confirma17subtipos/9categorias. Saúde/finanças salvos como ausência de recursos divergem das propostas históricas Outro: reconciliar com o escopo acessível da9 antes do envio. Navegação Android demo ainda pendente; não repetir ponto67/login68. Sem envio à análise, novoAAB,deploy ou cobrança.
+
+
 **Rodada69 — 21/11/2026:** [Materiais da loja](mobile/69-materiais-loja.md). Arte nova conferida e salva no rascunho da Play; PNG e gerador preservados. Sessão func1 confirmada após esclarecimento; três capturas reais (Ponto, Tarefas e Compras) conferidas e salvas no rascunho da Play, substituindo as antigas. Tarefas/Compras mostram estados vazios reais; nenhum dado foi criado. Não repetir aceites67/68. Acesso ao app/declarações e publicação continuam pendentes; sem novoAAB/deploy/cobrança.
 
 
