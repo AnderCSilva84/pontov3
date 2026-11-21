@@ -1,6 +1,6 @@
 # Retomada no VS Code — 21/11/2026
 
-**Rodada69 — 21/11/2026:** [Materiais da loja](mobile/69-materiais-loja.md). Arte nova conferida e salva no rascunho da Play; PNG e gerador preservados. Capturas pendentes: Android oficial9 conectado ainda mostra Teste/Administrador, diferente da sessão Funcionário informada; aguardar identificação da tela/perfil antes de capturar. Não repetir aceites67/68. Acesso ao app/declarações e publicação continuam pendentes; sem novoAAB/deploy/cobrança.
+**Rodada69 — 21/11/2026:** [Materiais da loja](mobile/69-materiais-loja.md). Arte nova conferida e salva no rascunho da Play; PNG e gerador preservados. Sessão func1 confirmada após esclarecimento; três capturas reais (Ponto, Tarefas e Compras) conferidas e salvas no rascunho da Play, substituindo as antigas. Tarefas/Compras mostram estados vazios reais; nenhum dado foi criado. Não repetir aceites67/68. Acesso ao app/declarações e publicação continuam pendentes; sem novoAAB/deploy/cobrança.
 
 
 **Rodada68 vigente:** [Acesso de revisão e três capturas](mobile/68-acesso-revisao-e-capturas.md). Dois logins demo e consultas autenticadas remotas aprovados sem exibir credenciais/criar contas/marcações. Conferência de Acesso ao app na Console e navegação final ainda pendentes. Titular está sem Android e fará capturas amanhã: Ponto, Tarefas e Compras fictícios da versão9; não repetir ensaios funcionais. Ficha/arte e publicação pública continuam na #7.

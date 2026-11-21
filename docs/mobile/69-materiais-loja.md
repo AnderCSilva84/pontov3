@@ -8,11 +8,17 @@ Arquivo versionado: `recursos-loja/feature-graphic.png`. Gerador reproduzível: 
 
 A arte anterior foi substituída na ficha da Play e a Console confirmou o rascunho salvo. Nome, textos e ícone da rodada65 preservados. Não houve publicação pública, novo AAB, deploy, alteração funcional ou cobrança.
 
-## Capturas ainda pendentes
+## Capturas concluídas
 
-Sol confirmou no Android conectado o pacote oficial `br.dev.acstech.ap1303`, instalado pela Play, versão1.0.0/código9, resolução1080×2400. Apesar das confirmações do titular, a leitura ao vivo permaneceu em Minha conta → Teste → Administrador. Não foram gravadas imagens para evitar usar a sessão diferente da combinada.
+Após esclarecer que a sessão anterior era administrativa, o titular entrou como Teste func1 / Funcionário. Sol conferiu o pacote oficial instalado pela Play, versão1.0.0/código9, e capturou três PNGs originais inteiros de1080×2400. Root também inspecionou as imagens antes do envio.
 
-Foi solicitada identificação da tela/perfil do aparelho conectado. Após resolver essa diferença, capturar Ponto com jornada fictícia já concluída, Tarefas e Compras; conferir dados e substituir as duas imagens antigas no rascunho. Não repetir os testes funcionais aprovados nem criar marcações para produzir capturas.
+- `recursos-loja/01-ponto.png`: quatro horários confirmados da jornada de20/11; SHA256 `8AC022B73A72EBEC8CD880EF600AEB4EF713286D8C327A798AB87F322E607B53`.
+- `recursos-loja/02-tarefas.png`: estado real sem tarefas em21/11; SHA256 `046DFD00AC66EF9D91AA64640EAE677CE4C8C6735833E8A459A94DB2E1AD108C`.
+- `recursos-loja/03-compras.png`: lista existente vazia/em preparação; SHA256 `A6EF6ED0F5349FEA21A71D47A5196F886D869CB63F310A02D38F210D71A46EFA`.
+
+Somente navegação: nenhuma marcação, tarefa ou produto criado, nenhum teste repetido. Não há dados de terceiros, mapa/endereço/coordenadas ou conteúdo de notificações nas imagens. Estados vazios foram mantidos sem inventar dados de divulgação.
+
+As três imagens substituíram as duas capturas antigas da ficha. Console confirmou3/8capturas, nomes dos novos arquivos, “Rascunho salvo” e botão Salvar desabilitado. Arte, textos e ícone preservados. A ficha não foi publicada em produção.
 
 Conferência privada de Acesso ao app, instruções, navegação do revisor e declarações continua pendente. A verificação de credenciais da rodada68 permanece válida e não foi repetida. #7 permanece Em andamento.
 
