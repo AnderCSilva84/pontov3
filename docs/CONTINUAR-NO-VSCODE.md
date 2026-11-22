@@ -1,5 +1,8 @@
 # Retomada no VS Code — 21/11/2026
 
+**Rodada73 — 21/11/2026:** [Percurso Android de revisão](mobile/73-percurso-android-revisao.md). Dois logins demo no app oficial9 aprovados; banner, consulta da simulação e navegação por perfil conferidos. Admin abriu Gestão; funcionário tem Comprovantes/sem Gestão e abriu Lembretes operacionais. Entrada fictícia08:00 preservada; nenhum avanço ou ponto real. Func1 saiu com0pendências/4confirmadas preservadas. Android deixado como Funcionário demonstrativo. Próximo: grupos existentes e consolidação do envio/publicação na #7. Sem código/novoAAB/deploy/cobrança.
+
+
 **Rodada72 — 21/11/2026:** [Declarações aprovadas e salvas](mobile/72-declaracoes-aprovadas-salvas.md). Titular aprovou Outro/Outro; Saúde (resumo246/250caracteres) e Finanças salvos e reabertos/conferidos na Play, Pronta para revisão. Console não exigiu documentação adicional nas etapas exibidas; sem garantia futura. Próximo: percurso Android demo. Sem envio à análise/publicação/novoAAB/deploy/cobrança. Não repetir67–70.
 
 
