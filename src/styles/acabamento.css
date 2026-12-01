@@ -15,13 +15,6 @@
 .data-cadastro-campos { display: grid; grid-template-columns: .8fr 1fr 1.2fr; gap: 8px; min-width: 0; }
 :root .data-cadastro :is(input, select) { width: 100%; min-width: 0; padding-inline: 8px; font-size: 16px; }
 .data-cadastro small { display: block; margin-top: 8px; font-size: .75rem; color: var(--text-muted); }
-:root {
-  --radius-control: 12px;
-  --radius-card: 20px;
-  --shadow-soft: 0 3px 8px #17255405, 0 12px 30px #17255409;
-  --surface-tech: linear-gradient(145deg, #fff 55%, #f4f7ff 100%);
-  --action-blue: linear-gradient(135deg, #1746b0, #082783);
-}
 
 /* Base também cobre ações que ainda não usam .btn; componentes especializados
    conservam suas dimensões, cores semânticas e estados próprios. */
@@ -29,12 +22,12 @@
   font: inherit;
   font-weight: 650;
   line-height: 1.4;
-  border: 1px solid #cbd6e8;
+  border: 1px solid var(--ds-border-control);
   border-radius: 12px;
   background: linear-gradient(180deg, #fff, #f0f4fc);
-  color: #15366c;
+  color: var(--ds-color-primary-deep);
   padding: 10px 14px;
-  min-height: 44px;
+  min-height: var(--ds-control-min-height);
   max-width: 100%;
   overflow-wrap: anywhere;
   cursor: pointer;
@@ -43,57 +36,57 @@
 }
 :root :is(.btn, .ponto-action, .btn-entrar) {
   border-radius: var(--radius-control) !important;
-  min-height: 44px;
-  font-weight: 700;
+  min-height: var(--ds-control-min-height);
+  font-weight: var(--ds-font-weight-action);
   letter-spacing: .01em !important;
-  box-shadow: 0 2px 3px #17255408, inset 0 1px 0 #ffffff40 !important;
+  box-shadow: var(--ds-shadow-action) !important;
   white-space: normal;
 }
 :root :is(.btn-primary, .ponto-action, .login-page .btn-entrar) {
   background: var(--action-blue) !important;
-  border: 1px solid #123991 !important;
+  border: 1px solid var(--ds-color-primary) !important;
   color: #fff !important;
   box-shadow: 0 4px 10px #08278324, inset 0 1px 0 #ffffff26 !important;
 }
 :root :is(.btn-secondary, .btn-muted) {
-  background: linear-gradient(180deg, #fff, #f1f5fd) !important;
-  color: #15366c !important;
-  border: 1px solid #bacbe3 !important;
+  background: var(--ds-surface-panel) !important;
+  color: var(--ds-color-primary-deep) !important;
+  border: 1px solid var(--ds-border-control) !important;
 }
 :root .btn-success {
-  background: linear-gradient(135deg, #19764c, #115735) !important;
-  border: 1px solid #115735 !important;
+  background: var(--ds-action-success-bg) !important;
+  border: 1px solid var(--ds-action-success-bg) !important;
   color: #fff !important;
 }
 :root .btn-danger {
-  background: linear-gradient(180deg, #fff7f8, #ffe9ec) !important;
-  border: 1px solid #e2a8b1 !important;
-  color: #9c1c2d !important;
+  background: var(--ds-color-danger-soft) !important;
+  border: 1px solid var(--ds-color-danger) !important;
+  color: var(--ds-color-danger) !important;
 }
 :root :is(button, .btn, [role=button]):focus-visible {
-  outline: 3px solid #2563eb !important;
-  outline-offset: 3px;
+  outline: var(--ds-focus-width) solid var(--ds-color-focus) !important;
+  outline-offset: var(--ds-focus-offset);
 }
 :root :is(button:disabled, [aria-disabled=true]) {
   cursor: not-allowed;
-  opacity: .55;
+  opacity: var(--ds-disabled-opacity);
   filter: none !important;
   box-shadow: none !important;
 }
 :root :is(.icon-button, .conta-acesso, .check-button) {
   border-radius: 12px;
-  border-color: #cbd6e8;
+  border-color: var(--ds-border-control);
 }
 :root :is(.ui-segmented, .escritorio-tabs, .compras-subnav) {
   padding: 5px;
   border: 1px solid #dbe4f4;
   border-radius: 15px;
   gap: 5px;
-  background: #eaf0fa !important;
+  background: var(--ds-color-primary-soft) !important;
 }
 :root :is(.ui-segmented, .escritorio-tabs, .compras-subnav) button {
   border-radius: 10px !important;
-  min-height: 44px;
+  min-height: var(--ds-control-min-height);
 }
 :root :is(.ui-segmented, .escritorio-tabs, .compras-subnav) button.active {
   background: var(--action-blue) !important;
@@ -102,14 +95,14 @@
 }
 :root :is(.compras-link, .compras-voltar) {
   border-radius: 10px;
-  min-height: 44px;
+  min-height: var(--ds-control-min-height);
   padding: 8px 10px;
 }
 
 /* Sombras em camadas e filete interior dão definição sem cobrir conteúdo. */
 :root :is(.page-shell, .login-page) :is(.card, .tarefas-card, .calendario-card, .tarefas-dia-grupo, .prato-cartao, .login-card) {
   background: var(--surface-tech) !important;
-  border: 1px solid #d5dfef !important;
+  border: 1px solid var(--ds-border-subtle) !important;
   border-radius: var(--radius-card) !important;
   box-shadow: inset 0 1px 0 #fff, var(--shadow-soft) !important;
 }
@@ -120,7 +113,7 @@
 :root .page-shell .planos-cartao { border-top: 4px solid var(--plano-cor) !important; }
 :root .login-page .login-card { border-top: 5px solid var(--brand-blue) !important; }
 :root :is(.terminal-horarios > div, .ficha-revisao > section, .jornada-programada) {
-  border: 1px solid #d5dfef;
+  border: 1px solid var(--ds-border-subtle);
   background: linear-gradient(135deg, #f8faff, #edf3ff);
   border-radius: 14px;
 }
@@ -136,17 +129,19 @@
 :root .ficha-etapas button[aria-current=step] {
   background: var(--action-blue);
   color: #fff;
-  border-color: #123991;
+  border-color: var(--ds-color-primary);
   box-shadow: 0 3px 10px #08278320;
 }
 :root .bottom-nav .nav-item { border-radius: 12px; }
 
 @media (hover:hover) and (pointer:fine) {
   :root :is(button, .btn, [role=button]):not(:disabled):not([aria-disabled=true]):hover {
-    border-color: #6d92d4;
+    --action-blue: var(--ds-color-primary-hover);
+    --ds-action-success-bg: var(--ds-color-success-hover);
+    border-color: var(--ds-color-primary-hover);
     box-shadow: 0 3px 10px #15366c18;
   }
-  :root .btn:hover:not(:disabled) { filter: brightness(1.04); }
+  :root .btn:hover:not(:disabled) { filter: none; }
 }
 @media (prefers-reduced-motion:reduce) {
   :root :is(button, .btn, [role=button]) { transition: none; }
