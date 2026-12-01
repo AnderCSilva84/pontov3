@@ -1,5 +1,7 @@
 # AppShell, cabeçalhos e navegação — #22
 
+Correção posterior à inspeção do titular: captura mostrou tela branca com erro de export createRoot. Causa: noDiscovery sem inclusão explícita dos módulos CommonJS React/ReactDOM na prévia dev. Configuração corrigida com optimizeDeps.include para react, react-dom/client e runtimes JSX. Vite reiniciou automaticamente; entrada agora usa interop para /node_modules/.vite/deps/react-dom_client.js, servido com HTTP200 e createRoot presente. Dois testes SSR do shell aprovados novamente. Isso corrige a entrega dos módulos; renderização visual ainda depende de recarregar e inspecionar no navegador. A checagem HTTP inicial não detectava esse erro de execução.
+
 01/12/2026. Branch `ds2/issue-19-baseline`, worktree `.worktrees/ds2-issue19`; base `eb250eb`. Issue22 consultada. Tokens #20 e componentes #21 reaproveitados. #23 não iniciada; sem tela-piloto Gestão.
 
 ## Alterações
