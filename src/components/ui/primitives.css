@@ -1,0 +1,25 @@
+/* Apenas classes próprias; nenhum seletor global, !important ou default de token. */
+.ds-button{display:inline-flex;align-items:center;justify-content:center;gap:var(--ds-space-2);min-height:var(--ds-control-min-height);padding:var(--ds-space-2) var(--ds-space-4);font:inherit;font-weight:var(--ds-font-weight-action);border:var(--ds-border-width) solid var(--ds-border-control);border-radius:var(--ds-radius-action);background:var(--ds-surface-panel);color:var(--ds-color-primary-deep);max-width:100%;overflow-wrap:anywhere;cursor:pointer}
+.ds-button-primary{background:var(--ds-color-primary);color:var(--ds-text-on-action);border-color:var(--ds-color-primary)}
+.ds-button-secondary{background:var(--ds-color-primary-soft)}
+.ds-button-ghost{background:transparent;border-color:transparent}
+.ds-button-danger{background:var(--ds-color-danger-soft);color:var(--ds-color-danger);border-color:var(--ds-color-danger)}
+.ds-button:disabled{opacity:var(--ds-disabled-opacity);cursor:not-allowed}
+.ds-button[aria-pressed=true]{background:var(--ds-color-primary);color:var(--ds-text-on-action)}
+.ds-card{display:block;min-width:0;padding:var(--ds-space-5);border:var(--ds-border-width) solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);background:var(--ds-surface-panel);color:var(--ds-text-primary);box-shadow:var(--ds-shadow-card)}
+.ds-card-interactive{text-align:left;width:100%;border-color:var(--ds-border-control)}
+.ds-field{display:grid;gap:var(--ds-space-2);min-width:0}.ds-field label{font-weight:var(--ds-font-weight-label)}
+.ds-field small{color:var(--ds-text-secondary)}
+.ds-input{font:inherit;min-height:var(--ds-control-min-height);width:100%;max-width:100%;padding:var(--ds-space-2) var(--ds-space-3);border:var(--ds-border-width) solid var(--ds-border-control);border-radius:var(--ds-radius-input);color:var(--ds-text-primary);background:var(--ds-surface-panel)}
+.ds-field .ds-field-error{color:var(--ds-color-danger)}.ds-input[aria-invalid=true]{border-color:var(--ds-color-danger);outline:var(--ds-border-width) solid var(--ds-color-danger);outline-offset:0}
+.ds-segmented{display:flex;flex-wrap:wrap;gap:var(--ds-space-1);padding:var(--ds-space-1);background:var(--ds-color-primary-soft);border-radius:var(--ds-radius-action)}.ds-segmented>.ds-button{flex:1 1 auto}
+.ds-accordion{border:var(--ds-border-width) solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);padding:var(--ds-space-4);background:var(--ds-surface-panel)}.ds-accordion>summary{cursor:pointer;min-height:var(--ds-control-min-height);font-weight:var(--ds-font-weight-label)}.ds-accordion>div{padding-top:var(--ds-space-3)}
+.ds-loading{display:flex;align-items:center;gap:var(--ds-space-3);color:var(--ds-text-secondary)}
+.ds-spinner{display:inline-block;width:1em;height:1em;flex:none;border:2px solid currentColor;border-right-color:transparent;border-radius:var(--ds-radius-pill);animation:ds-spin 1s linear infinite}
+.ds-feedback{padding:var(--ds-space-3) var(--ds-space-4);border-radius:var(--ds-radius-input);overflow-wrap:anywhere;background:var(--ds-color-primary-soft);color:var(--ds-color-primary-deep)}
+.ds-feedback-danger{background:var(--ds-color-danger-soft);color:var(--ds-color-danger)}.ds-feedback-success{background:var(--ds-color-success-soft);color:var(--ds-text-success)}.ds-feedback-warning{background:var(--ds-color-warning-soft);color:var(--ds-color-warning)}
+.ds-button:focus-visible,.ds-input:focus-visible,.ds-accordion>summary:focus-visible{outline:var(--ds-focus-width) solid var(--ds-color-focus);outline-offset:var(--ds-focus-offset)}
+.ds-badge-danger{background:var(--ds-color-danger-soft);color:var(--ds-color-danger)}
+@media(hover:hover) and (pointer:fine){.ds-button-primary:hover:not(:disabled){background:var(--ds-color-primary-hover)}.ds-button-outline:hover:not(:disabled):not([aria-pressed=true]),.ds-button-ghost:hover:not(:disabled):not([aria-pressed=true]){background:var(--ds-color-primary-soft)}}
+@media(prefers-reduced-motion:reduce){.ds-spinner{animation:none}}
+@keyframes ds-spin{to{transform:rotate(360deg)}}

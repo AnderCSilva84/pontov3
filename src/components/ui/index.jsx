@@ -1,4 +1,6 @@
+export {Button,Card,InteractiveCard,Input,Select,SegmentedTabs,Accordion,LoadingState,Feedback} from './primitives';
 import AvatarPerfil from '../AvatarPerfil';
+import {SegmentedTabs} from './primitives';
 import logo from '../../assets/ta-no-ponto.png';
 import { useContext, useEffect, useState } from 'react';
 import {SessaoContext} from './SessaoContext';
@@ -16,10 +18,10 @@ export function SessionIdentity({user,sidebar=false}) {
   return <div className={`sessao-identidade${sidebar?' sessao-sidebar':''}`} aria-label={'Conectado como '+nome}><AvatarPerfil usuario={sessao}/><span className="sessao-dados"><strong>{nome}</strong><small>{({admin:'Administrador',funcionario:'Funcionário',consulta:'Consulta'})[sessao.role]||'Conta'}</small></span></div>;
 }
 export function PageHeader({ title, subtitle, children, back }) { return <header className="ui-header"><div className="ui-header-top">{back && <button className="icon-button" onClick={back} aria-label="Voltar"><Icon name="arrow" /></button>}<BrandMark /><AccountButton />{children && <div className="ui-header-actions">{children}</div>}</div><SessionIdentity /><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</header>; }
-export function Badge({ children, tone = 'success' }) { return <span className={`ui-badge ${tone}`}>{children}</span>; }
-export function Segmented({ value, onChange, options, label }) { return <div className="ui-segmented" role="group" aria-label={label}>{options.map(([id, nome]) => <button key={id} type="button" aria-pressed={value === id} className={value === id ? 'active' : ''} onClick={() => onChange(id)}>{nome}</button>)}</div>; }
+export function Badge({ children, tone = 'success', className='', ...props }) { return <span {...props} className={`ui-badge ${tone} ds-badge-${tone} ${className}`}>{children}</span>; }
+export function Segmented(props) { return <SegmentedTabs {...props} className={`ui-segmented ${props.className||''}`}/>; }
 export function Steps({ step }) { return <ol className="ui-steps" aria-label="Etapas da folha">{['Valores', 'Revisão', 'Fechamento'].map((nome, i) => <li key={nome} className={step >= i + 1 ? 'active' : ''} aria-current={step === i + 1 ? 'step' : undefined}><b>{i + 1}</b><span>{nome}</span></li>)}</ol>; }
-export function EmptyState({ title, children }) { return <div className="card ui-empty"><Icon name="file"/><h2>{title}</h2>{children && <p>{children}</p>}</div>; }
+export function EmptyState({ title, children, action, className='', ...props }) { return <div {...props} className={`card ui-empty ${className}`}><Icon name="file"/><h2>{title}</h2>{children && <p>{children}</p>}{action}</div>; }
 export function FinancialSummary({ totais, moeda, label = 'Líquido previsto' }) { return <div className="financial-summary"><small>{label}</small><strong>{moeda(totais.liquido)}</strong><div><span>Proventos <b>{moeda(totais.proventos)}</b></span><span>Descontos <b>{moeda(totais.descontos)}</b></span></div></div>; }
 export function ConnectionStatus() {
   const [online, setOnline] = useState(navigator.onLine);
