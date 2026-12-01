@@ -2,6 +2,33 @@
   gap: 18px;
 }
 
+/* Corporate Premium #24: somente o módulo Tarefas. */
+.page-shell.tarefas-corporate{gap:var(--ds-space-3)}
+.page-shell.tarefas-corporate :is(.card,.tarefas-card,.tarefas-dia-grupo){padding:var(--ds-space-4)}
+.tarefas-corporate .agenda-dia{gap:var(--ds-space-3)}
+.tarefas-corporate .agenda-dia>div>h2{margin:0}
+.tarefas-corporate .agenda-dia>div>p{margin:4px 0 8px;color:var(--ds-text-secondary);font-size:var(--ds-font-size-small)}
+.tarefas-corporate .agenda-linha{gap:var(--ds-space-2);padding:var(--ds-space-3) 0}
+.tarefas-corporate .agenda-linha:last-child{border-bottom:0}
+.tarefas-corporate .tarefas-expansivel>summary{min-height:44px;padding:0;gap:var(--ds-space-2);font-weight:var(--ds-font-weight-label)}
+.tarefas-corporate .tarefas-expansivel>div{padding-top:0}
+.tarefas-corporate .tarefas-expansivel>div>:is(form,.tarefas-dias-grupos){margin-top:var(--ds-space-3)}
+.tarefas-corporate .tarefas-form-semanal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-space-3)}
+.tarefas-corporate .tarefas-form-semanal>.btn{justify-self:start;grid-column:1/-1}
+.tarefas-corporate .tarefas-dia-grupo{border-color:var(--ds-border-subtle);background:var(--ds-surface-panel)}
+.tarefas-corporate .tarefas-dia-grupo>summary{padding:0;min-height:44px;font-weight:var(--ds-font-weight-label)}
+.tarefas-corporate .tarefas-dia-grupo>div{padding-top:var(--ds-space-2)}
+.tarefas-corporate :is(.tarefas-expansivel,.tarefas-dia-grupo)>summary b{background:var(--ds-color-primary-soft);color:var(--ds-color-primary-deep)}
+.tarefas-corporate .tarefas-itens{gap:var(--ds-space-2)}
+.tarefas-corporate .tarefas-item{padding:var(--ds-space-3);gap:var(--ds-space-3);border-radius:var(--ds-radius-input);align-items:flex-start;flex-wrap:wrap}
+.tarefas-corporate .tarefas-item>div:first-child{flex:1 1 220px}
+.tarefas-corporate .tarefas-item-acoes{gap:var(--ds-space-2)}
+.tarefas-corporate .tarefas-lista h2{color:var(--ds-text-primary);text-transform:none;letter-spacing:normal}
+.tarefas-corporate .agenda-mes-dia{padding:var(--ds-space-1);border-radius:var(--ds-radius-input);font:inherit}
+.tarefas-corporate .agenda-datas{display:flex;gap:var(--ds-space-1);overflow-x:auto;padding:4px}
+.tarefas-corporate .agenda-datas>button{flex:1 0 44px}
+@media(max-width:640px){.tarefas-corporate .tarefas-form-semanal{grid-template-columns:minmax(0,1fr)}.tarefas-corporate .tarefas-form-semanal>.btn{width:100%}.tarefas-corporate .tarefas-item-acoes{width:100%}.tarefas-corporate .tarefas-item-acoes>.btn{flex:1}}
+
 .field {
   display: flex;
   flex-direction: column;
