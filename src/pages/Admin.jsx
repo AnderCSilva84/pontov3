@@ -11,7 +11,8 @@ import PontoAjuste from '../components/PontoAjuste';
 import LocalMapa from '../components/LocalMapa';
 import {obterPosicaoAtual} from '../utils/localizacao';
 import { collection, doc } from '../services/dadosGrupo';
-import { PageHeader, Icon } from '../components/ui';
+import { PageHeader, Icon, Accordion, Card, Button, Badge } from '../components/ui';
+import GestaoFiltrosUsuarios from '../components/GestaoFiltrosUsuarios';
 import PontoRevisao from '../components/PontoRevisao';
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { criarUsuario, excluirUsuario, login, logout } from "../services/auth";
@@ -1427,8 +1428,8 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
 
   return (
     <div className="page-bg admin-bg">
-      <main className="page-shell admin-shell">
-        <PageHeader title="Gestão" subtitle="Usuários, acessos e escritório contábil." />
+      <main className="page-shell admin-shell gestao-piloto">
+        <PageHeader title="Gestão" subtitle="Usuários, acessos e escritório contábil.">{normalizeRole(user.role)===ROLE_ADMIN && <Button variant="secondary" onClick={()=>onNavigate?.('/avisos')}><Icon name="bell"/>Avisos</Button>}</PageHeader>
         {user.role==='admin'&&<PontoRevisao key={`${user.uid}:${user.grupoId||''}`} user={user} />}
 
         <p className="admin-ola">
@@ -1451,7 +1452,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
               <span className="section-sub">Crie acessos para administrador, funcionário e consulta</span>
             </div>
 
-            <details className="card"><summary>+ Novo usuário</summary><form className="filtros-card" onSubmit={handleCriarUsuario}>
+            <Accordion className="card gestao-categoria" title="+ Novo usuário"><form className="filtros-card" onSubmit={handleCriarUsuario}>
               <label className="field">
                 <span>Nome</span>
                 <input
@@ -1496,14 +1497,14 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
               <button type="submit" className="btn btn-primary" disabled={usuarioSalvando}>
                 {usuarioSalvando ? "Criando..." : "Criar usuário"}
               </button>
-            </form></details>
+            </form></Accordion>
 
             {erroUsuarios && <p role="alert" className="mensagem erro">{erroUsuarios}</p>}
             {usuarioSucesso && <p className="mensagem">{usuarioSucesso}</p>}
 
             <div className="card tarefas-lista">
-              <div className="usuarios-expandir"><h2>Usuários cadastrados</h2><button type="button" className="btn btn-secondary" aria-expanded={mostrarUsuarios} aria-controls="usuarios-cadastrados-conteudo" onClick={() => setMostrarUsuarios((atual) => !atual)}><Icon name="chevron" style={{transform:mostrarUsuarios?'rotate(-90deg)':'rotate(90deg)'}}/><span>{mostrarUsuarios?'Recolher':'Expandir'}</span></button></div>
-              {mostrarUsuarios && <><div id="usuarios-cadastrados-conteudo" className="ui-user-filtros"><label className="field"><span>Buscar usuários nesta página</span><input type="search" value={buscaUsuario} onChange={e => setBuscaUsuario(e.target.value)} /></label><label className="field"><span>Filtrar perfil</span><select value={filtroPerfil} onChange={e => setFiltroPerfil(e.target.value)}><option value="">Todos</option>{Object.entries(ROLE_LABELS).map(([id,nome]) => <option key={id} value={id}>{nome}</option>)}</select></label></div>
+              <div className="usuarios-expandir"><h2>Usuários cadastrados</h2><Button variant="secondary" className="btn btn-secondary" aria-expanded={mostrarUsuarios} aria-controls="usuarios-cadastrados-conteudo" onClick={() => setMostrarUsuarios((atual) => !atual)}><Icon name="chevron" style={{transform:mostrarUsuarios?'rotate(-90deg)':'rotate(90deg)'}}/><span>{mostrarUsuarios?'Recolher':'Expandir'}</span></Button></div>
+              {mostrarUsuarios && <><GestaoFiltrosUsuarios buscaUsuario={buscaUsuario} setBuscaUsuario={setBuscaUsuario} filtroPerfil={filtroPerfil} setFiltroPerfil={setFiltroPerfil} perfis={ROLE_LABELS}/>
               {loadingUsuarios && <p className="text-muted">Carregando usuários...</p>}
               {!loadingUsuarios && usuarios.length === 0 && (
                 <p className="text-muted">Nenhum usuário encontrado.</p>
@@ -1511,9 +1512,9 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
               {!loadingUsuarios && usuarios.length > 0 && (
                 <><div className="tarefas-itens">
                   {usuarios.filter(item => (!filtroPerfil || normalizeRole(item.role) === filtroPerfil) && `${item.nome || ""} ${item.email || ""}`.toLowerCase().includes(buscaUsuario.toLowerCase())).map((item) => (
-                    <div key={item.id} className="tarefas-item">
+                    <Card as="article" key={item.id} className="tarefas-item gestao-user-card">
                       <div>
-                        <strong><IdentidadeFuncionario perfil={{...item,uid:item.uid||item.id}}>{item.nome || item.email || item.id}</IdentidadeFuncionario></strong><span className="ui-badge neutral">{item.ativo === false ? "Inativo" : "Ativo"}</span>
+                        <strong><IdentidadeFuncionario perfil={{...item,uid:item.uid||item.id}}>{item.nome || item.email || item.id}</IdentidadeFuncionario></strong><Badge tone="neutral">{item.ativo === false ? "Inativo" : "Ativo"}</Badge>
                         {cuidadosDisponiveis && item.babaCuidadora === true && <span className="tarefas-por">Babá/Cuidadora · Lembretes habilitados</span>}
                         {cuidadosDisponiveis && item.role === ROLE_ADMIN && item.lembretesHabilitados === true && <span className="tarefas-por">Lembretes habilitados · 24 horas</span>}
                         <span className="tarefas-por">{item.email || "-"}</span>
@@ -1626,7 +1627,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
                           </button>{(item.funcionarioId || normalizeRole(item.role) === ROLE_FUNCIONARIO) && <button type="button" className="btn btn-primary" onClick={() => abrirCadastroFuncionario(item)}>Abrir cadastro</button>}{item.acessoCompartilhado === false && <span>Compartilhamento suspenso</span>}{item.id !== user?.uid && item.acessoCompartilhado !== false && <button type="button" className="btn btn-secondary" disabled={usuarioAtualizandoId === item.id} onClick={() => suspenderCompartilhamento(item)}>Suspender compartilhamento</button>}{item.id !== user?.uid && <button type="button" className="btn btn-danger" onClick={() => handleExcluirUsuario(item)} disabled={usuarioAtualizandoId === item.id}>{usuarioAtualizandoId === item.id ? "Excluindo..." : "Excluir usuário"}</button>}</>
                         )}
                       </div></details>
-                    </div>
+                    </Card>
                   ))}
                 </div><div className="admin-paginacao"><button type="button" className="btn btn-muted" disabled={paginaUsuarios === 0 || loadingUsuarios} onClick={() => carregarUsuarios(paginaUsuarios - 1)}>Anterior</button><span>Página {paginaUsuarios + 1}</span><button type="button" className="btn btn-secondary" disabled={!temProximaPaginaUsuarios || loadingUsuarios} onClick={() => carregarUsuarios(paginaUsuarios + 1)}>Próxima</button></div></>
               )}</>}

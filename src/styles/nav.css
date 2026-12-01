@@ -7,11 +7,11 @@
  .bottom-nav .nav-item{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;padding:12px 14px;min-height:48px;color:#e8eff8;border-left:3px solid transparent;border-radius:5px}.bottom-nav .nav-item.active{color:white;background:#ffffff18;border-left-color:var(--brand-red)}.bottom-nav .nav-item.active .nav-icon{color:#fff}.bottom-nav .nav-item:hover{background:#123b68}.nav-label{font-size:14px;text-align:left}.bottom-nav .nav-icon{background:none;box-shadow:none}
 }
 @media(max-width:389px){.nav-label{font-size:10px}.bottom-nav .nav-item{gap:4px}.nav-icon svg{width:22px;height:22px}}
-.nav-item.nav-avisos-novos{position:relative;animation:avisos-novos-pulso 1.6s ease-in-out infinite;color:#8a5000}
-.nav-avisos-badge{position:absolute;right:8px;top:1px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:12px;background:#a74300;color:#fff;font-size:11px;font-weight:800;border:2px solid #fff}
-@keyframes avisos-novos-pulso{0%,100%{background-color:#fff5ce}50%{background-color:#ffe08a}}
-@media(min-width:1024px){.nav-avisos-badge{top:8px}.bottom-nav .nav-item.nav-avisos-novos{color:#653d00}.bottom-nav .nav-avisos-badge{border-color:var(--sidebar)}}
-@media(prefers-reduced-motion:reduce){.nav-item.nav-avisos-novos{animation:none;background:#fff5ce;outline:2px solid #a74300;outline-offset:-2px}}
+.nav-item.nav-avisos-novos{position:relative;background:var(--ds-color-primary-soft);color:var(--ds-color-primary-deep)}
+.nav-avisos-badge{position:absolute;right:8px;top:1px;display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:12px;background:var(--ds-color-primary);color:var(--ds-text-on-action);font-size:11px;font-weight:800;border:2px solid #fff}
+
+@media(min-width:1024px){.nav-avisos-badge{top:8px}.bottom-nav .nav-item.nav-avisos-novos{background:var(--ds-color-primary-soft);color:var(--ds-color-primary-deep)}.bottom-nav .nav-item.nav-avisos-novos .nav-icon{color:var(--ds-color-primary-deep)}.bottom-nav .nav-avisos-badge{border-color:var(--sidebar)}}
+@media(prefers-reduced-motion:reduce){.nav-item.nav-avisos-novos{animation:none;background:var(--ds-color-primary-soft);outline:2px solid var(--ds-color-primary);outline-offset:-2px}}
 .nav-avisos-badge .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 /* Mantém os rótulos legíveis quando a conta possui mais atalhos no celular. */
 @media(max-width:1023px){.bottom-nav{overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:8px}.bottom-nav .nav-item{flex:1 0 3.25rem;min-width:3.25rem;scroll-margin-inline:8px}.bottom-nav .nav-label{white-space:normal;overflow-wrap:anywhere;font-size:.625rem;line-height:1.25;max-width:100%}}

@@ -3,6 +3,26 @@
     var(--bg-panel);
 }
 
+/* Piloto #23: densidade restrita à Gestão autenticada. */
+.page-shell.gestao-piloto{width:100%;gap:var(--ds-space-3)}
+.page-shell.gestao-piloto .card{padding:var(--ds-space-4)}
+.gestao-piloto .admin-section{gap:var(--ds-space-3)}
+.gestao-piloto .admin-ola{margin:0;font-size:var(--ds-font-size-small)}
+.gestao-piloto .section-header{align-items:center;gap:var(--ds-space-2);flex-wrap:wrap}
+.gestao-piloto .section-sub{text-align:left;font-size:var(--ds-font-size-small)}
+.gestao-piloto .admin-atalhos{gap:var(--ds-space-2)}
+.gestao-piloto .admin-atalhos>.btn{min-height:44px;padding:8px 12px}
+.gestao-piloto .gestao-filtros{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:var(--ds-space-3);margin-block:var(--ds-space-3)}
+.gestao-piloto .tarefas-itens{display:grid;gap:var(--ds-space-2)}
+.gestao-piloto .gestao-user-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,auto);align-items:start;gap:var(--ds-space-3);padding:var(--ds-space-3);box-shadow:none}
+.gestao-user-card .funcionario-identidade{gap:var(--ds-space-2)}
+.gestao-user-card .funcionario-identidade .sessao-avatar{width:32px;height:32px;flex-basis:32px}
+.gestao-user-card .tarefas-por{display:block;margin-top:4px;font-size:var(--ds-font-size-small);overflow-wrap:anywhere}
+.gestao-piloto .ui-user-menu>summary{min-height:44px;padding:8px 0;font-size:var(--ds-font-size-small)}
+.gestao-piloto .ui-user-menu .detalhe-actions{display:grid;gap:var(--ds-space-2)}
+.gestao-piloto .gestao-categoria>summary{padding:0;min-height:44px}
+@media(max-width:640px){.gestao-piloto .gestao-filtros,.gestao-piloto .gestao-user-card{grid-template-columns:minmax(0,1fr)}.gestao-piloto .usuarios-expandir{flex-wrap:wrap}.gestao-piloto .admin-atalhos>.btn{flex:1 1 180px}}
+
 .admin-shell {
   width: min(100%, 500px);
   gap: 22px;
