@@ -1,0 +1,4 @@
+import {defineConfig} from 'vite';
+import react from '@vitejs/plugin-react';
+export function shellFixturePlugin(){return {name:'shell-sem-servicos',enforce:'pre',transform(code,id){const path=id.replaceAll('\\','/');if(path.endsWith('/src/components/ui/index.jsx'))return code.replace(/import AvatarPerfil from ['"]\.\.\/AvatarPerfil['"];?/,'const AvatarPerfil=()=> <span aria-label="Avatar fictício">EX</span>;');if(path.endsWith('/functions/permissoes-modulos.cjs'))return code.replace('module.exports =','export default');}};}
+export default defineConfig(({mode})=>({plugins:[shellFixturePlugin(),react()],define:{'import.meta.env.VITE_AP1303_EDICAO':JSON.stringify(mode==='pwa-preview'?'completa':'android-sem-cuidados')},optimizeDeps:{noDiscovery:true},server:{host:'127.0.0.1',port:5199,strictPort:true},build:{outDir:'output/issue22-preview',rollupOptions:{input:'docs/design-system/shell-preview.html'}}}));
