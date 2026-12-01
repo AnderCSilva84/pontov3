@@ -1,0 +1,1774 @@
+{
+  "date": "2026-12-01",
+  "base": "ae9ca8bdce7ca41947c8dcbd7dd835bc5d83b384",
+  "node": "v22.22.0",
+  "platform": "win32",
+  "method": "Contagens lexicais, não parser CSS. Duplicação é candidata a conflito, não defeito comprovado. Gzip por arquivo, não transferência real.",
+  "counts": {
+    "pages": 22,
+    "componentsTopLevel": 72,
+    "css": 27,
+    "cssBytes": 156847,
+    "important": 206
+  },
+  "sheets": [
+    {
+      "path": "src/styles/acabamento.css",
+      "bytes": 6017,
+      "sha256": "905638358cbd185a022a3814918aabba2e223420e422921c1a75abe0db1f9daf",
+      "important": 36,
+      "media": [
+        "(hover:hover) and (pointer:fine)",
+        "(prefers-reduced-motion:reduce)",
+        "print"
+      ],
+      "globals": [
+        ":root .data-cadastro",
+        ":root .data-cadastro legend",
+        ":root .data-cadastro :is(input, select)",
+        ":root",
+        ":root :is(.btn, .ponto-action, .btn-entrar)",
+        ":root :is(.btn-primary, .ponto-action, .login-page .btn-entrar)",
+        ":root :is(.btn-secondary, .btn-muted)",
+        ":root .btn-success",
+        ":root .btn-danger",
+        ":root :is(button, .btn, [role=button]):focus-visible",
+        ":root :is(button:disabled, [aria-disabled=true])",
+        ":root :is(.icon-button, .conta-acesso, .check-button)",
+        ":root :is(.ui-segmented, .escritorio-tabs, .compras-subnav)",
+        ":root :is(.ui-segmented, .escritorio-tabs, .compras-subnav) button",
+        ":root :is(.ui-segmented, .escritorio-tabs, .compras-subnav) button.active",
+        ":root :is(.compras-link, .compras-voltar)",
+        ":root .page-shell .card .card",
+        ":root .page-shell .planos-cartao",
+        ":root .login-page .login-card",
+        ":root :is(.terminal-horarios > div, .ficha-revisao > section, .jornada-programada)",
+        ":root :is(.ponto-acompanhamento-resumo, .folha-totais) .card",
+        ":root .ficha-etapas button",
+        ":root .ficha-etapas button[aria-current=step]",
+        ":root .bottom-nav .nav-item",
+        ":root :is(button, .btn, [role=button]):not(:disabled):not([aria-disabled=true]):hover",
+        ":root .btn:hover:not(:disabled)",
+        ":root :is(button, .btn, [role=button])",
+        ":root .page-shell :is(.card, .tarefas-card, .calendario-card, .tarefas-dia-grupo, .prato-cartao)"
+      ]
+    },
+    {
+      "path": "src/styles/admin.css",
+      "bytes": 14827,
+      "sha256": "062eb9155eb209c4238550174849b7c6ca4f37457595e552ee343bb885b9555d",
+      "important": 0,
+      "media": [
+        "(min-width: 641px) and (max-width: 1100px)",
+        "(max-width: 420px)",
+        "(min-width: 900px)",
+        "(max-width: 600px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/alimentacao.css",
+      "bytes": 5831,
+      "sha256": "7cf1ff66d28e48aec680a0d642faa48619024a602b73711e6a6deb293641b91e",
+      "important": 0,
+      "media": [
+        "(max-width:480px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/anexos-lembrete.css",
+      "bytes": 5729,
+      "sha256": "a9317728f78ed72e5072158f3b26541638336668b447311763efb94cfc153b1b",
+      "important": 27,
+      "media": [
+        "(max-width:600px)"
+      ],
+      "globals": [
+        ".anexos-dialog :is(input:not([type=checkbox]),select)"
+      ]
+    },
+    {
+      "path": "src/styles/App.css",
+      "bytes": 7711,
+      "sha256": "1e6e5676d43bd5d135db9a66e33165b52e7df078e9b1f3d20cd7f5da08d94a5b",
+      "important": 1,
+      "media": [
+        "(max-width: 420px)",
+        "(min-width: 900px)",
+        "(pointer: coarse)"
+      ],
+      "globals": [
+        ":root",
+        "*",
+        "html,\r\nbody,\r\n#root",
+        "body",
+        "button,\r\ninput,\r\nselect,\r\ntextarea",
+        "input[type=\"checkbox\"]",
+        "input[type=\"checkbox\"]:checked",
+        "input[type=\"checkbox\"]:checked::after",
+        "input[type=\"checkbox\"]:disabled",
+        "button:focus-visible,\r\ninput:focus-visible,\r\nselect:focus-visible,\r\ntextarea:focus-visible",
+        "input,\r\nselect,\r\ntextarea",
+        "textarea",
+        "input::placeholder,\r\ntextarea::placeholder",
+        "input:focus,\r\nselect:focus,\r\ntextarea:focus",
+        "input, select, textarea"
+      ]
+    },
+    {
+      "path": "src/styles/avisos.css",
+      "bytes": 9240,
+      "sha256": "f25b95ffb524184fce26cad0140cb26362bd7a4ac94e756c9a013512e7e46ae0",
+      "important": 25,
+      "media": [
+        "(max-width:600px)",
+        "(max-width:600px)",
+        "(max-width:600px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/cardapio.css",
+      "bytes": 2098,
+      "sha256": "7444938ca56fed84d79611c506d339323318d61861ab2152f1e526432fcc842f",
+      "important": 0,
+      "media": [
+        "(max-width:767px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/carregando.css",
+      "bytes": 1111,
+      "sha256": "4892e0f8ed205938e43aa87a0dfd4df1e2ee3af6c75cb56a8a32b7b6e235470d",
+      "important": 0,
+      "media": [
+        "(prefers-reduced-motion:reduce)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/central-precos.css",
+      "bytes": 872,
+      "sha256": "579e1c842160d6aa7a2998f6c92e1d01294b81fa2ff09f633a0cab7cc3a7123c",
+      "important": 0,
+      "media": [],
+      "globals": []
+    },
+    {
+      "path": "src/styles/comparar-compras.css",
+      "bytes": 3100,
+      "sha256": "0cccb48a0a472af904fd55c0e48d27ed82f29734524ee94ced9ec3b5e8719150",
+      "important": 0,
+      "media": [
+        "(max-width:600px)",
+        "(max-width:480px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/compras.css",
+      "bytes": 19794,
+      "sha256": "0e955783335dae4e3e61c4064c12859380f7c3bda259c9df5a08b774a8dec069",
+      "important": 3,
+      "media": [
+        "(max-width: 420px)",
+        "(prefers-reduced-motion: no-preference)",
+        "(max-width: 420px)",
+        "(max-width: 480px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/escritorio.css",
+      "bytes": 3252,
+      "sha256": "ab1e8215a9ceb1e25d2107e8ca7c50e89a89db8cd2081b48487215bfbf2fd594",
+      "important": 3,
+      "media": [
+        "(max-width:640px)",
+        "(max-width:360px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/forms.css",
+      "bytes": 11155,
+      "sha256": "c4d1e31ca95a92ebde7c40c01dec2ac79f8e924555005f540b1f39bd214c91f7",
+      "important": 0,
+      "media": [
+        "(max-width:600px)",
+        "(min-width:768px)",
+        "(max-width:359px)",
+        "(min-width:900px)",
+        "(max-width:359px)",
+        "(min-width:375px)"
+      ],
+      "globals": [
+        ":root .compras-dialog",
+        ":root .compras-dialog.compras-dialog-editando > header",
+        ":root .compras-dialog :is(input,select,textarea)",
+        ":root :is(.page-shell,.compras-dialog) fieldset:disabled",
+        ":root :is(.page-shell,.compras-dialog) legend",
+        ":root :is(.page-shell,.compras-dialog) .field",
+        ":root :is(.page-shell,.compras-dialog) .field>span",
+        ":root :is(.page-shell,.compras-dialog) form",
+        ":root :is(.page-shell,.compras-dialog) :is(input,select,textarea,button)",
+        ":root .compras-dialog :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea)",
+        ":root .compras-dialog textarea",
+        ":root :is(.page-shell,.compras-dialog) :is(input[type=checkbox],input[type=radio])",
+        ":root :is(.page-shell,.compras-dialog) label:has(>input:is([type=checkbox],[type=radio]))",
+        ":root :is(.page-shell,.compras-dialog) :is(input,select,textarea):disabled",
+        ":root :is(.page-shell,.compras-dialog) :is(input,select,textarea)[readonly]",
+        ":root :is(.page-shell,.compras-dialog) :is(input,select,textarea)[aria-invalid=true],\r\n:root :is(.page-shell,.compras-dialog) :is(input,select,textarea):user-invalid",
+        ":root :is(.page-shell,.compras-dialog) [role=alert]:not(:empty)",
+        ":root .compras-dialog",
+        ":root .compras-dialog::backdrop",
+        ":root .compras-dialog header",
+        ":root .compras-dialog .btn",
+        ":root .compras-dialog .btn-primary,:root .compras-dialog .btn-success",
+        ":root .compras-dialog .btn-secondary",
+        ":root .compras-dialog .btn-muted",
+        ":root .compras-dialog header .btn",
+        ":root .compras-dialog .compras-icones>div",
+        ":root .compras-dialog .compras-icones label",
+        ":root .compras-dialog .compras-icones small",
+        ":root .compras-dialog .compras-categoria-previa",
+        ":root :is(.page-shell,.compras-dialog,.login-page) :is(input,textarea)::placeholder",
+        ":root .login-page .field-group input",
+        ":root .compras-dialog .btn-danger",
+        ":root :is(.page-shell,.compras-dialog) .compras-form>p",
+        ":root :is(.page-shell,.compras-dialog) fieldset",
+        ":root .compras-dialog",
+        ".conta-painel .card > :is(p,h2)",
+        ".gastos-compras :is(h2,h3,h4,p,dl,dd)"
+      ]
+    },
+    {
+      "path": "src/styles/foto-perfil.css",
+      "bytes": 968,
+      "sha256": "e1be3be0d8e317655f8d8f31be30bdace9382d934e801f0f8ba3de3b39bb910c",
+      "important": 4,
+      "media": [
+        "(max-width:600px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/funcionaria.css",
+      "bytes": 5607,
+      "sha256": "474fadbe71355d29ae30413d666f8451811ee7ac004928598aa98effebf484dc",
+      "important": 0,
+      "media": [
+        "(max-width: 360px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/index.css",
+      "bytes": 262,
+      "sha256": "7dbb31b57041cf43fbe2c0989ddc06cb01da15cdb9bac031afdfc2926a626231",
+      "important": 0,
+      "media": [],
+      "globals": [
+        ":root",
+        "body"
+      ]
+    },
+    {
+      "path": "src/styles/lembretes.css",
+      "bytes": 4152,
+      "sha256": "e0eead048b0aed46b5f36701ce3fd736798bf0ecaaa0a057faf8ba07156c968e",
+      "important": 0,
+      "media": [],
+      "globals": []
+    },
+    {
+      "path": "src/styles/login.css",
+      "bytes": 2632,
+      "sha256": "207b5f3fdde408196f39bd33924a14fef18c74714cb5fc340f36b10ba9326046",
+      "important": 1,
+      "media": [
+        "(max-width: 430px)"
+      ],
+      "globals": [
+        ":root",
+        "*",
+        "html,\r\nbody,\r\n#root",
+        "body"
+      ]
+    },
+    {
+      "path": "src/styles/mapa-local.css",
+      "bytes": 650,
+      "sha256": "14749fe9b1f91c1e3d3ca2d52764f67b4e38670d23951f6de0f38e5920e8339b",
+      "important": 0,
+      "media": [],
+      "globals": []
+    },
+    {
+      "path": "src/styles/nav.css",
+      "bytes": 3542,
+      "sha256": "afa1b7be2b95b6df9051623b2c4112b834491caf9217a5b9c3ee33a2fdb67fdf",
+      "important": 0,
+      "media": [
+        "(min-width:1024px)",
+        "(max-width:389px)",
+        "(min-width:1024px)",
+        "(prefers-reduced-motion:reduce)",
+        "(max-width:1023px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/painel-notificacoes.css",
+      "bytes": 1865,
+      "sha256": "dd6cb9d3afbacecb5ba7bb03bf785a443c6e300f1ffff8c912a96893149fd240",
+      "important": 0,
+      "media": [
+        "(max-width:600px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/pessoa-interacao.css",
+      "bytes": 1063,
+      "sha256": "c7931f5e16ae6c57a1abad86196eb0178c69105a11ca86186dbac67e2c8166bb",
+      "important": 1,
+      "media": [],
+      "globals": []
+    },
+    {
+      "path": "src/styles/planos.css",
+      "bytes": 3652,
+      "sha256": "984fe50ef5cc2ed0edd673bbf0978e9a8e1b3ed9a57576107b571f4b7057a83b",
+      "important": 3,
+      "media": [
+        "(max-width:1050px)",
+        "(max-width:560px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/ponto-acompanhamento.css",
+      "bytes": 1723,
+      "sha256": "e4ae4061bfbd8980e986d0dc00603848f200121aa79a9490e4b804e5b95ee632",
+      "important": 0,
+      "media": [
+        "(max-width:480px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/redesign.css",
+      "bytes": 20322,
+      "sha256": "d9337690844fe1daed428f7ccb5e4531d9510a7471c9ac7a6a77aabca4b3ac79",
+      "important": 97,
+      "media": [
+        "(min-width:1024px)",
+        "(max-width:767px)",
+        "(prefers-reduced-motion:reduce)"
+      ],
+      "globals": [
+        ":root",
+        "*",
+        "body,.page-bg",
+        "button,input,select,textarea",
+        "button,a,summary",
+        "button",
+        "button:disabled",
+        "h1,h2,h3,p,strong",
+        "h1,.page-header h1,.admin-header h1",
+        "h2,.section-header h2",
+        "h3",
+        ".page-shell :is(input:not([type=checkbox]):not([type=radio]):not([type=hidden]),select,textarea),.login-page :is(input:not([type=checkbox]),select,textarea)",
+        "input::placeholder,textarea::placeholder",
+        "input[type=checkbox],input[type=radio]",
+        "textarea",
+        "button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible",
+        ".conta-painel .card>:is(p,h2)",
+        "*,*::before,*::after"
+      ]
+    },
+    {
+      "path": "src/styles/refino.css",
+      "bytes": 7691,
+      "sha256": "66ce4b015edcb6ebc66f4ef201d3f1d6a50227d31a3d1a8fea494cd799cf590c",
+      "important": 5,
+      "media": [
+        "(max-width:480px)",
+        "(prefers-reduced-motion:reduce)",
+        "(max-width:560px)"
+      ],
+      "globals": []
+    },
+    {
+      "path": "src/styles/tarefas.css",
+      "bytes": 11981,
+      "sha256": "5ffa6e1deeb3ee1760fc620692e0901049c0bdc0f94de3ca5708b4c38360939f",
+      "important": 0,
+      "media": [
+        "(prefers-reduced-motion: reduce)",
+        "(max-width: 420px)",
+        "(prefers-reduced-motion: reduce)"
+      ],
+      "globals": []
+    }
+  ],
+  "imports": [
+    {
+      "source": "src/App.jsx",
+      "target": "./styles/App.css",
+      "offset": 855
+    },
+    {
+      "source": "src/components/AnexosLembrete.jsx",
+      "target": "../styles/anexos-lembrete.css",
+      "offset": 572
+    },
+    {
+      "source": "src/components/CarregandoGatinho.jsx",
+      "target": "../styles/carregando.css",
+      "offset": 0
+    },
+    {
+      "source": "src/components/CentralPrecosEditor.jsx",
+      "target": "../styles/central-precos.css",
+      "offset": 254
+    },
+    {
+      "source": "src/components/CompararCompras.jsx",
+      "target": "../styles/comparar-compras.css",
+      "offset": 425
+    },
+    {
+      "source": "src/components/ComprasModulo.jsx",
+      "target": "../styles/compras.css",
+      "offset": 2420
+    },
+    {
+      "source": "src/components/ComprasModulo.jsx",
+      "target": "../styles/nav.css",
+      "offset": 2453
+    },
+    {
+      "source": "src/components/FotoPerfilEditor.jsx",
+      "target": "../styles/foto-perfil.css",
+      "offset": 271
+    },
+    {
+      "source": "src/components/LocalMapa.jsx",
+      "target": "../styles/mapa-local.css",
+      "offset": 153
+    },
+    {
+      "source": "src/components/PainelNotificacoes.jsx",
+      "target": "../styles/painel-notificacoes.css",
+      "offset": 128
+    },
+    {
+      "source": "src/components/PessoaInteracao.jsx",
+      "target": "../styles/pessoa-interacao.css",
+      "offset": 158
+    },
+    {
+      "source": "src/components/PontoAcompanhamento.jsx",
+      "target": "../styles/ponto-acompanhamento.css",
+      "offset": 325
+    },
+    {
+      "source": "src/components/PratosDia.jsx",
+      "target": "../styles/cardapio.css",
+      "offset": 121
+    },
+    {
+      "source": "src/components/PrecosCidade.jsx",
+      "target": "../styles/central-precos.css",
+      "offset": 228
+    },
+    {
+      "source": "src/components/ProgramacaoAlimentar.jsx",
+      "target": "../styles/alimentacao.css",
+      "offset": 626
+    },
+    {
+      "source": "src/components/RevisarProdutosParecidos.jsx",
+      "target": "../styles/comparar-compras.css",
+      "offset": 175
+    },
+    {
+      "source": "src/main.jsx",
+      "target": "./styles/index.css",
+      "offset": 98
+    },
+    {
+      "source": "src/main.jsx",
+      "target": "./styles/redesign.css",
+      "offset": 128
+    },
+    {
+      "source": "src/main.jsx",
+      "target": "./styles/forms.css",
+      "offset": 160
+    },
+    {
+      "source": "src/main.jsx",
+      "target": "./styles/refino.css",
+      "offset": 189
+    },
+    {
+      "source": "src/main.jsx",
+      "target": "./styles/acabamento.css",
+      "offset": 219
+    },
+    {
+      "source": "src/pages/Admin.jsx",
+      "target": "../styles/admin.css",
+      "offset": 1708
+    },
+    {
+      "source": "src/pages/Admin.jsx",
+      "target": "../styles/nav.css",
+      "offset": 1739
+    },
+    {
+      "source": "src/pages/AdminDashboard.jsx",
+      "target": "../styles/admin.css",
+      "offset": 40
+    },
+    {
+      "source": "src/pages/Alimentacao.jsx",
+      "target": "../styles/nav.css",
+      "offset": 168
+    },
+    {
+      "source": "src/pages/Avisos.jsx",
+      "target": "../styles/lembretes.css",
+      "offset": 633
+    },
+    {
+      "source": "src/pages/Avisos.jsx",
+      "target": "../styles/avisos.css",
+      "offset": 668
+    },
+    {
+      "source": "src/pages/CompararQrAndroid.jsx",
+      "target": "../styles/compras.css",
+      "offset": 542
+    },
+    {
+      "source": "src/pages/DiagnosticoQr.jsx",
+      "target": "../styles/compras.css",
+      "offset": 89
+    },
+    {
+      "source": "src/pages/Financeiro.jsx",
+      "target": "../styles/admin.css",
+      "offset": 1951
+    },
+    {
+      "source": "src/pages/Financeiro.jsx",
+      "target": "../styles/nav.css",
+      "offset": 1982
+    },
+    {
+      "source": "src/pages/Financeiro.jsx",
+      "target": "../styles/escritorio.css",
+      "offset": 2011
+    },
+    {
+      "source": "src/pages/Lembretes.jsx",
+      "target": "../styles/lembretes.css",
+      "offset": 1109
+    },
+    {
+      "source": "src/pages/Lembretes.jsx",
+      "target": "../styles/nav.css",
+      "offset": 1144
+    },
+    {
+      "source": "src/pages/Login.jsx",
+      "target": "../styles/login.css",
+      "offset": 132
+    },
+    {
+      "source": "src/pages/Planos.jsx",
+      "target": "../styles/planos.css",
+      "offset": 308
+    },
+    {
+      "source": "src/pages/Ponto.jsx",
+      "target": "../styles/funcionaria.css",
+      "offset": 1940
+    },
+    {
+      "source": "src/pages/Ponto.jsx",
+      "target": "../styles/tarefas.css",
+      "offset": 1977
+    },
+    {
+      "source": "src/pages/Ponto.jsx",
+      "target": "../styles/nav.css",
+      "offset": 2010
+    },
+    {
+      "source": "src/pages/Tarefas.jsx",
+      "target": "../styles/tarefas.css",
+      "offset": 745
+    },
+    {
+      "source": "src/pages/Tarefas.jsx",
+      "target": "../styles/nav.css",
+      "offset": 778
+    }
+  ],
+  "selectorsInMultipleSheets": [
+    {
+      "selector": "select)",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/anexos-lembrete.css"
+      ]
+    },
+    {
+      "selector": ":root",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/App.css",
+        "src/styles/index.css",
+        "src/styles/login.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".ponto-action",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/funcionaria.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".btn-muted)",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".btn",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/App.css"
+      ]
+    },
+    {
+      "selector": ".conta-acesso",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".escritorio-tabs",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".tarefas-card",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".calendario-card",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".tarefas-dia-grupo",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".prato-cartao",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/lembretes.css"
+      ]
+    },
+    {
+      "selector": ".prato-cartao)",
+      "files": [
+        "src/styles/acabamento.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".admin-header h1",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".financeiro-item",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".recibo-modal-painel",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/refino.css"
+      ]
+    },
+    {
+      "selector": ".escritorio-toolbar",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".escritorio-toolbar .field",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".escritorio-tabs button",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".escritorio-tabs button.active",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".folha-totais",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".folha-checkbox",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".folha-calculo-horas",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".section-header",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".section-header h2",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".section-sub",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".filtros-card",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".field",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".pdf-previa-documento",
+      "files": [
+        "src/styles/admin.css",
+        "src/styles/refino.css"
+      ]
+    },
+    {
+      "selector": "*",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/login.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "html",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/login.css"
+      ]
+    },
+    {
+      "selector": "body",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/index.css",
+        "src/styles/login.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "#root",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/login.css"
+      ]
+    },
+    {
+      "selector": "button",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "input",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "select",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "textarea",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "button:focus-visible",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "input:focus-visible",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "select:focus-visible",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "textarea:focus-visible",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".page-bg",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".page-bg::before",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".page-shell",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".page-subtitle",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".page-header h1",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".text-muted",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".mensagem",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".mensagem.erro",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "input::placeholder",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "textarea::placeholder",
+      "files": [
+        "src/styles/App.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".nav-avisos-badge .sr-only",
+      "files": [
+        "src/styles/avisos.css",
+        "src/styles/nav.css"
+      ]
+    },
+    {
+      "selector": ".pratos-dia > summary",
+      "files": [
+        "src/styles/cardapio.css",
+        "src/styles/lembretes.css"
+      ]
+    },
+    {
+      "selector": ".prato-conteudo",
+      "files": [
+        "src/styles/cardapio.css",
+        "src/styles/lembretes.css"
+      ]
+    },
+    {
+      "selector": ".prato-receita p",
+      "files": [
+        "src/styles/cardapio.css",
+        "src/styles/lembretes.css"
+      ]
+    },
+    {
+      "selector": ".prato-acoes",
+      "files": [
+        "src/styles/cardapio.css",
+        "src/styles/lembretes.css"
+      ]
+    },
+    {
+      "selector": "to",
+      "files": [
+        "src/styles/carregando.css",
+        "src/styles/compras.css",
+        "src/styles/refino.css"
+      ]
+    },
+    {
+      "selector": ".compras-voltar",
+      "files": [
+        "src/styles/compras.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".compras-subnav",
+      "files": [
+        "src/styles/compras.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".compras-subnav button",
+      "files": [
+        "src/styles/compras.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".compras-subnav button.active",
+      "files": [
+        "src/styles/compras.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".compras-lista-cartao",
+      "files": [
+        "src/styles/compras.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".compras-produto",
+      "files": [
+        "src/styles/compras.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".compras-produto-acoes",
+      "files": [
+        "src/styles/compras.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".compras-link",
+      "files": [
+        "src/styles/compras.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".compras-dialog",
+      "files": [
+        "src/styles/compras.css",
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".compras-catalogo-item",
+      "files": [
+        "src/styles/compras.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".compras-pasta-mes > summary",
+      "files": [
+        "src/styles/compras.css",
+        "src/styles/forms.css"
+      ]
+    },
+    {
+      "selector": "a",
+      "files": [
+        "src/styles/escritorio.css",
+        "src/styles/index.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "textarea)",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".conta-painel .card",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "h2)",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".conta-painel",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".conta-notificacoes-acoes",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".conta-notificacoes-acoes .btn",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".conta-notificacoes-acoes .btn:first-child",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".conta-notificacoes-acoes .btn:last-child",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".demo-faixa",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".demo-acao",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "h3",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "p",
+      "files": [
+        "src/styles/forms.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".foto-perfil-previa>img",
+      "files": [
+        "src/styles/foto-perfil.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".ponto-header",
+      "files": [
+        "src/styles/funcionaria.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".positivo",
+      "files": [
+        "src/styles/funcionaria.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".negativo",
+      "files": [
+        "src/styles/funcionaria.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".progresso-barra",
+      "files": [
+        "src/styles/funcionaria.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".lembrete-hora",
+      "files": [
+        "src/styles/lembretes.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".lembrete-remedio",
+      "files": [
+        "src/styles/lembretes.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".lembrete-atual",
+      "files": [
+        "src/styles/lembretes.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".login-page",
+      "files": [
+        "src/styles/login.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".login-card",
+      "files": [
+        "src/styles/login.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".login-card h1",
+      "files": [
+        "src/styles/login.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".login-subtitle",
+      "files": [
+        "src/styles/login.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": ".login-erro",
+      "files": [
+        "src/styles/login.css",
+        "src/styles/redesign.css"
+      ]
+    },
+    {
+      "selector": "0%",
+      "files": [
+        "src/styles/nav.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": "100%",
+      "files": [
+        "src/styles/nav.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": "50%",
+      "files": [
+        "src/styles/nav.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".tarefas-status",
+      "files": [
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".tarefas-status.concluida",
+      "files": [
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".notificacoes-balao",
+      "files": [
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".notificacoes-painel",
+      "files": [
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".tarefa-fixa-destaque",
+      "files": [
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".tarefas-item",
+      "files": [
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".tarefa-fixa-destaque.concluida",
+      "files": [
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".calendario-grid",
+      "files": [
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".calendario-dia",
+      "files": [
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".calendario-dia small",
+      "files": [
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    },
+    {
+      "selector": ".tarefas-form-semanal",
+      "files": [
+        "src/styles/redesign.css",
+        "src/styles/tarefas.css"
+      ]
+    }
+  ],
+  "build": [
+    {
+      "path": "output/ds2-build/app-shell-manifest.js",
+      "bytes": 420,
+      "gzipBytes": 266,
+      "sha256": "e12480685131e6379b0e0476f97164978cc905e33bb2c046e09425f21ecf84cb"
+    },
+    {
+      "path": "output/ds2-build/assets/admin-BIQFoNlk.css",
+      "bytes": 11742,
+      "gzipBytes": 2725,
+      "sha256": "dc58db23f3a55793e489c8c1a2958db5d407f65162d87ca168f9c9d9e76d7963"
+    },
+    {
+      "path": "output/ds2-build/assets/Admin-CHjDfnWm.css",
+      "bytes": 627,
+      "gzipBytes": 329,
+      "sha256": "553ab40c88dbfaaff22f82428cd765bda9d57c6207654ebb01a3c3a28cdcd729"
+    },
+    {
+      "path": "output/ds2-build/assets/Admin-DT3vKVdi.js",
+      "bytes": 43735,
+      "gzipBytes": 13397,
+      "sha256": "44339b8627f3ed268c6c81da273a9796724318333eb75f07ab098e9190a5cb8d"
+    },
+    {
+      "path": "output/ds2-build/assets/Alimentacao-CZyzXoJ-.css",
+      "bytes": 5736,
+      "gzipBytes": 1465,
+      "sha256": "782a5d552675c2cb7a64b76fedf481819df62d38f80f19998f6dd6ca98d47609"
+    },
+    {
+      "path": "output/ds2-build/assets/Alimentacao-D94Rnjp5.js",
+      "bytes": 22429,
+      "gzipBytes": 7540,
+      "sha256": "64e69feeb2b8ee7290e465425e4d578375d57500e4d6acd92676114562068245"
+    },
+    {
+      "path": "output/ds2-build/assets/App-CuKXUERJ.js",
+      "bytes": 180156,
+      "gzipBytes": 58114,
+      "sha256": "39001e5d87cee7350bdb17c12db0e2ee91393cfd73fa4633b824a1b76f147157"
+    },
+    {
+      "path": "output/ds2-build/assets/App-DNGWintB.css",
+      "bytes": 30007,
+      "gzipBytes": 6983,
+      "sha256": "49bf90fcbd4b50b9eafad4e966b760478076130e191bf68e61b994766ded7e8b"
+    },
+    {
+      "path": "output/ds2-build/assets/avisos-BN0ZsG5R.js",
+      "bytes": 485,
+      "gzipBytes": 329,
+      "sha256": "1898bd59254ef010dfc901b1cc82a99f846efc82f688fed29e0c9eb1aaea948c"
+    },
+    {
+      "path": "output/ds2-build/assets/Avisos-CPk6ly4r.js",
+      "bytes": 27345,
+      "gzipBytes": 9035,
+      "sha256": "2e6b48a86ecfdc18aaa2d979779a0001015ca135695caa7dbf508fbdd6695f76"
+    },
+    {
+      "path": "output/ds2-build/assets/Avisos-Dar5Inf0.css",
+      "bytes": 14870,
+      "gzipBytes": 3435,
+      "sha256": "b49f82e59ec27474803840952c48814d73f526964ee86d8ed8f77c9b51b7a6ca"
+    },
+    {
+      "path": "output/ds2-build/assets/CadastroGrupo-BUVPDUDA.js",
+      "bytes": 3801,
+      "gzipBytes": 1698,
+      "sha256": "cf35bcbad8c5c5d9c595a590cccb17e6ffaf401dc5cb188eae768949c5c62505"
+    },
+    {
+      "path": "output/ds2-build/assets/catalogoParecidos.worker-CQ1rkik_.js",
+      "bytes": 5497,
+      "gzipBytes": 2524,
+      "sha256": "87b2cd5ec9741741125edc34c65e50aa7c22cd5c3e28decb82eaa6616c5395ff"
+    },
+    {
+      "path": "output/ds2-build/assets/central-precos-BMYJ6a-l.js",
+      "bytes": 181736,
+      "gzipBytes": 56221,
+      "sha256": "92b56f12d25a74651bee39b16ca5c17fab53997aa6c5d974835988da95fee09f"
+    },
+    {
+      "path": "output/ds2-build/assets/central-precos-D1YpaXWl.css",
+      "bytes": 869,
+      "gzipBytes": 374,
+      "sha256": "8b5329b36ba3d141e4a7043315cebcf6300c5d7e341dacbfe47e2aeac4d36361"
+    },
+    {
+      "path": "output/ds2-build/assets/CentralPrecosEditor-1hktKBit.js",
+      "bytes": 11341,
+      "gzipBytes": 3786,
+      "sha256": "35a5ace27c8ccf7f3709c76cabf1cba7cd86f0c9bc079468a5ce4ae1528e8e06"
+    },
+    {
+      "path": "output/ds2-build/assets/comprasAnalise-C1l_LtRC.js",
+      "bytes": 5160,
+      "gzipBytes": 2440,
+      "sha256": "9cee27d8e7cb29af26a5311a5672eeae627a54b42205aac57311d24b73e6427c"
+    },
+    {
+      "path": "output/ds2-build/assets/comprasTipo-Bugxqjae.js",
+      "bytes": 752,
+      "gzipBytes": 474,
+      "sha256": "473ad1bbf0c9f9acfd79ff39202eb8ff193f6b8ef23747b03a0e7dc7dded9493"
+    },
+    {
+      "path": "output/ds2-build/assets/comprovanteExterno-OPo0LaK6.js",
+      "bytes": 405,
+      "gzipBytes": 314,
+      "sha256": "22ae58e74c9972a93a10cef93e4c2b2c46b0c981b793063071f2cc11eb4d43b0"
+    },
+    {
+      "path": "output/ds2-build/assets/ComprovanteLink-CERerlyO.js",
+      "bytes": 399,
+      "gzipBytes": 306,
+      "sha256": "21d7a1505b65375cf4a9c2c4ce6abf80a0fd719a95fb12cc8adb41da0fe8cf73"
+    },
+    {
+      "path": "output/ds2-build/assets/comprovantes-DrcmVE1X.js",
+      "bytes": 2466,
+      "gzipBytes": 1322,
+      "sha256": "d7ad109abd6e25527c600229b2eb990829b3535b7420074f67b94f9dc5243297"
+    },
+    {
+      "path": "output/ds2-build/assets/Conta-CB38pupS.css",
+      "bytes": 967,
+      "gzipBytes": 421,
+      "sha256": "d92561f0270bef87734fc58cefe4258595bbddca238baffdefad87bbd57981f4"
+    },
+    {
+      "path": "output/ds2-build/assets/conta-CBo74DaO.js",
+      "bytes": 5581,
+      "gzipBytes": 2123,
+      "sha256": "3dd3f46f0dd9b5478f4b4d7c6309a5a76dcf2193087c2000762760ef332449d2"
+    },
+    {
+      "path": "output/ds2-build/assets/Conta-xsA3__bR.js",
+      "bytes": 14804,
+      "gzipBytes": 5186,
+      "sha256": "9ed6fb95f9117c97c6783bd7dca659cc5d621235de0b1d6fad50c0d46203f794"
+    },
+    {
+      "path": "output/ds2-build/assets/Demonstracao-P8CdJHqG.js",
+      "bytes": 1898,
+      "gzipBytes": 985,
+      "sha256": "63ce24a0b09e1f0c3ecb8d4d7aa4fcee20fcee6aa5425937fad784ca841edd97"
+    },
+    {
+      "path": "output/ds2-build/assets/exportarPdfComparacaoPrecos-BPBWvyYc.js",
+      "bytes": 4091,
+      "gzipBytes": 2022,
+      "sha256": "a75a88b07c93a134ab7b93b7a71c2d80cf36708ebb7b34a34a69c0722ec0e005"
+    },
+    {
+      "path": "output/ds2-build/assets/exportarPdfGastosCompras-C7r6FnMe.js",
+      "bytes": 1487,
+      "gzipBytes": 900,
+      "sha256": "2fd0a0bdf82bab9f6676395fa115fcc899592b200a17b4da47222acb6bf19125"
+    },
+    {
+      "path": "output/ds2-build/assets/exportarPdfLembretes-DaA_Az26.js",
+      "bytes": 3959,
+      "gzipBytes": 2051,
+      "sha256": "ef46931a44a4888ee719920a86ba161b032c9e55516e8b9451f85a646ca3ad20"
+    },
+    {
+      "path": "output/ds2-build/assets/exportarPdfListaCompras-5bvqp_vR.js",
+      "bytes": 3571,
+      "gzipBytes": 1886,
+      "sha256": "3e92ecd90cc2bd7f5c683c434ba342182b5e20c318007af9df56d34997943b27"
+    },
+    {
+      "path": "output/ds2-build/assets/exportarPdfPonto-Btb6bUjw.js",
+      "bytes": 2217,
+      "gzipBytes": 1235,
+      "sha256": "a317b2d5d3db27317146e436afd9e50e171fea5fbdc6afdc037c290b1a30514d"
+    },
+    {
+      "path": "output/ds2-build/assets/exportarReciboFinanceiro-Vxb6gAXB.js",
+      "bytes": 8378,
+      "gzipBytes": 3024,
+      "sha256": "fda027766228e2feddf6ba8b731e9c3c8abe27a42ddebb6867225d36afb34402"
+    },
+    {
+      "path": "output/ds2-build/assets/Financeiro-DilLFd5W.js",
+      "bytes": 65512,
+      "gzipBytes": 19104,
+      "sha256": "6d8a38c63a602cfe2a53944c94a752e25a9c9221843f602a890d912c3654e583"
+    },
+    {
+      "path": "output/ds2-build/assets/Financeiro-HytAi-HX.css",
+      "bytes": 3150,
+      "gzipBytes": 977,
+      "sha256": "55326e6edddb929f8fe832b493facba57154661c54026118f714c2187f7861ce"
+    },
+    {
+      "path": "output/ds2-build/assets/firebase-o9EDlFIK.js",
+      "bytes": 356081,
+      "gzipBytes": 109721,
+      "sha256": "6cd2e612e497c16105e9283a666761342ff7eff5f218d8c39e0eb39cb3f6ef08"
+    },
+    {
+      "path": "output/ds2-build/assets/HistoricoContabil-CM_LZqlw.js",
+      "bytes": 5427,
+      "gzipBytes": 2283,
+      "sha256": "5ab23211839e999e9134e0466ef9f32b85268c9d2bdbdc1cb6e8b88d473e2f91"
+    },
+    {
+      "path": "output/ds2-build/assets/html2canvas.esm-DXEQVQnt.js",
+      "bytes": 201041,
+      "gzipBytes": 47431,
+      "sha256": "7b07a9ca175c614e8e7de447198d35b0d161dd50db2c63b5f7fd6ea0e1e876f2"
+    },
+    {
+      "path": "output/ds2-build/assets/index-DiI7OtIW.js",
+      "bytes": 1248,
+      "gzipBytes": 604,
+      "sha256": "262a67010f1515a9b3fae45d2d67ca4554b3c2d85707b44d1f2c54913732f0e7"
+    },
+    {
+      "path": "output/ds2-build/assets/index-IB1mtSJO.js",
+      "bytes": 182950,
+      "gzipBytes": 57762,
+      "sha256": "729e7eabf7fa33c438628328315328f5b1f7ba64416f9b71ff0bde2bec9d19ae"
+    },
+    {
+      "path": "output/ds2-build/assets/index-IHsd2PBu.css",
+      "bytes": 42401,
+      "gzipBytes": 9246,
+      "sha256": "6b6c131a1d0d31fdcc7ba61bc0c9ee1b0c70b22efec42f222cd3b107d78fddac"
+    },
+    {
+      "path": "output/ds2-build/assets/index-iPjrJSYw.js",
+      "bytes": 415979,
+      "gzipBytes": 108680,
+      "sha256": "ef5d7148df4b6afb6aeb9debd6231ec7a4bdbd4d067ba8dc06d1cc20660260f2"
+    },
+    {
+      "path": "output/ds2-build/assets/index.es-DpIAIqaI.js",
+      "bytes": 158608,
+      "gzipBytes": 52943,
+      "sha256": "193b4ff1feda010e208e22b273a44b70164504f90e765f039c6c8ad59fb8472c"
+    },
+    {
+      "path": "output/ds2-build/assets/jsQR-C3vLtsYP.js",
+      "bytes": 130716,
+      "gzipBytes": 47456,
+      "sha256": "be3a65d67cba2bee09b7e61352417de5be650cc3721d7131f164fecba0e7e6c5"
+    },
+    {
+      "path": "output/ds2-build/assets/Lembretes-BL51XRzL.js",
+      "bytes": 26519,
+      "gzipBytes": 8091,
+      "sha256": "b669f992f178c38698cd50705bdca21b71bacedd12df839494a52b2d0e973704"
+    },
+    {
+      "path": "output/ds2-build/assets/lembretes-DH_F1Pq3.css",
+      "bytes": 3747,
+      "gzipBytes": 1167,
+      "sha256": "8ea53a8d258bedfc99da0513d8e7e09b4ead8e547ad7b3f2af42b397b2579cd8"
+    },
+    {
+      "path": "output/ds2-build/assets/ListaCompras-BfaS8htY.css",
+      "bytes": 20543,
+      "gzipBytes": 4924,
+      "sha256": "c36065266636fbcfa0e2f16704e68346e1b49086b8324ec5360cea0a5099fc0a"
+    },
+    {
+      "path": "output/ds2-build/assets/ListaCompras-CV_GoXQF.js",
+      "bytes": 158680,
+      "gzipBytes": 47198,
+      "sha256": "a2ecd167a0ffaaa1a1b769c9c885c6a1aa0fb841ee315307086a566f92bcb919"
+    },
+    {
+      "path": "output/ds2-build/assets/MeusComprovantes-Bq-Sh72Q.js",
+      "bytes": 2471,
+      "gzipBytes": 1143,
+      "sha256": "ea47c6da6efba433c92734958b04cb36e178926fd8da598a9038848f20b721d0"
+    },
+    {
+      "path": "output/ds2-build/assets/NoBolsoConnection-CHc58kMq.js",
+      "bytes": 6366,
+      "gzipBytes": 2390,
+      "sha256": "aa2fcc6c80c486533d2d986f5b87502b4d41bf31f3d9c4c5406fa8da0d80a7e7"
+    },
+    {
+      "path": "output/ds2-build/assets/pdf-C65HIua9.js",
+      "bytes": 418292,
+      "gzipBytes": 136499,
+      "sha256": "d24f5d177f0e0324282b7c7a3884b5cefff5f573766a6c912eaec57a67aa052b"
+    },
+    {
+      "path": "output/ds2-build/assets/PdfAcoes-BNgtZAwp.js",
+      "bytes": 1218,
+      "gzipBytes": 631,
+      "sha256": "2dc158c3fadb75d369e7f55ce7068d08a42096348c21883ebfa71f85d70a5e53"
+    },
+    {
+      "path": "output/ds2-build/assets/pdfArquivos-CaVmRPET.js",
+      "bytes": 2324,
+      "gzipBytes": 1226,
+      "sha256": "d55b741bf438468989692f7e28a485470d6867e7e73dc4ddd6fdf72938cc8714"
+    },
+    {
+      "path": "output/ds2-build/assets/PessoaInteracao-2DyPMgEP.css",
+      "bytes": 1062,
+      "gzipBytes": 470,
+      "sha256": "f3d67f81ae429fd622ad6ea59201b4984a320f91be00af15c5b7b523bb1d2539"
+    },
+    {
+      "path": "output/ds2-build/assets/PessoaInteracao-CIxnmKyg.js",
+      "bytes": 577,
+      "gzipBytes": 347,
+      "sha256": "0cf62f62e5978d9f63a1bd5b2f7ada423f2d035c2828ec01bfdc38bdab2ff4ca"
+    },
+    {
+      "path": "output/ds2-build/assets/Planos-CB0zj1Xg.js",
+      "bytes": 12378,
+      "gzipBytes": 4993,
+      "sha256": "ebbeec955b256e6a1e20073c81487dd4384273e181fbedd0d8c1b5f2c8d95315"
+    },
+    {
+      "path": "output/ds2-build/assets/Planos-DhXH7H3I.css",
+      "bytes": 3619,
+      "gzipBytes": 1160,
+      "sha256": "f81e3c4708f62369c97dc151493b64bf1ded282bffda977da559522d5d400f64"
+    },
+    {
+      "path": "output/ds2-build/assets/PrecosCidade-BkV0E2yJ.js",
+      "bytes": 5795,
+      "gzipBytes": 2194,
+      "sha256": "b4e0a6d023bf10b9c3f40602794b050b56f3ed463fa616d866964ac17584a8c0"
+    },
+    {
+      "path": "output/ds2-build/assets/purify.es-18JuyMri.js",
+      "bytes": 30118,
+      "gzipBytes": 11509,
+      "sha256": "d20e7581818a4ef09a7a0e1bc84597c51fa253aea2b5b55935d5d7809793a28d"
+    },
+    {
+      "path": "output/ds2-build/assets/react-C6Febm84.js",
+      "bytes": 11444,
+      "gzipBytes": 4109,
+      "sha256": "33ed8cca456b5cf3cf8e23dadbf76ed7f0ee5bed32de212d5166e671670643aa"
+    },
+    {
+      "path": "output/ds2-build/assets/RecuperarSenha-DlTDF2FA.js",
+      "bytes": 1286,
+      "gzipBytes": 722,
+      "sha256": "dc7493883a331eb3af797a5235a0ed5b89a63b7c74ee5406f27816d94b12ff3e"
+    },
+    {
+      "path": "output/ds2-build/assets/Tarefas-DUGPQV1M.js",
+      "bytes": 16477,
+      "gzipBytes": 4951,
+      "sha256": "d48250f903145f6ba81771e7afa1026dbef1fdcbed22722b59ee8b8a07db8531"
+    },
+    {
+      "path": "output/ds2-build/assets/web-BceE42lu.js",
+      "bytes": 2408,
+      "gzipBytes": 987,
+      "sha256": "d1cfd1251b25e1f50ab22d0c5cf967de6a6b973fa3ffa09e2a4cc52cbf6a07d4"
+    },
+    {
+      "path": "output/ds2-build/assets/web-CKjBuio5.js",
+      "bytes": 954,
+      "gzipBytes": 459,
+      "sha256": "995f3bebe56a36048fd288351b879fa1b904dca6801a75faa68ffda35ab6e146"
+    },
+    {
+      "path": "output/ds2-build/firebase-messaging-sw.js",
+      "bytes": 4542,
+      "gzipBytes": 1887,
+      "sha256": "48a654966e96bab7a302e122bc2f6d643c005f614f257a694c43c8f696795492"
+    }
+  ]
+}

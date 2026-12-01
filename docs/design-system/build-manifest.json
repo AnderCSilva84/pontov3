@@ -1,0 +1,687 @@
+{
+  "../../node_modules/@capacitor/app/dist/esm/web.js": {
+    "file": "assets/web-CKjBuio5.js",
+    "name": "web",
+    "src": "../../node_modules/@capacitor/app/dist/esm/web.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "index.html",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ]
+  },
+  "../../node_modules/@capacitor/geolocation/dist/esm/index.js": {
+    "file": "assets/index-DiI7OtIW.js",
+    "name": "index",
+    "src": "../../node_modules/@capacitor/geolocation/dist/esm/index.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "_App-CuKXUERJ.js",
+      "index.html",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ],
+    "dynamicImports": [
+      "../../node_modules/@capacitor/geolocation/dist/esm/web.js"
+    ]
+  },
+  "../../node_modules/@capacitor/geolocation/dist/esm/web.js": {
+    "file": "assets/web-BceE42lu.js",
+    "name": "web",
+    "src": "../../node_modules/@capacitor/geolocation/dist/esm/web.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "index.html",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ]
+  },
+  "../../node_modules/@zxing/browser/esm/index.js": {
+    "file": "assets/index-iPjrJSYw.js",
+    "name": "index",
+    "src": "../../node_modules/@zxing/browser/esm/index.js",
+    "isDynamicEntry": true
+  },
+  "../../node_modules/canvg/lib/index.es.js": {
+    "file": "assets/index.es-DpIAIqaI.js",
+    "name": "index.es",
+    "src": "../../node_modules/canvg/lib/index.es.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_react-C6Febm84.js",
+      "_pdf-C65HIua9.js"
+    ]
+  },
+  "../../node_modules/dompurify/dist/purify.es.mjs": {
+    "file": "assets/purify.es-18JuyMri.js",
+    "name": "purify.es",
+    "src": "../../node_modules/dompurify/dist/purify.es.mjs",
+    "isDynamicEntry": true
+  },
+  "../../node_modules/html2canvas/dist/html2canvas.esm.js": {
+    "file": "assets/html2canvas.esm-DXEQVQnt.js",
+    "name": "html2canvas.esm",
+    "src": "../../node_modules/html2canvas/dist/html2canvas.esm.js",
+    "isDynamicEntry": true
+  },
+  "_App-CuKXUERJ.js": {
+    "file": "assets/App-CuKXUERJ.js",
+    "name": "App",
+    "isDynamicEntry": true,
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "index.html",
+      "_firebase-o9EDlFIK.js",
+      "_react-C6Febm84.js"
+    ],
+    "dynamicImports": [
+      "src/services/pdfArquivos.js",
+      "../../node_modules/@capacitor/geolocation/dist/esm/index.js",
+      "../../node_modules/@capacitor/app/dist/esm/web.js",
+      "src/pages/NoBolsoConnection.jsx",
+      "src/pages/CadastroGrupo.jsx",
+      "src/pages/Conta.jsx",
+      "src/pages/Planos.jsx",
+      "src/pages/Demonstracao.jsx",
+      "src/pages/RecuperarSenha.jsx",
+      "src/pages/MeusComprovantes.jsx",
+      "_ListaCompras-CV_GoXQF.js",
+      "src/pages/Tarefas.jsx",
+      "src/pages/Avisos.jsx",
+      "src/pages/Lembretes.jsx",
+      "src/pages/Admin.jsx",
+      "src/pages/HistoricoContabil.jsx",
+      "src/pages/Financeiro.jsx",
+      "src/pages/Alimentacao.jsx"
+    ],
+    "css": [
+      "assets/App-DNGWintB.css"
+    ],
+    "assets": [
+      "assets/ta-no-ponto-CJ_C86aq.png"
+    ]
+  },
+  "_App-DNGWintB.css": {
+    "file": "assets/App-DNGWintB.css",
+    "src": "_App-DNGWintB.css"
+  },
+  "_ComprovanteLink-CERerlyO.js": {
+    "file": "assets/ComprovanteLink-CERerlyO.js",
+    "name": "ComprovanteLink",
+    "imports": [
+      "index.html",
+      "src/services/pdfArquivos.js",
+      "_comprovanteExterno-OPo0LaK6.js"
+    ]
+  },
+  "_ListaCompras-BfaS8htY.css": {
+    "file": "assets/ListaCompras-BfaS8htY.css",
+    "src": "_ListaCompras-BfaS8htY.css"
+  },
+  "_ListaCompras-CV_GoXQF.js": {
+    "file": "assets/ListaCompras-CV_GoXQF.js",
+    "name": "ListaCompras",
+    "isDynamicEntry": true,
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "index.html",
+      "_App-CuKXUERJ.js",
+      "_comprasTipo-Bugxqjae.js",
+      "_comprasAnalise-C1l_LtRC.js",
+      "src/services/pdfArquivos.js",
+      "_PdfAcoes-BNgtZAwp.js",
+      "_firebase-o9EDlFIK.js",
+      "_comprovantes-DrcmVE1X.js"
+    ],
+    "dynamicImports": [
+      "src/components/CentralPrecosEditor.jsx",
+      "_jsQR-C3vLtsYP.js",
+      "../../node_modules/@zxing/browser/esm/index.js",
+      "../../node_modules/@zxing/browser/esm/index.js",
+      "src/components/PrecosCidade.jsx",
+      "src/utils/exportarPdfComparacaoPrecos.js",
+      "src/utils/exportarPdfGastosCompras.js",
+      "src/utils/exportarPdfListaCompras.js"
+    ],
+    "css": [
+      "assets/ListaCompras-BfaS8htY.css"
+    ]
+  },
+  "_PdfAcoes-BNgtZAwp.js": {
+    "file": "assets/PdfAcoes-BNgtZAwp.js",
+    "name": "PdfAcoes",
+    "imports": [
+      "index.html",
+      "src/services/pdfArquivos.js"
+    ]
+  },
+  "_PessoaInteracao-2DyPMgEP.css": {
+    "file": "assets/PessoaInteracao-2DyPMgEP.css",
+    "src": "_PessoaInteracao-2DyPMgEP.css"
+  },
+  "_PessoaInteracao-CIxnmKyg.js": {
+    "file": "assets/PessoaInteracao-CIxnmKyg.js",
+    "name": "PessoaInteracao",
+    "imports": [
+      "index.html",
+      "_App-CuKXUERJ.js"
+    ],
+    "css": [
+      "assets/PessoaInteracao-2DyPMgEP.css"
+    ]
+  },
+  "_admin-BIQFoNlk.css": {
+    "file": "assets/admin-BIQFoNlk.css",
+    "src": "_admin-BIQFoNlk.css"
+  },
+  "_avisos-BN0ZsG5R.js": {
+    "file": "assets/avisos-BN0ZsG5R.js",
+    "name": "avisos",
+    "imports": [
+      "_App-CuKXUERJ.js"
+    ]
+  },
+  "_central-precos-BMYJ6a-l.js": {
+    "file": "assets/central-precos-BMYJ6a-l.js",
+    "name": "central-precos",
+    "imports": [
+      "_App-CuKXUERJ.js",
+      "index.html"
+    ],
+    "css": [
+      "assets/central-precos-D1YpaXWl.css"
+    ]
+  },
+  "_central-precos-D1YpaXWl.css": {
+    "file": "assets/central-precos-D1YpaXWl.css",
+    "src": "_central-precos-D1YpaXWl.css"
+  },
+  "_comprasAnalise-C1l_LtRC.js": {
+    "file": "assets/comprasAnalise-C1l_LtRC.js",
+    "name": "comprasAnalise",
+    "imports": [
+      "_App-CuKXUERJ.js"
+    ]
+  },
+  "_comprasTipo-Bugxqjae.js": {
+    "file": "assets/comprasTipo-Bugxqjae.js",
+    "name": "comprasTipo"
+  },
+  "_comprovanteExterno-OPo0LaK6.js": {
+    "file": "assets/comprovanteExterno-OPo0LaK6.js",
+    "name": "comprovanteExterno",
+    "imports": [
+      "_App-CuKXUERJ.js"
+    ]
+  },
+  "_comprovantes-DrcmVE1X.js": {
+    "file": "assets/comprovantes-DrcmVE1X.js",
+    "name": "comprovantes",
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "_App-CuKXUERJ.js"
+    ],
+    "dynamicImports": [
+      "src/services/pdfArquivos.js"
+    ]
+  },
+  "_conta-CBo74DaO.js": {
+    "file": "assets/conta-CBo74DaO.js",
+    "name": "conta",
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "_App-CuKXUERJ.js",
+      "_firebase-o9EDlFIK.js"
+    ],
+    "dynamicImports": [
+      "src/services/pdfArquivos.js"
+    ]
+  },
+  "_firebase-o9EDlFIK.js": {
+    "file": "assets/firebase-o9EDlFIK.js",
+    "name": "firebase"
+  },
+  "_jsQR-C3vLtsYP.js": {
+    "file": "assets/jsQR-C3vLtsYP.js",
+    "name": "jsQR",
+    "isDynamicEntry": true,
+    "imports": [
+      "_react-C6Febm84.js"
+    ]
+  },
+  "_lembretes-DH_F1Pq3.css": {
+    "file": "assets/lembretes-DH_F1Pq3.css",
+    "src": "_lembretes-DH_F1Pq3.css"
+  },
+  "_pdf-C65HIua9.js": {
+    "file": "assets/pdf-C65HIua9.js",
+    "name": "pdf",
+    "isDynamicEntry": true,
+    "dynamicImports": [
+      "../../node_modules/html2canvas/dist/html2canvas.esm.js",
+      "../../node_modules/dompurify/dist/purify.es.mjs",
+      "../../node_modules/canvg/lib/index.es.js"
+    ]
+  },
+  "_react-C6Febm84.js": {
+    "file": "assets/react-C6Febm84.js",
+    "name": "react"
+  },
+  "index.html": {
+    "file": "assets/index-IB1mtSJO.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "_react-C6Febm84.js"
+    ],
+    "dynamicImports": [
+      "_App-CuKXUERJ.js"
+    ],
+    "css": [
+      "assets/index-IHsd2PBu.css"
+    ]
+  },
+  "src/assets/ta-no-ponto.png": {
+    "file": "assets/ta-no-ponto-CJ_C86aq.png",
+    "src": "src/assets/ta-no-ponto.png"
+  },
+  "src/components/CentralPrecosEditor.jsx": {
+    "file": "assets/CentralPrecosEditor-1hktKBit.js",
+    "name": "CentralPrecosEditor",
+    "src": "src/components/CentralPrecosEditor.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_central-precos-BMYJ6a-l.js",
+      "_ListaCompras-CV_GoXQF.js",
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "_react-C6Febm84.js",
+      "_comprasTipo-Bugxqjae.js",
+      "_comprasAnalise-C1l_LtRC.js",
+      "src/services/pdfArquivos.js",
+      "_PdfAcoes-BNgtZAwp.js",
+      "_firebase-o9EDlFIK.js",
+      "_comprovantes-DrcmVE1X.js"
+    ]
+  },
+  "src/components/PrecosCidade.jsx": {
+    "file": "assets/PrecosCidade-BkV0E2yJ.js",
+    "name": "PrecosCidade",
+    "src": "src/components/PrecosCidade.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_central-precos-BMYJ6a-l.js",
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ]
+  },
+  "src/pages/Admin.jsx": {
+    "file": "assets/Admin-DT3vKVdi.js",
+    "name": "Admin",
+    "src": "src/pages/Admin.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "index.html",
+      "_App-CuKXUERJ.js",
+      "_firebase-o9EDlFIK.js",
+      "_react-C6Febm84.js"
+    ],
+    "dynamicImports": [
+      "src/utils/exportarPdfPonto.js"
+    ],
+    "css": [
+      "assets/Admin-CHjDfnWm.css",
+      "assets/admin-BIQFoNlk.css"
+    ]
+  },
+  "src/pages/Alimentacao.jsx": {
+    "file": "assets/Alimentacao-D94Rnjp5.js",
+    "name": "Alimentacao",
+    "src": "src/pages/Alimentacao.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "_avisos-BN0ZsG5R.js",
+      "_PessoaInteracao-CIxnmKyg.js",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ],
+    "dynamicImports": [
+      "_App-CuKXUERJ.js"
+    ],
+    "css": [
+      "assets/Alimentacao-CZyzXoJ-.css"
+    ]
+  },
+  "src/pages/Avisos.jsx": {
+    "file": "assets/Avisos-CPk6ly4r.js",
+    "name": "Avisos",
+    "src": "src/pages/Avisos.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "index.html",
+      "_PessoaInteracao-CIxnmKyg.js",
+      "_App-CuKXUERJ.js",
+      "src/services/pdfArquivos.js",
+      "_comprovanteExterno-OPo0LaK6.js",
+      "_avisos-BN0ZsG5R.js",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ],
+    "dynamicImports": [
+      "_App-CuKXUERJ.js"
+    ],
+    "css": [
+      "assets/Avisos-Dar5Inf0.css",
+      "assets/lembretes-DH_F1Pq3.css"
+    ]
+  },
+  "src/pages/CadastroGrupo.jsx": {
+    "file": "assets/CadastroGrupo-BUVPDUDA.js",
+    "name": "CadastroGrupo",
+    "src": "src/pages/CadastroGrupo.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ]
+  },
+  "src/pages/Conta.jsx": {
+    "file": "assets/Conta-xsA3__bR.js",
+    "name": "Conta",
+    "src": "src/pages/Conta.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_App-CuKXUERJ.js",
+      "_firebase-o9EDlFIK.js",
+      "_conta-CBo74DaO.js",
+      "_pdf-C65HIua9.js",
+      "_react-C6Febm84.js"
+    ],
+    "css": [
+      "assets/Conta-CB38pupS.css"
+    ]
+  },
+  "src/pages/Demonstracao.jsx": {
+    "file": "assets/Demonstracao-P8CdJHqG.js",
+    "name": "Demonstracao",
+    "src": "src/pages/Demonstracao.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ]
+  },
+  "src/pages/Financeiro.jsx": {
+    "file": "assets/Financeiro-DilLFd5W.js",
+    "name": "Financeiro",
+    "src": "src/pages/Financeiro.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "index.html",
+      "_App-CuKXUERJ.js",
+      "_firebase-o9EDlFIK.js",
+      "_ComprovanteLink-CERerlyO.js",
+      "src/services/pdfArquivos.js",
+      "_PdfAcoes-BNgtZAwp.js",
+      "_comprovantes-DrcmVE1X.js",
+      "_react-C6Febm84.js",
+      "_comprovanteExterno-OPo0LaK6.js"
+    ],
+    "dynamicImports": [
+      "src/utils/exportarReciboFinanceiro.js"
+    ],
+    "css": [
+      "assets/Financeiro-HytAi-HX.css",
+      "assets/admin-BIQFoNlk.css"
+    ]
+  },
+  "src/pages/HistoricoContabil.jsx": {
+    "file": "assets/HistoricoContabil-CM_LZqlw.js",
+    "name": "HistoricoContabil",
+    "src": "src/pages/HistoricoContabil.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "index.html",
+      "_App-CuKXUERJ.js",
+      "_PdfAcoes-BNgtZAwp.js",
+      "src/services/pdfArquivos.js",
+      "_firebase-o9EDlFIK.js",
+      "_ComprovanteLink-CERerlyO.js",
+      "_comprovantes-DrcmVE1X.js",
+      "_react-C6Febm84.js",
+      "_comprovanteExterno-OPo0LaK6.js"
+    ],
+    "dynamicImports": [
+      "_pdf-C65HIua9.js",
+      "_pdf-C65HIua9.js"
+    ]
+  },
+  "src/pages/Lembretes.jsx": {
+    "file": "assets/Lembretes-BL51XRzL.js",
+    "name": "Lembretes",
+    "src": "src/pages/Lembretes.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "index.html",
+      "_PessoaInteracao-CIxnmKyg.js",
+      "_App-CuKXUERJ.js",
+      "src/services/pdfArquivos.js",
+      "_PdfAcoes-BNgtZAwp.js",
+      "_firebase-o9EDlFIK.js",
+      "_comprovantes-DrcmVE1X.js",
+      "_react-C6Febm84.js"
+    ],
+    "dynamicImports": [
+      "src/utils/exportarPdfLembretes.js"
+    ],
+    "css": [
+      "assets/lembretes-DH_F1Pq3.css"
+    ]
+  },
+  "src/pages/MeusComprovantes.jsx": {
+    "file": "assets/MeusComprovantes-Bq-Sh72Q.js",
+    "name": "MeusComprovantes",
+    "src": "src/pages/MeusComprovantes.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_ComprovanteLink-CERerlyO.js",
+      "_firebase-o9EDlFIK.js",
+      "_App-CuKXUERJ.js",
+      "_comprovantes-DrcmVE1X.js",
+      "_pdf-C65HIua9.js",
+      "_react-C6Febm84.js",
+      "src/services/pdfArquivos.js",
+      "_comprovanteExterno-OPo0LaK6.js"
+    ]
+  },
+  "src/pages/NoBolsoConnection.jsx": {
+    "file": "assets/NoBolsoConnection-CHc58kMq.js",
+    "name": "NoBolsoConnection",
+    "src": "src/pages/NoBolsoConnection.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_App-CuKXUERJ.js",
+      "_firebase-o9EDlFIK.js",
+      "_comprasAnalise-C1l_LtRC.js",
+      "_pdf-C65HIua9.js",
+      "_react-C6Febm84.js"
+    ]
+  },
+  "src/pages/Planos.jsx": {
+    "file": "assets/Planos-CB0zj1Xg.js",
+    "name": "Planos",
+    "src": "src/pages/Planos.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ],
+    "css": [
+      "assets/Planos-DhXH7H3I.css"
+    ]
+  },
+  "src/pages/RecuperarSenha.jsx": {
+    "file": "assets/RecuperarSenha-DlTDF2FA.js",
+    "name": "RecuperarSenha",
+    "src": "src/pages/RecuperarSenha.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_conta-CBo74DaO.js",
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ]
+  },
+  "src/pages/Tarefas.jsx": {
+    "file": "assets/Tarefas-DUGPQV1M.js",
+    "name": "Tarefas",
+    "src": "src/pages/Tarefas.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_App-CuKXUERJ.js",
+      "_firebase-o9EDlFIK.js",
+      "_pdf-C65HIua9.js",
+      "_react-C6Febm84.js"
+    ]
+  },
+  "src/services/pdfArquivos.js": {
+    "file": "assets/pdfArquivos-CaVmRPET.js",
+    "name": "pdfArquivos",
+    "src": "src/services/pdfArquivos.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "index.html",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ]
+  },
+  "src/utils/exportarPdfComparacaoPrecos.js": {
+    "file": "assets/exportarPdfComparacaoPrecos-BPBWvyYc.js",
+    "name": "exportarPdfComparacaoPrecos",
+    "src": "src/utils/exportarPdfComparacaoPrecos.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_comprasTipo-Bugxqjae.js",
+      "_pdf-C65HIua9.js",
+      "src/utils/exportarPdfListaCompras.js",
+      "_ListaCompras-CV_GoXQF.js",
+      "_comprasAnalise-C1l_LtRC.js",
+      "_App-CuKXUERJ.js",
+      "index.html",
+      "_react-C6Febm84.js",
+      "src/services/pdfArquivos.js",
+      "_PdfAcoes-BNgtZAwp.js",
+      "_firebase-o9EDlFIK.js",
+      "_comprovantes-DrcmVE1X.js"
+    ]
+  },
+  "src/utils/exportarPdfGastosCompras.js": {
+    "file": "assets/exportarPdfGastosCompras-C7r6FnMe.js",
+    "name": "exportarPdfGastosCompras",
+    "src": "src/utils/exportarPdfGastosCompras.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "src/utils/exportarPdfListaCompras.js",
+      "_comprasTipo-Bugxqjae.js",
+      "_App-CuKXUERJ.js",
+      "index.html",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ]
+  },
+  "src/utils/exportarPdfLembretes.js": {
+    "file": "assets/exportarPdfLembretes-DaA_Az26.js",
+    "name": "exportarPdfLembretes",
+    "src": "src/utils/exportarPdfLembretes.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "src/utils/exportarPdfListaCompras.js",
+      "index.html",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js",
+      "_comprasTipo-Bugxqjae.js"
+    ]
+  },
+  "src/utils/exportarPdfListaCompras.js": {
+    "file": "assets/exportarPdfListaCompras-5bvqp_vR.js",
+    "name": "exportarPdfListaCompras",
+    "src": "src/utils/exportarPdfListaCompras.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_comprasTipo-Bugxqjae.js",
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "index.html",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ]
+  },
+  "src/utils/exportarPdfPonto.js": {
+    "file": "assets/exportarPdfPonto-Btb6bUjw.js",
+    "name": "exportarPdfPonto",
+    "src": "src/utils/exportarPdfPonto.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "src/utils/exportarPdfListaCompras.js",
+      "src/services/pdfArquivos.js",
+      "_App-CuKXUERJ.js",
+      "_pdf-C65HIua9.js",
+      "_firebase-o9EDlFIK.js",
+      "_comprasTipo-Bugxqjae.js",
+      "index.html",
+      "_react-C6Febm84.js"
+    ]
+  },
+  "src/utils/exportarReciboFinanceiro.js": {
+    "file": "assets/exportarReciboFinanceiro-Vxb6gAXB.js",
+    "name": "exportarReciboFinanceiro",
+    "src": "src/utils/exportarReciboFinanceiro.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_pdf-C65HIua9.js",
+      "_App-CuKXUERJ.js",
+      "index.html",
+      "_react-C6Febm84.js",
+      "_firebase-o9EDlFIK.js"
+    ]
+  }
+}
