@@ -13,6 +13,16 @@ const server=await createServer({configFile:false,cacheDir:'output/.vite-tarefas
 after(()=>server.close());
 const {default:Tarefas}=await server.ssrLoadModule('/src/pages/Tarefas.jsx');
 const {default:Agenda}=await server.ssrLoadModule('/src/components/AgendaTarefas.jsx');
+const {TarefasResumo,TarefasProgresso}=await server.ssrLoadModule('/src/components/TarefasResumo.jsx');
+test('indicadores e progresso derivam dos totais da data sem divisão por zero',()=>{
+ const summary=renderToStaticMarkup(h(TarefasResumo,{total:3,concluidas:1}));
+ assert.match(summary,/Total de tarefas/);assert.match(summary,/Pendentes/);assert.match(summary,/Concluídas/);
+ for(const value of [3,2,1])assert.ok(summary.includes(`>${value}</dd>`));
+ const partial=renderToStaticMarkup(h(TarefasProgresso,{total:3,concluidas:1}));
+ assert.match(partial,/role="progressbar"/);assert.match(partial,/aria-valuenow="33"/);assert.match(partial,/aria-valuetext="1 de 3 tarefas concluídas"/);assert.ok(!partial.includes('<progress'));
+ const empty=renderToStaticMarkup(h(TarefasProgresso,{total:0,concluidas:0}));assert.match(empty,/aria-valuenow="0"/);assert.ok(!/NaN|Infinity/.test(empty));
+ assert.match(renderToStaticMarkup(h(TarefasProgresso,{total:2,concluidas:2})),/aria-valuenow="100"/);
+});
 test('criação e edição continuam limitadas ao papel autorizado',()=>{
  const render=role=>renderToStaticMarkup(h(Tarefas,{user:{uid:'fixture',role},rotaAtual:'/tarefas'}));
  const admin=render('admin'),employee=render('funcionario');
