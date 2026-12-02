@@ -1,0 +1,83 @@
+/* #24: apresentação do escritório; cálculos, formulários e dados mantêm seus contratos. */
+.financeiro-corporate .escritorio-shell {gap:var(--ds-space-3);}
+.financeiro-corporate .escritorio-shell > * {min-width:0;margin-block:0;}
+.financeiro-corporate .admin-section {gap:14px;}
+.financeiro-corporate .escritorio-toolbar {padding:16px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);background:var(--ds-surface-panel);box-shadow:none;align-items:end;}
+.financeiro-corporate .cadastro-proximos-passos {padding:12px 16px;gap:10px;border:1px solid var(--ds-border-subtle);background:var(--ds-surface-subtle);border-radius:var(--ds-radius-input);}
+.financeiro-corporate .cadastro-proximos-passos p {font-size:.8125rem;}
+.financeiro-corporate .escritorio-tabs {display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:6px;background:var(--ds-surface-subtle);border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-action);}
+.financeiro-corporate .escritorio-tabs button {flex:1 0 auto;min-height:44px;padding:10px 16px;border:0;border-radius:var(--ds-radius-input);background:transparent;color:var(--ds-text-secondary);font-weight:700;}
+.financeiro-corporate .escritorio-tabs button.active {background:var(--ds-color-primary);color:var(--ds-text-on-action);box-shadow:var(--ds-shadow-action);}
+.financeiro-corporate .financeiro-folha-principal {padding:20px;border:1px solid var(--ds-border-subtle);border-top:4px solid var(--ds-color-primary);border-radius:var(--ds-radius-card);background:linear-gradient(135deg,var(--ds-color-primary-soft),var(--ds-surface-panel) 65%);display:grid;gap:16px;}
+.financeiro-corporate .financeiro-folha-principal .section-header {margin:0;gap:12px;align-items:center;flex-wrap:wrap;}
+.financeiro-corporate .financeiro-folha-principal h2 {font-size:var(--ds-font-size-section);margin:0;}
+.financeiro-corporate .financeiro-folha-principal > .btn {justify-self:start;min-height:48px;}
+.financeiro-corporate .financeiro-indicadores {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.financeiro-corporate .financeiro-indicador {margin:0;padding:16px;display:grid;gap:12px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-action);background:var(--ds-surface-panel);box-shadow:var(--ds-shadow-card);min-width:0;}
+.financeiro-corporate .financeiro-indicador > .ui-icon {box-sizing:content-box;padding:10px;background:var(--ds-color-primary-soft);color:var(--ds-color-primary);border-radius:12px;width:22px;height:22px;}
+.financeiro-corporate .financeiro-indicador.warning > .ui-icon {color:var(--ds-color-warning);background:var(--ds-color-warning-soft);}
+.financeiro-corporate .financeiro-indicador.success {border-color:var(--ds-text-success);background:var(--ds-color-success-soft);}
+.financeiro-corporate .financeiro-indicador.success > .ui-icon {color:var(--ds-text-success);background:var(--ds-surface-panel);}
+.financeiro-corporate .financeiro-indicador > div {display:grid;gap:5px;}
+.financeiro-corporate .financeiro-indicador span {color:var(--ds-text-secondary);font-size:var(--ds-font-size-small);font-weight:600;}
+.financeiro-corporate .financeiro-indicador strong {color:var(--ds-text-primary);font-size:clamp(1.25rem,2.3vw,1.875rem);line-height:1.3;letter-spacing:-.03em;overflow-wrap:anywhere;}
+.financeiro-corporate .financeiro-indicador.success strong {color:var(--ds-text-success);}
+.financeiro-corporate .financeiro-indicador small {color:var(--ds-text-secondary);font-size:.75rem;}
+.financeiro-corporate .financial-summary {background:var(--ds-color-primary-soft);border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-action);padding:18px;}
+.financeiro-corporate .financial-summary > strong {color:var(--ds-color-primary);}
+.financeiro-corporate .financial-summary > div {gap:12px;padding-top:12px;border-top:1px solid var(--ds-border-subtle);}
+.financeiro-corporate .folha-transporte {padding:16px;border:1px solid var(--ds-border-subtle);border-left:4px solid var(--ds-text-success);background:var(--ds-surface-panel);border-radius:var(--ds-radius-card);}
+.financeiro-corporate .folha-transporte > strong {color:var(--ds-text-success);font-size:1.5rem;}
+.financeiro-corporate .folha-adiantamentos {border:1px solid var(--ds-border-subtle);box-shadow:none;}
+.financeiro-corporate .folha-total-parcelas {background:var(--ds-color-warning-soft);color:var(--ds-color-warning);}
+.financeiro-corporate .financeiro-lista {display:grid;gap:12px;}
+.financeiro-corporate .financeiro-item {display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px;margin:0;padding:16px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);box-shadow:var(--ds-shadow-card);}
+.financeiro-corporate .financeiro-item > .ui-icon {box-sizing:content-box;padding:10px;width:20px;height:20px;background:var(--ds-color-primary-soft);color:var(--ds-color-primary);border-radius:10px;flex-shrink:0;}
+.financeiro-corporate .financeiro-item > div {min-width:0;flex:1 1 160px;}
+.financeiro-corporate .financeiro-valor {display:block;margin-top:10px;font-size:1.5rem;color:var(--ds-color-primary);}
+.financeiro-corporate .financeiro-historico-folha[data-situacao=paga] {border-left:4px solid var(--ds-text-success);}
+.financeiro-corporate .financeiro-historico-folha[data-situacao=em_andamento] {border-left:4px solid var(--ds-color-warning);}
+.financeiro-corporate .financeiro-historico-folha[data-situacao=pronta_pagamento] {border-left:4px solid var(--ds-color-primary);}
+.financeiro-corporate .financeiro-item .ui-badge {display:inline-flex;margin-top:8px;font-size:.75rem;max-width:100%;}
+.financeiro-corporate .financeiro-acoes {display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;}
+.financeiro-corporate .financeiro-item > .btn,.financeiro-corporate .financeiro-acoes .btn {min-height:44px;}
+.financeiro-corporate .pagamento-atalhos {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+.financeiro-corporate .pagamento-atalhos button {text-align:left;display:grid;gap:6px;padding:16px;background:var(--ds-surface-panel);border:1px solid var(--ds-border-control);border-radius:var(--ds-radius-action);color:var(--ds-text-primary);min-width:0;min-height:80px;}
+.financeiro-corporate .pagamento-atalhos button.active {background:var(--ds-color-primary-soft);border-color:var(--ds-color-primary);color:var(--ds-color-primary);box-shadow:inset 0 0 0 1px var(--ds-color-primary);}
+.financeiro-corporate .pagamento-atalhos span {font-size:.8125rem;color:var(--ds-text-secondary);}
+.financeiro-corporate .financeiro-form {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+.financeiro-corporate .financeiro-form.card,.financeiro-corporate .folha-valores > .card {padding:16px;border:1px solid var(--ds-border-subtle);box-shadow:none;}
+.financeiro-corporate .field {gap:6px;margin-block:6px;min-width:0;font-size:var(--ds-font-size-small);}
+.financeiro-corporate .field :is(input,select,textarea) {border:1px solid var(--ds-border-control);border-radius:var(--ds-radius-input);min-height:44px;max-width:100%;box-sizing:border-box;}
+.financeiro-corporate .folha-valores {gap:14px;}
+.financeiro-corporate .folha-valores h2 {font-size:var(--ds-font-size-section);margin:0 0 12px;}
+.financeiro-corporate .folha-valores .field {gap:8px;margin:8px 0;grid-template-columns:minmax(0,1fr) minmax(100px,42%);}
+.financeiro-corporate .folha-review {padding:16px;border:1px solid var(--ds-border-subtle);box-shadow:none;}
+.financeiro-corporate .folha-resumo-linha {font-size:.875rem;padding-block:10px;}
+.financeiro-corporate .folha-resumo-linha strong {color:var(--ds-text-primary);}
+.financeiro-corporate .folha-acoes {gap:8px;flex-wrap:wrap;}
+.financeiro-corporate .comprovantes-pasta {border:1px solid var(--ds-border-subtle);padding:16px;border-radius:var(--ds-radius-card);box-shadow:none;}
+.financeiro-corporate .comprovantes-pasta-capa {min-height:48px;color:var(--ds-color-primary);}
+.financeiro-corporate .comprovantes-pasta-capa > .ui-icon {background:var(--ds-color-primary-soft);box-sizing:content-box;padding:10px;border-radius:10px;}
+.financeiro-corporate details > summary {min-height:44px;align-content:center;cursor:pointer;font-weight:700;}
+.financeiro-corporate details[open] > summary {margin-bottom:12px;}
+.financeiro-corporate .recibo-modal-painel {border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);box-shadow:var(--ds-shadow-dialog);}
+.financeiro-corporate :is(button,a,input,select,summary):focus-visible {outline:var(--ds-focus-width) solid var(--ds-color-focus);outline-offset:var(--ds-focus-offset);}
+@media (min-width:1100px) {
+ .financeiro-corporate .financeiro-lista,.financeiro-corporate .folha-valores {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .financeiro-corporate .financeiro-lista > .ui-empty {grid-column:1/-1;}
+}
+@media (max-width:767px) {
+ .financeiro-corporate .financeiro-indicadores {grid-template-columns:minmax(0,1fr);gap:8px;}
+ .financeiro-corporate .financeiro-indicador {display:flex;align-items:center;gap:12px;padding:12px;}
+ .financeiro-corporate .financeiro-indicador > .ui-icon {flex-shrink:0;}
+ .financeiro-corporate .financeiro-indicador strong {font-size:1.5rem;}
+ .financeiro-corporate .financeiro-indicador small {display:none;}
+ .financeiro-corporate .financeiro-folha-principal {padding:16px;}
+ .financeiro-corporate .financeiro-folha-principal > .btn {width:100%;}
+ .financeiro-corporate .financeiro-form,.financeiro-corporate .pagamento-atalhos,.financeiro-corporate .folha-valores .field {grid-template-columns:minmax(0,1fr);}
+ .financeiro-corporate .financeiro-item {flex-direction:row;}
+ .financeiro-corporate .financeiro-item > .btn {width:100%;}
+ .financeiro-corporate .pagamento-atalhos button {min-height:64px;padding:12px;}
+ .financeiro-corporate .financeiro-descricao {grid-column:1/-1;}
+}
