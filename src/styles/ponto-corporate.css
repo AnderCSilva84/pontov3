@@ -1,0 +1,77 @@
+/* #24: apresentação isolada; registro, fila, QR e cálculos permanecem nos contratos existentes. */
+.ponto-corporate .page-shell {gap:var(--ds-space-3);}
+.ponto-corporate .page-shell > * {min-width:0;margin-block:0;}
+.ponto-corporate .ponto-painel {gap:16px;}
+.ponto-corporate .ponto-hero {position:relative;overflow:hidden;gap:14px;padding:20px;border:1px solid var(--ds-border-subtle);border-top:4px solid var(--ds-color-primary);border-radius:var(--ds-radius-card);background:linear-gradient(160deg,var(--ds-color-primary-soft),var(--ds-surface-panel) 56%);box-shadow:var(--ds-shadow-card);}
+.ponto-corporate .ponto-hero-data {display:flex;align-items:center;gap:8px;margin:0;color:var(--ds-text-secondary);font-weight:600;font-size:var(--ds-font-size-small);}
+.ponto-corporate .ponto-relogio-digital {padding:12px 0;background:transparent;border:0;box-sizing:border-box;color:var(--ds-color-primary-deep);}
+.ponto-corporate .ponto-relogio-digital strong {font-size:clamp(3.5rem,10vw,5.5rem);font-weight:750;letter-spacing:-.045em;line-height:1.1;}
+.ponto-corporate .ponto-relogio-legenda {color:var(--ds-text-secondary);font-size:.75rem;margin-bottom:8px;}
+.ponto-corporate .ponto-relogio-segundos {color:var(--ds-text-secondary);font-size:1.375rem;font-variant-numeric:tabular-nums;}
+.ponto-corporate .ponto-hero .ponto-action {display:flex;justify-content:center;align-items:center;gap:12px;min-height:72px;font-size:1.125rem;font-weight:750;padding:16px;cursor:pointer;}
+.ponto-corporate .ponto-action .ui-icon {width:28px;height:28px;flex-shrink:0;}
+.ponto-corporate .ponto-action:disabled {cursor:not-allowed;opacity:var(--ds-disabled-opacity);}
+.ponto-corporate .ponto-hero > .btn-secondary {width:100%;font-size:.8125rem;}
+.ponto-corporate .ponto-hero .ponto-registros {padding-top:14px;}
+.ponto-corporate .ponto-registros h2 {font-size:1rem;margin:0 0 14px;color:var(--ds-text-primary);}
+.ponto-corporate .ponto-timeline {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;}
+.ponto-corporate .ponto-timeline li {position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:0 4px;border:0;min-width:0;}
+.ponto-corporate .ponto-timeline li::before {content:'';position:absolute;top:17px;left:50%;width:100%;height:2px;background:var(--ds-border-control);}
+.ponto-corporate .ponto-timeline li:last-child::before {display:none;}
+.ponto-corporate .ponto-etapa-marcador {position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;box-sizing:border-box;border-radius:50%;border:1px solid var(--ds-border-control);background:var(--ds-surface-panel);color:var(--ds-text-secondary);font-size:.875rem;font-weight:700;}
+.ponto-corporate .ponto-etapa-marcador .ui-icon {width:18px;height:18px;}
+.ponto-corporate .ponto-timeline .registrado .ponto-etapa-marcador {background:var(--ds-color-success-soft);color:var(--ds-text-success);border-color:var(--ds-text-success);}
+.ponto-corporate .ponto-timeline .proxima .ponto-etapa-marcador {background:var(--ds-color-primary);color:var(--ds-text-on-action);border-color:var(--ds-color-primary);}
+.ponto-corporate .ponto-timeline li > div {display:grid;gap:4px;min-width:0;width:100%;}
+.ponto-corporate .ponto-timeline li > div > span {font-size:.8125rem;overflow-wrap:anywhere;color:var(--ds-text-secondary);}
+.ponto-corporate .ponto-timeline strong {font-size:1rem;font-variant-numeric:tabular-nums;}
+.ponto-corporate .ponto-timeline small {font-size:.6875rem;line-height:1.4;color:var(--ds-text-secondary);}
+.ponto-corporate .ponto-timeline .registrado strong {color:var(--ds-text-success);}
+.ponto-corporate .ponto-timeline .proxima small {font-weight:700;color:var(--ds-color-primary);}
+.ponto-corporate .progresso-topo {padding:20px;border:1px solid var(--ds-border-subtle);background:var(--ds-surface-panel);gap:14px;}
+.ponto-corporate .progresso-header {display:flex;flex-direction:column;align-items:flex-start;gap:8px;}
+.ponto-corporate .progresso-header > span {font-size:var(--ds-font-size-small);font-weight:600;color:var(--ds-text-secondary);}
+.ponto-corporate .progresso-header strong {font-size:1.75rem;line-height:1.3;color:var(--ds-color-primary);}
+.ponto-corporate .progresso-horario {background:var(--ds-surface-subtle);padding:12px;}
+.ponto-corporate .progresso-barra {height:10px;border-radius:var(--ds-radius-pill);background:var(--ds-surface-subtle);overflow:hidden;}
+.ponto-corporate .progresso-barra > span {display:block;height:100%;background:var(--ds-color-success);border-radius:inherit;}
+.ponto-corporate .ponto-indicadores {gap:10px;}
+.ponto-corporate .ponto-indicador {padding:14px;min-height:100px;border:1px solid var(--ds-border-subtle);border-left:3px solid var(--ds-color-primary);box-shadow:none;background:var(--ds-surface-page);}
+.ponto-corporate .ponto-indicador.trabalhado-dia {border-left-color:var(--ds-text-success);}
+.ponto-corporate .ponto-indicador.saldo-horas.negativo {border-left-color:var(--ds-color-danger);background:var(--ds-color-danger-soft);}
+.ponto-corporate .ponto-indicador.saldo-horas.positivo {border-left-color:var(--ds-text-success);background:var(--ds-color-success-soft);}
+.ponto-corporate .ponto-sincronia {padding:16px;display:grid;gap:10px;border:1px solid var(--ds-border-subtle);background:var(--ds-surface-panel);}
+.ponto-corporate .ponto-sincronia-titulo {display:flex;align-items:center;gap:12px;}
+.ponto-corporate .ponto-sincronia-titulo > .ui-icon {box-sizing:content-box;padding:10px;background:var(--ds-color-primary-soft);color:var(--ds-color-primary);border-radius:12px;flex-shrink:0;}
+.ponto-corporate .ponto-sincronia h2 {font-size:1rem;margin:0 0 4px;}
+.ponto-corporate .ponto-sincronia p {margin:0;font-size:var(--ds-font-size-small);}
+.ponto-corporate .ponto-sincronia small {color:var(--ds-text-secondary);font-size:.8125rem;}
+.ponto-corporate .ponto-sincronia .ui-connection {padding:10px 12px;background:var(--ds-color-primary-soft);color:var(--ds-color-primary);border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-input);}
+.ponto-corporate .ponto-sincronia .ui-connection.offline {color:var(--ds-color-warning);background:var(--ds-color-warning-soft);}
+.ponto-corporate .page-shell > details.card,.ponto-corporate .ponto-resumo-jornada,.ponto-corporate .ponto-operacoes {padding:16px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);box-shadow:none;}
+.ponto-corporate details > summary {min-height:44px;align-content:center;font-weight:700;cursor:pointer;}
+.ponto-corporate details[open] > summary {margin-bottom:12px;}
+.ponto-corporate .ponto-operacoes > article {margin:12px 0;padding:14px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-input);background:var(--ds-surface-page);}
+.ponto-corporate .ponto-operacoes article p {font-size:var(--ds-font-size-small);margin-block:8px;}
+.ponto-corporate .ponto-operacoes article[data-estado=confirmado] {border-left:4px solid var(--ds-text-success);background:var(--ds-color-success-soft);}
+.ponto-corporate .ponto-operacoes article:is([data-estado=pendente],[data-estado=incerta],[data-estado=recebida],[data-estado=enviando]) {border-left:4px solid var(--ds-color-warning);background:var(--ds-color-warning-soft);}
+.ponto-corporate .ponto-operacoes article:is([data-estado=conflito],[data-estado=rejeitada]) {border-left:4px solid var(--ds-color-danger);background:var(--ds-color-danger-soft);}
+.ponto-corporate .status-row,.ponto-corporate .log-linha {padding-block:10px;gap:12px;}
+.ponto-corporate .log-card,.ponto-corporate .escala-card,.ponto-corporate .status-card {box-shadow:none;border:1px solid var(--ds-border-subtle);padding:16px;}
+.ponto-corporate .escala-item {padding:12px;min-height:48px;border-radius:var(--ds-radius-input);}
+.ponto-corporate .ponto-acompanhamento-resumo {gap:12px;}
+.ponto-corporate .ponto-acompanhamento-resumo .card {padding:16px;border:1px solid var(--ds-border-subtle);border-top:3px solid var(--ds-color-primary);}
+.ponto-corporate .ponto-acompanhamento-dia {padding:14px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-input);background:var(--ds-surface-page);}
+.ponto-corporate :is(button,summary,input,select):focus-visible {outline:var(--ds-focus-width) solid var(--ds-color-focus);outline-offset:var(--ds-focus-offset);}
+@media (min-width:1024px) {
+ .ponto-corporate .ponto-painel {grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);}
+ .ponto-corporate .ponto-hero {grid-row:span 2;}
+}
+@media (max-width:560px) {
+ .ponto-corporate .ponto-hero {padding:16px 12px;gap:12px;}
+ .ponto-corporate .ponto-hero .ponto-action {min-height:68px;font-size:1rem;}
+ .ponto-corporate .progresso-topo {padding:16px;}
+ .ponto-corporate .ponto-timeline li {padding-inline:2px;}
+ .ponto-corporate .ponto-timeline li > div > span {font-size:.75rem;}
+ .ponto-corporate .ponto-identidade {gap:8px;}
+}

@@ -17,7 +17,7 @@ import {EM_ABERTO} from '../services/pontoFila';
 import {dataOperacional, agoraNoFusoPonto} from '../utils/dataPonto';
 import PratosDia from '../components/PratosDia';
 import { collection, doc } from '../services/dadosGrupo';
-import { BrandMark, AccountButton, SessionIdentity, Badge, Icon, ConnectionStatus } from '../components/ui';
+import { BrandMark, AccountButton, SessionIdentity, Badge, Icon } from '../components/ui';
 import { useState, useEffect, useMemo, useRef } from "react";
 import { login, logout } from "../services/auth";
 import {
@@ -28,6 +28,8 @@ import { onSnapshot, query, where, serverTimestamp, setDoc, updateDoc } from 'fi
 import { db } from "../services/firebase";
 import BottomNav from "../components/BottomNav";
 import PontoResumo from "../components/PontoResumo";
+import {PontoTimeline,PontoSincronia} from '../components/PontoJornadaVisual';
+import '../styles/ponto-corporate.css';
 import ResumoTarefas from "../components/ResumoTarefas";
 
 import { canAccessPonto, normalizeRole } from "../utils/roles";
@@ -634,7 +636,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
 
   if (!user) {
     return (
-      <div className="page-bg page-ponto">
+      <div className="page-bg page-ponto ponto-corporate">
         <main className="page-shell">
           <header className="ponto-header page-header">
             <div className="page-title-row">
@@ -693,7 +695,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
 
   if (user && !podeAcessarPonto) {
     return (
-      <div className="page-bg page-ponto">
+      <div className="page-bg page-ponto ponto-corporate">
         <main className="page-shell">
           <header className="ponto-header page-header">
             <div className="page-title-row">
@@ -726,7 +728,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   if(administrador)return <PontoAcompanhamento escala={jornadaNaData(cadastroResumo, dataHojeKey).escala} user={user} onNavigate={onNavigate} funcionarios={funcionariosPonto} funcionarioId={funcionarioId} selecionar={setFuncionarioConsulta} nome={nomeExibicao} hoje={dataHojeKey} dia={dia} diasSemana={diasSemana} bancoHoras={bancoHoras} horasHoje={horasTrabalhadasMin} horasSemana={horasSemanaMin} horasMes={trabalhadoMin-(Number(dia?.totalMin)||0)+horasTrabalhadasMin} carregando={carregandoDia||carregandoResumo||Boolean(funcionarioId&&!cadastroAtual.pronto&&!cadastroAtual.erro)} erro={erroDia||erroResumo||cadastroAtual.erro||mensagem}/>;
 
   return (
-    <div className="page-bg page-ponto">
+    <div className="page-bg page-ponto ponto-corporate">
       <main className="page-shell">
         <header className="ui-header ponto-cabecalho"><div className="ui-header-top"><BrandMark /><AccountButton /><div className="ui-header-actions">
           {podeVerAvisos && <div className="notificacoes-wrap">
@@ -744,23 +746,25 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
         <div className="ponto-painel">
         <section className="card ponto-hero">
           <Badge tone={proximaAcao === 'ENTRADA' || proximaAcao === 'ENCERRADO' ? 'neutral' : 'success'}>{carregandoDia ? 'Carregando jornada…' : erroDia ? 'Jornada indisponível' : proximaAcao === 'ENTRADA' ? 'Fora do expediente' : proximaAcao === 'ENCERRADO' ? 'Expediente encerrado' : proximaAcao === 'ENTRADA_INTERVALO' ? 'Em intervalo' : 'Em expediente'}</Badge>
+          <p className="ponto-hero-data"><Icon name="calendar"/>{dataHojeExibicao}</p>
           <RelogioPonto />
         {podeRegistrar && <button
           onClick={() => handleClick('online')}
           disabled={!filaPonto.pronta || tentativaBloqueando || carregandoDia || Boolean(erroDia) || loading || validandoLocalizacao || proximaAcao === "ENCERRADO" || usuarioSemLogin}
           className={`ponto-action ${getButtonClass()}`}
         >
-          {carregandoDia ? "Carregando jornada…" : validandoLocalizacao
+          <Icon name="clock"/><span>{carregandoDia ? "Carregando jornada…" : validandoLocalizacao
             ? "Validando localização..."
             : loading
             ? "Processando..."
-            : getLabel()}
+            : getLabel()}</span>
         </button>}
         {podeRegistrar && <button type="button" className="btn btn-secondary" disabled={!filaPonto.pronta || tentativaBloqueando || loading || carregandoDia || jornadaConhecida!==dataHojeKey || proximaAcao==='ENCERRADO'} onClick={()=>handleClick('offline_pendente')}>Salvar captura offline pendente</button>}
-        <div className="ponto-registros"><h2>Registros de hoje</h2><ol className="ponto-timeline">{[['Entrada',dia?.entrada],['Saída para intervalo',dia?.saidaIntervalo],['Volta do intervalo',dia?.entradaIntervalo],['Saída',dia?.saida]].map(([titulo,hora]) => <li key={titulo}><span>{titulo}</span><b>{formatHora(hora)}</b></li>)}</ol></div>
+        <PontoTimeline dia={dia} proximaAcao={proximaAcao} indisponivel={carregandoDia || Boolean(erroDia)}/>
         </section>
         <PontoResumo bancoHoras={bancoHoras} horasPendentesAnterior={horasPendentesAnterior} formatMinutos={formatMinutos} formatMinutosCompact={formatMinutosCompact} formatMinutosRelogio={formatMinutosRelogio} horasTrabalhadasMin={horasTrabalhadasMin} metaMin={metaMin} progressoPct={progressoPct} horarioDia={horarioDia} />
         </div>
+        {podeRegistrar && <PontoSincronia fila={filaPonto}/>}
         {podeRegistrar && <PontoOperacoes fila={filaPonto} />}
         {podeRegistrar && <PontoRevisao key={`${user.uid}:${user.grupoId||''}`} user={user} />}
         {modulos.permiteModulo(user, 'alimentacao') && ['admin','funcionario','consulta'].includes(user.role) && <PratosDia user={user} apenasHoje />}
@@ -874,7 +878,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
           )}
         </section>
 
-        </details><ConnectionStatus />{erroDia && <p className="mensagem erro" role="alert">{erroDia}</p>}
+        </details>{erroDia && <p className="mensagem erro" role="alert">{erroDia}</p>}
         {mensagem && <p role="status" className="mensagem">{mensagem}</p>}
         {ajusteLocalizacao && <details className="card"><summary>Como ajustar a localização</summary><p>Abra Configurações do Android → Aplicativos → Tá no Ponto → Permissões → Localização. Selecione “Permitir durante o uso” e “Usar localização precisa”. Confira também se Localização está ligada no painel do Android. Depois volte ao app e toque novamente em registrar.</p></details>}
 

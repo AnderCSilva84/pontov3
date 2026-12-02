@@ -17,7 +17,7 @@ function InteracoesPonto({hoje,dia,diasSemana,pronto}){
 
 export default function PontoAcompanhamento({user,onNavigate,funcionarios,funcionarioId,selecionar,nome,hoje,dia,diasSemana,bancoHoras,horasHoje,horasSemana,horasMes,carregando,erro,escala}){
  const pronto=funcionarioId&&!carregando&&!erro;
- return <div className="page-bg"><main className="page-shell ponto-acompanhamento"><PageHeader title="Acompanhamento de ponto" subtitle="Registros de horário, banco de horas e horas trabalhadas da equipe."/>
+ return <div className="page-bg ponto-corporate"><main className="page-shell ponto-acompanhamento"><PageHeader title="Acompanhamento de ponto" subtitle="Registros de horário, banco de horas e horas trabalhadas da equipe."/>
   <PontoTitular user={user} cadastros={funcionarios}/>
   <section className="card"><label className="field"><span>Pessoa da equipe</span><select value={funcionarioId} onChange={e=>selecionar(e.target.value)}><option value="">Escolha quem deseja acompanhar</option>{funcionarios.map(f=><option key={f.id} value={f.id}>{f.nome}</option>)}</select></label></section>
   {!funcionarioId?<section className="card"><h2>Selecione uma pessoa da equipe</h2><p>Os registros de ponto aparecerão aqui após a seleção.</p></section>:<>
