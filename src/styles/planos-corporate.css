@@ -1,0 +1,26 @@
+.planos-corporate .planos-shell {gap:16px;}
+.planos-corporate .planos-status {padding:20px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);background:linear-gradient(125deg,var(--ds-color-primary-soft),var(--ds-surface-panel));}
+.planos-corporate .planos-visao {display:flex;align-items:start;gap:14px;}
+.planos-corporate .planos-visao > .ui-icon {box-sizing:content-box;flex:none;padding:12px;background:var(--ds-surface-panel);color:var(--ds-color-primary);width:26px;height:26px;border-radius:12px;}
+.planos-corporate .planos-visao h2 {margin:4px 0 8px;font-size:var(--ds-font-size-section);}
+.planos-corporate .planos-visao p {font-size:.875rem;color:var(--ds-text-secondary);}
+.planos-corporate .planos-aviso {background:var(--ds-color-warning-soft);color:var(--ds-color-warning);border-left-color:var(--ds-color-warning);}
+.planos-corporate .planos-grade {gap:14px;}
+.planos-corporate .planos-cartao {position:relative;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);background:var(--ds-surface-panel);gap:14px;padding:20px 16px;}
+.planos-corporate .planos-cartao-topo {align-items:start;}
+.planos-corporate .plano-icone {width:44px;height:44px;}
+.planos-corporate .planos-preco {font-size:2rem;color:var(--ds-color-primary-deep);}
+.planos-corporate .planos-preco-indisponivel {font-size:1.125rem;line-height:1.5;}
+.planos-corporate .planos-atual {background:linear-gradient(165deg,var(--ds-color-primary-soft),var(--ds-surface-panel) 50%);}
+.planos-corporate .planos-selo {background:var(--ds-color-primary);color:var(--ds-text-on-action);padding:6px 10px;}
+.planos-corporate .planos-capacidade {padding:12px;background:var(--ds-surface-subtle);border:0;border-radius:var(--ds-radius-input);font-size:.8125rem;}
+.planos-corporate .planos-recursos {gap:10px;}
+.planos-corporate .planos-recursos li {font-size:.8125rem;}
+.planos-corporate .planos-nao-incluido {color:var(--ds-text-secondary);}
+.planos-corporate .planos-cotas {background:var(--ds-surface-page);padding:12px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-input);gap:10px;}
+.planos-corporate .planos-cotas dd {font-size:1rem;color:var(--ds-color-primary);}
+.planos-corporate .planos-condicoes {padding:16px;border:1px solid var(--ds-border-subtle);box-shadow:none;}
+.planos-corporate details > summary {min-height:44px;align-content:center;font-weight:700;cursor:pointer;}
+.planos-corporate .planos-shell > .card .btn {min-height:44px;margin:4px;}
+.planos-corporate :is(button,summary):focus-visible {outline:var(--ds-focus-width) solid var(--ds-color-focus);outline-offset:var(--ds-focus-offset);}
+@media(max-width:767px){.planos-corporate .planos-status{padding:16px}.planos-corporate .planos-visao{gap:10px}.planos-corporate .planos-visao > .ui-icon{padding:8px}.planos-corporate .planos-cartao{gap:12px}.planos-corporate .planos-preco{font-size:1.875rem}.planos-corporate .planos-preco-indisponivel{font-size:1.125rem}}

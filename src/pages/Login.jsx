@@ -1,3 +1,4 @@
+import '../styles/entrada-corporate.css';
 
 import SenhaInput from '../components/SenhaInput';
 import { useState } from "react";
@@ -25,7 +26,7 @@ export default function Login() {
   }
 
   return (
-    <div className="login-page">
+    <div className="login-page entrada-corporate">
       <div className="login-card">
         <img className="login-marca-app" src="/marca-ta-no-ponto.png" alt="Tá no Ponto"/><h1>Entrar no Tá no Ponto</h1>
         <p className="login-subtitle">Painel Administrativo</p>
@@ -56,7 +57,7 @@ export default function Login() {
             />
           </div>
 
-          {erro && <p className="login-erro">{erro}</p>}
+          {erro && <p className="login-erro" role="alert">{erro}</p>}
           <p className="login-subtitle">Ao entrar, o celular poderá pedir permissão para os avisos do app.</p>
 
           <button type="submit" disabled={loading} className="btn-entrar">

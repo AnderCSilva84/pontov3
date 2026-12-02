@@ -1,3 +1,4 @@
+import '../styles/entrada-corporate.css';
 import modulos from '../../functions/permissoes-modulos.cjs';
 import { cadastroPontoSelecionado } from '../utils/cadastroPonto';
 import { jornadaNaData, cargaNaData } from '../../functions/jornada.mjs';
@@ -636,7 +637,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
 
   if (!user) {
     return (
-      <div className="page-bg page-ponto ponto-corporate">
+      <div className="page-bg page-ponto ponto-corporate entrada-corporate">
         <main className="page-shell">
           <header className="ponto-header page-header">
             <div className="page-title-row">

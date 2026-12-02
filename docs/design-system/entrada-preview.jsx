@@ -1,0 +1,21 @@
+import {useState} from 'react';
+import {createRoot} from 'react-dom/client';
+import Planos from '../../src/pages/Planos';
+import Ponto from '../../src/pages/Ponto';
+import Admin from '../../src/pages/Admin';
+import Login from '../../src/pages/Login';
+import CadastroGrupo from '../../src/pages/CadastroGrupo';
+import RecuperarSenha from '../../src/pages/RecuperarSenha';
+import {SessaoContext} from '../../src/components/ui/SessaoContext';
+import {AvisosNovosContext} from '../../src/context/AvisosNovosContext';
+import '../../src/styles/index.css';
+import '../../src/styles/tokens.css';
+import '../../src/styles/redesign.css';
+import '../../src/styles/forms.css';
+import '../../src/styles/refino.css';
+import '../../src/styles/acabamento.css';
+import '../../src/styles/App.css';
+const user={uid:'fixture-local',grupoId:'fixture-local',nome:'Alex Exemplo',role:'admin'};
+const telas={planos:Planos,ponto:Ponto,admin:Admin,login:Login,cadastro:CadastroGrupo,recuperar:RecuperarSenha};
+export function Preview(){const [tela,setTela]=useState(new URLSearchParams(location.search).get('tela')||'planos'),[destino,setDestino]=useState('');const Tela=telas[tela]||Planos;const navegar=path=>{const id=({'/ponto':'ponto','/admin':'admin','/cadastro':'cadastro','/recuperar-senha':'recuperar'})[path];if(id)setTela(id);else setDestino(path);};return <SessaoContext.Provider value={tela==='planos'?user:null}><AvisosNovosContext.Provider value={{novos:0}}><aside style={{padding:8,background:'#eaf0ff',textAlign:'center'}}>PRÉVIA FICTÍCIA · autenticação e pagamentos reais bloqueados · use somente dados fictícios · {destino&&`Destino: ${destino}`} <label>Tela <select value={tela} onChange={e=>setTela(e.target.value)}>{Object.keys(telas).map(id=><option key={id}>{id}</option>)}</select></label><div><a href={'?tela='+tela}>Normal</a> · <a href={'?tela='+tela+'&estado=erro'}>Erro</a> · <a href={'?tela='+tela+'&estado=carregando'}>Carregando</a> · <a href="?tela=recuperar&estado=sucesso">Recuperação simulada</a> · <a href="?tela=cadastro&estado=retomar">Retomar cadastro</a> · <a href="?tela=planos&android=1">Android fictício</a> · <a href="?tela=planos&android=1&estado=sem-oferta">Sem oferta</a> · <a href="?tela=planos&android=1&estado=qa">QA fictício</a></div></aside><Tela key={tela} user={tela==='planos'?user:null} onNavigate={navegar} rotaAtual={tela==='ponto'?'/ponto':'/admin'}/></AvisosNovosContext.Provider></SessaoContext.Provider>;}
+createRoot(document.getElementById('root')).render(<Preview/>);

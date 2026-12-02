@@ -1,3 +1,4 @@
+import '../styles/entrada-corporate.css';
 import SenhaInput from '../components/SenhaInput';
 import { useEffect, useState } from 'react';
 import { cadastrarTitular, observarCadastroTitular } from '../services/auth';
@@ -20,7 +21,7 @@ export default function CadastroGrupo({ user, onNavigate }) {
     }
     finally { setOcupado(false); }
   }
-  return <div className="page-bg"><main className="page-shell"><PageHeader title="Seu grupo no Tá no Ponto" subtitle="Cada pessoa tem seu próprio login. Os dados ficam no seu grupo." back={() => onNavigate(user ? '/admin' : '/ponto')} /><section className="card">{user ? <><p>Você já possui acesso a um grupo. Seus dados e acessos atuais foram preservados.</p><button className="btn btn-primary" onClick={() => onNavigate('/admin')}>Acessar meu grupo</button></> : <form key={cadastro.rascunho?.uid||'nova'} className="compras-form" onSubmit={salvar}>
+  return <div className="page-bg entrada-corporate"><main className="page-shell"><PageHeader title="Seu grupo no Tá no Ponto" subtitle="Cada pessoa tem seu próprio login. Os dados ficam no seu grupo." back={() => onNavigate(user ? '/admin' : '/ponto')} /><section className="card">{user ? <><p>Você já possui acesso a um grupo. Seus dados e acessos atuais foram preservados.</p><button className="btn btn-primary" onClick={() => onNavigate('/admin')}>Acessar meu grupo</button></> : <form key={cadastro.rascunho?.uid||'nova'} className="compras-form" onSubmit={salvar}>
     {cadastro.autenticada && <p role="status">Sua conta já está conectada. Conclua a criação do grupo sem cadastrar outro login.</p>}
     <label className="field"><span>Seu nome</span><input name="nome" required maxLength={120} autoComplete="name" defaultValue={cadastro.rascunho?.nome||''} /></label><label className="field"><span>Nome do grupo</span><input name="nomeGrupo" required maxLength={80} placeholder="Ex.: Casa da família" defaultValue={cadastro.rascunho?.nomeGrupo||''} /></label>
     {!cadastro.autenticada && <><label className="field"><span>Email</span><input type="email" name="email" required autoComplete="email" /></label><label className="field"><span>Senha</span><SenhaInput name="senha" required minLength={8} maxLength={128} autoComplete="new-password" /></label><label className="field"><span>Confirme a senha</span><SenhaInput name="confirmacaoSenha" required minLength={8} maxLength={128} autoComplete="new-password" /></label></>}

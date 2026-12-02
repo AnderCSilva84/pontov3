@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
-import { PageHeader } from '../components/ui';
+import { PageHeader, Icon, LoadingState } from '../components/ui';
 import { consultarAssinatura } from '../services/assinaturas';
 import PlanosCatalogo from '../components/PlanosCatalogo';
 import { abrirSessaoPlayBilling, playBillingDisponivel } from '../services/playBilling';
 import '../styles/planos.css';
+import '../styles/planos-corporate.css';
 import HomologacaoPlay from '../components/HomologacaoPlay';
 
 export default function Planos({ user, onNavigate }) {
@@ -28,9 +29,9 @@ export default function Planos({ user, onNavigate }) {
     return () => { atual = false; };
   }, [user?.uid, user?.grupoId, tentativa, user]);
   const dados = consulta.dados;
-  return <div className="page-bg"><main className="page-shell planos-shell">
+  return <div className="page-bg planos-corporate"><main className="page-shell planos-shell">
     <PageHeader title="Planos" back={() => onNavigate('/conta')} />
-    <section className="planos-introducao planos-status"><p className="planos-aviso" role="status">Contratação em breve · nenhuma cobrança ativa nesta tela.</p>{consulta.estado==="carregando"&&<p role="status">Consultando plano…</p>}{consulta.estado==="erro"&&<button className="btn btn-secondary" onClick={()=>{setConsulta({estado:"carregando"});setTentativa(v=>v+1);}}>Tentar novamente</button>}{dados?.modo==="ativo"&&<p>Seu plano: <strong>{dados.assinatura.direitos.nome}</strong>{dados.assinatura.validoAte&&<> · até {new Date(dados.assinatura.validoAte).toLocaleDateString("pt-BR",{timeZone:"America/Fortaleza"})}</>}</p>}</section>
+    <section className="planos-introducao planos-status"><div className="planos-visao"><Icon name="chart"/><div><span className="planos-eyebrow">Planos para seu grupo</span><h2>Compare e escolha com clareza</h2><p>Benefícios, capacidade e limites de cada plano em um só lugar.</p></div></div><p className="planos-aviso" role="status">Contratação em breve · nenhuma cobrança ativa nesta tela.</p>{consulta.estado==="carregando"&&<LoadingState>Consultando plano…</LoadingState>}{consulta.estado==="erro"&&<button className="btn btn-secondary" onClick={()=>{setConsulta({estado:"carregando"});setTentativa(v=>v+1);}}>Tentar novamente</button>}{dados?.modo==="ativo"&&<p>Seu plano: <strong>{dados.assinatura.direitos.nome}</strong>{dados.assinatura.validoAte&&<> · até {new Date(dados.assinatura.validoAte).toLocaleDateString("pt-BR",{timeZone:"America/Fortaleza"})}</>}</p>}</section>
     <PlanosCatalogo android={android} loja={loja} planoAtual={dados?.modo === 'ativo' ? dados.assinatura?.plano : null} />
     {android && loja && dados?.homologacaoPlayDisponivel && <HomologacaoPlay key={`${user.uid}:${user.grupoId}`} user={user} inicioDisponivel={dados.inicioCompraPlayDisponivel} />}
     {dados?.homologacaoPlayDisponivel && <button className="btn btn-secondary" onClick={() => { setConsulta({estado:'carregando'});setTentativa(v=>v+1); }}>Atualizar consulta do plano</button>}

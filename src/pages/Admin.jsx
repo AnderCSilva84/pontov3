@@ -1,3 +1,4 @@
+import '../styles/entrada-corporate.css';
 import { jornadasParaExibicao, removerProgramacaoFutura } from '../utils/programacaoJornada';
 import { avisarAcao } from '../utils/feedbackAcao';
 import IdentidadeFuncionario from '../components/IdentidadeFuncionario';
@@ -1360,7 +1361,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
 
   if (!user) {
     return (
-      <div className="page-bg admin-bg">
+      <div className="page-bg admin-bg entrada-corporate">
         <main className="page-shell admin-shell">
           <header className="admin-header">
             <h1>Escritório</h1>
