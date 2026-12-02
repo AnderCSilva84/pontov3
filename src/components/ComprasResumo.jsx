@@ -1,0 +1,8 @@
+import {Icon} from './ui';
+import {resumirItensCompra} from './comprasIndicadores';
+function Indicadores({label,values}){return <dl className="compras-indicadores" aria-label={label}>{values.map(([icon,title,value,tone])=><div className={`compras-indicador compras-indicador-${tone}`} key={title}><dt><Icon name={icon}/><span>{title}</span></dt><dd>{value}</dd></div>)}</dl>;}
+export function ComprasResumo({itens}){
+ const r=resumirItensCompra(itens);
+ return <section className="compras-resumo" aria-label="Itens carregados da lista"><Indicadores label="Situação dos itens carregados" values={[["cart","Itens na lista",r.total,"total"],["clock","Pendentes",r.pendentes,"pendentes"],["check","Comprados",r.comprados,"comprados"]]}/><div className="compras-progresso-painel"><div><strong>Itens marcados como comprados</strong><span>{r.percent}%</span></div><div className="compras-progresso-track" role="progressbar" aria-label="Itens marcados como comprados" aria-valuemin={0} aria-valuemax={100} aria-valuenow={r.percent} aria-valuetext={`${r.comprados} de ${r.total} itens marcados como comprados; ${r.semPreco} aguardando preço ou nota`}><span style={{width:`${r.percent}%`}}/></div><p>{r.semPreco} aguardando preço ou nota · {r.naoComprados} não comprado(s). O progresso não equivale à finalização da compra.</p></div></section>;
+}
+export function ComprasListasResumo({listas}){return <Indicadores label="Listas abertas carregadas" values={[["folder","Listas abertas",listas.length,"total"],["clock","Em preparação",listas.filter(l=>l.status==='rascunho').length,"pendentes"],["cart","Em compra",listas.filter(l=>l.status==='em_compra').length,"comprados"]]}/>;}
