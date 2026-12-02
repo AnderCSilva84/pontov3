@@ -8,7 +8,9 @@ import { PdfAcoes } from '../components/PdfAcoes';
 import LembreteNotificacao from '../components/LembreteNotificacao';
 
 import { collection } from '../services/dadosGrupo';
-import { PageHeader, Segmented, Icon } from '../components/ui';
+import { PageHeader, Segmented, Icon, Button, Badge, EmptyState, LoadingState, Feedback } from '../components/ui';
+import LembretesResumo from '../components/LembretesResumo';
+import '../styles/lembretes-corporate.css';
 import { acoesPendentesDoDia } from '../utils/lembretesSequencia';
 import { useEffect, useState, useRef } from 'react';
 import { onSnapshot } from 'firebase/firestore';
@@ -139,14 +141,16 @@ function LembretesCuidados({ user, onNavigate }) {
   const lista=filtroCuidado==='todos'?listaBase:atorAtual?listaBase.filter(l=>atorDoLembrete(l,cuidados).id===atorAtual.id):[];
   const [atual, seguinte] = acoesPendentesDoDia(lista, agora);
   const cuidadosPdf = [...new Map([...cuidados.map(c => [c.id, `${CUIDADOS[c.tipo]} · ${c.nome}`]), ...lista.filter(l => l.ativo).map(l => [l.cuidadoId || `${l.destinatarioCuidado}|${l.nomeCuidado}`, `${CUIDADOS[l.destinatarioCuidado] || 'Pessoa ou pet'}${l.nomeCuidado ? ` · ${l.nomeCuidado}` : ' · Nome não informado'}`])]).entries()];
-  return <PessoasInteracoesContext.Provider value={fotosPessoas}><div className="page-bg"><main className="page-shell lembretes-shell">
+  return <PessoasInteracoesContext.Provider value={fotosPessoas}><div className="page-bg lembretes-corporate"><main className="page-shell lembretes-shell">
     <PageHeader title="Lembretes" subtitle={'Cuidados do dia · ' + (user.nome || user.email)} />
     <LembreteNotificacao user={user} aoConcluir={()=>setAtualizacao(n=>n+1)} />
 
+    <div className="lembretes-toolbar"><div><span className="lembretes-eyebrow">Agenda de cuidados</span><h2>Organize cada cuidado</h2><p>Filtre por pessoa ou pet e acompanhe a próxima ação.</p></div>{admin && <Button onClick={() => setEdicao({})}><Icon name="plus"/> Novo lembrete</Button>}</div>
     <Segmented label="Filtrar cuidados" value={filtroCuidado} onChange={v=>{setFiltroCuidado(v);setAtorSelecionado('');setEdicao(null);}} options={[["todos","Todos"],["pessoas","Pessoas"],["pets","Pets"]]} />
 
     {filtroCuidado!=='todos'&&<section className="card cuidados-atores" aria-label={filtroCuidado==='pets'?'Pets cadastrados':'Pessoas cadastradas'}><h2>{filtroCuidado==='pets'?'Pets':'Pessoas'}</h2><div className="cuidados-atores-lista">{atores.map(a=><button type="button" className="cuidados-ator" key={a.id} aria-pressed={atorAtual?.id===a.id} onClick={()=>{setAtorSelecionado(a.id);setEdicao(null);}}><Icon name={a.grupo==='pets'?'paw':'users'}/><span><strong>{a.nome}</strong><small>{a.quantidade} {a.quantidade===1?'cuidado':'cuidados'}</small></span><Icon name="chevron"/></button>)}</div>{!atores.length&&<p>Nenhum cadastro disponível nesta categoria.</p>}{!atorAtual&&atores.length>0&&<p>Selecione um nome para consultar os cuidados.</p>}{atorAtual&&<p role="status">Cuidados de <strong>{atorAtual.nome}</strong></p>}</section>}
-    {(erro || erroConsulta) && <p role="alert" className="mensagem erro">{erro || erroConsulta}</p>}{aviso && <p role="status" className="mensagem">{aviso}</p>}
+    {(erro || erroConsulta) && <Feedback tone="danger">{erro || erroConsulta}</Feedback>}{aviso && <Feedback tone="success">{aviso}</Feedback>}
+    {!carregando && !erroConsulta && <LembretesResumo lembretes={lista}/>}
     <details className="card"><summary>Responsáveis e configurações</summary><label className="field"><span>Conta conectada</span><select value={user.uid} disabled><option value={user.uid}>{user.nome || user.email}</option></select></label>
     <section><label className="field"><span>Pessoa ou pet</span><select value={cuidadoAtual} onChange={e => { setCuidadoSelecionado(e.target.value); setEdicao(null); setLembretes([]); setCarregando(true); }}><option value="todos">Todos os cuidados autorizados</option><option value="anteriores">Lembretes anteriores por usuário</option>{cuidados.map(c => <option key={c.id} value={c.id}>{c.nome} · {CUIDADOS[c.tipo]}</option>)}</select></label>{cadastroAtual && <p className="text-muted">Avisos para: {cadastroAtual.destinatarios === 'todos' ? 'Todos os usuários habilitados' : cadastroAtual.usuarioNome}</p>}{admin && <div className="lembrete-acoes"><button className="btn btn-secondary" onClick={() => setEdicaoCuidado({})}>+ Cadastrar pessoa ou pet</button>{cadastroAtual && <><button className="btn btn-secondary" onClick={() => setEdicaoCuidado(cadastroAtual)}>Editar cadastro e responsável</button><button className="btn btn-success" onClick={() => setEdicao({})}>+ Novo lembrete</button></>}</div>}</section>
     {admin && edicaoCuidado && <FormCuidado key={edicaoCuidado.id || 'novo'} cuidado={edicaoCuidado} pessoas={pessoas} ocupado={ocupado} cancelar={() => setEdicaoCuidado(null)} salvar={dados => executar('salvarCuidado', dados, 'Cadastro salvo.')} />}
@@ -154,22 +158,22 @@ function LembretesCuidados({ user, onNavigate }) {
     <div className="lembrete-acoes"><button className="btn btn-secondary" disabled={testandoAviso} onClick={async () => { setTestandoAviso(true); setErro(''); setAviso(''); try { await registrarPush(user.uid); await testarPush(); setAviso('Aviso de teste enviado para este celular.'); } catch (e) { setErro(e.message); } finally { setTestandoAviso(false); } }}>{testandoAviso ? 'Testando…' : 'Testar aviso neste celular'}</button></div>
     </details>
     {admin && edicao && <FormLembrete key={edicao.id || `novo-${alvo}`} lembrete={edicao.id ? edicao : null} cuidados={cuidados} pessoas={pessoas} cuidadoInicial={cadastroAtual?.id} ocupado={ocupado} cancelar={() => setEdicao(null)} salvar={dados => executar('salvar', { ...dados, ...(edicao.id ? { id: edicao.id, versao: edicao.versao } : {}) }, 'Lembrete salvo.')} />}
-    {(alvo || cadastroAtual) && carregando && <p role="status">Carregando lembretes…</p>}
-    {(alvo || cadastroAtual) && !carregando && !lista.length && (filtroCuidado==='todos'||atorAtual) && <p className="card">Nenhum lembrete encontrado neste filtro.</p>}
-    {!carregando && !erroConsulta && lista.length > 0 && <section aria-label="Ação do dia" aria-live="polite">
+    {(alvo || cadastroAtual) && carregando && <LoadingState>Carregando lembretes…</LoadingState>}
+    {(alvo || cadastroAtual) && !carregando && !lista.length && (filtroCuidado==='todos'||atorAtual) && <EmptyState title="Nenhum lembrete neste filtro">Escolha outro filtro para consultar os cuidados disponíveis.</EmptyState>}
+    {!carregando && !erroConsulta && lista.length > 0 && <section className="lembretes-acao-dia" aria-label="Ação do dia" aria-live="polite">
       {atual ? <article className="card lembrete-card lembrete-atual" key={atual.id + atual.lembrete.id}>
-        <header><span aria-hidden="true">{<Icon name="bell" />}</span><div><small>{atual.liberada ? 'Ação pendente' : 'Próxima ação de hoje'}</small><h2>{atual.hora} · {atual.lembrete.tipo === 'remedio' ? atual.lembrete.medicamento : atual.lembrete.titulo}</h2></div></header>
+        <header><span aria-hidden="true">{<Icon name="bell" />}</span><div><small>{atual.liberada ? 'Ação pendente' : 'Próxima ação de hoje'}</small><span className="lembretes-horario"><Icon name="clock"/>{atual.hora}</span><h2>{atual.lembrete.tipo === 'remedio' ? atual.lembrete.medicamento : atual.lembrete.titulo}</h2></div></header>
         <p><strong>{atual.lembrete.nomeCuidado || CUIDADOS[atual.lembrete.destinatarioCuidado] || 'Cuidado'}</strong></p>
         {atual.lembrete.tipo === 'remedio' && <div className="lembrete-remedio"><p><b>Posologia:</b> {atual.lembrete.posologia}</p></div>}
         <p className="text-muted">{atual.lembrete.responsavelDescricao} · <PessoaInteracao uid={atual.lembrete.criadaPor} nome={atual.lembrete.criadaPorNome} rotulo="Criado por"/>{atual.lembrete.criadaEmMs ? ` · ${dataExibicao(new Date(atual.lembrete.criadaEmMs))}` : ''}</p>
         {atual.lembrete.observacao && <p>{atual.lembrete.observacao}</p>}
         <button className="btn btn-success" disabled={ocupado || !atual.liberada} onClick={() => executar('concluir', { id: atual.lembrete.id, ocorrenciaId: atual.id }, 'Cuidado concluído.')}>{ocupado ? 'Confirmando…' : atual.liberada ? `Concluir como ${user.nome || user.email}` : `Disponível às ${atual.hora}`}</button>
         <p className="text-muted lembrete-seguinte">{seguinte ? `Depois: ${seguinte.hora} · ${seguinte.lembrete.tipo === 'remedio' ? seguinte.lembrete.medicamento : seguinte.lembrete.titulo}` : 'Nenhuma outra ação prevista para hoje.'}</p>
-      </article> : <p className="card lembrete-concluido">Nenhuma ação pendente para hoje.</p>}
+      </article> : <Feedback tone="success">Nenhuma ação pendente para hoje.</Feedback>}
     </section>}
     <ConclusoesCuidados lembretes={lista}/>
-    {admin && lista.length > 0 && <details className="card"><summary>Gerenciar lembretes cadastrados ({lista.length})</summary>{lista.map(l => <article className="lembrete-card lembrete-gerenciar" key={l.id}><h2>{l.nomeCuidado ? l.nomeCuidado + ' · ' : ''}{l.titulo}</h2><p className="text-muted">{l.responsavelDescricao} · <PessoaInteracao uid={l.criadaPor} nome={l.criadaPorNome} rotulo="Criado por"/>{l.criadaEmMs ? ` · ${dataExibicao(new Date(l.criadaEmMs))}` : ''}</p><p>{(l.horarios || [l.horario]).join(' · ')} · {l.ativo ? 'Ativo' : 'Pausado'}</p><div className="lembrete-acoes"><button className="btn btn-secondary" disabled={ocupado} onClick={() => setEdicao(l)}>Editar</button><button className="btn btn-secondary" disabled={ocupado} onClick={() => executar('pausar', { id: l.id, versao: l.versao, ativo: !l.ativo }, l.ativo ? 'Lembrete pausado.' : 'Lembrete reativado.')}>{l.ativo ? 'Pausar' : 'Reativar'}</button><button className="compras-link" disabled={ocupado} onClick={() => { if (window.confirm(`Excluir o lembrete “${l.titulo}”?`)) executar('excluir', { id: l.id, versao: l.versao }, 'Lembrete excluído.'); }}>Excluir</button></div></article>)}</details>}
-    {admin && <button className="btn btn-primary" onClick={() => setEdicao({})}>+ Novo lembrete</button>}
+    {admin && lista.length > 0 && <details className="card"><summary>Gerenciar lembretes cadastrados ({lista.length})</summary><div className="lembretes-cadastros-grade">{lista.map(l => <article className={`lembrete-card lembrete-gerenciar ${l.ativo ? "ativo" : "pausado"}`} key={l.id}><h2>{l.nomeCuidado ? l.nomeCuidado + ' · ' : ''}{l.titulo}</h2><p className="text-muted">{l.responsavelDescricao} · <PessoaInteracao uid={l.criadaPor} nome={l.criadaPorNome} rotulo="Criado por"/>{l.criadaEmMs ? ` · ${dataExibicao(new Date(l.criadaEmMs))}` : ''}</p><div className="lembretes-cadastro-estado"><span><Icon name="clock"/>{(l.horarios || [l.horario]).join(' · ')}</span><Badge tone={l.ativo ? 'success' : 'neutral'}>{l.ativo ? 'Ativo' : 'Pausado'}</Badge></div><div className="lembrete-acoes"><button className="btn btn-secondary" disabled={ocupado} onClick={() => setEdicao(l)}>Editar</button><button className="btn btn-secondary" disabled={ocupado} onClick={() => executar('pausar', { id: l.id, versao: l.versao, ativo: !l.ativo }, l.ativo ? 'Lembrete pausado.' : 'Lembrete reativado.')}>{l.ativo ? 'Pausar' : 'Reativar'}</button><button className="compras-link" disabled={ocupado} onClick={() => { if (window.confirm(`Excluir o lembrete “${l.titulo}”?`)) executar('excluir', { id: l.id, versao: l.versao }, 'Lembrete excluído.'); }}>Excluir</button></div></article>)}</div></details>}
+
     {(alvo || cuidados.length > 0) && <details className="card"><summary>Escala de remédios e cuidados · PDF</summary><label className="field"><span>Pessoa ou pet no PDF</span><select value={cuidadoPdf} onChange={e => { setCuidadoPdf(e.target.value); setArquivo(null); }}><option value="todos">Todos, separados por pessoa ou pet</option>{cuidadosPdf.map(([id, nome]) => <option key={id} value={id}>{nome}</option>)}</select></label><button className="btn btn-secondary" disabled={gerandoPdf} onClick={gerarRelatorio}>{gerandoPdf ? 'Gerando PDF…' : 'Gerar PDF da escala'}</button>{arquivo && <div className="lembrete-acoes"><PdfAcoes arquivo={arquivo.file} url={arquivo.url} nome={arquivo.nomeArquivo} onErro={setErro} /><button className="btn btn-success" onClick={async () => { try { if (!await compartilharPdfNativo(arquivo.file)) setErro('Baixe o PDF e anexe ao WhatsApp.'); } catch (e) { if (e.name !== 'AbortError') setErro(e.message); } }}>Compartilhar PDF</button></div>}</details>}
   </main><BottomNav user={user} activePath="/lembretes" onNavigate={onNavigate} /></div></PessoasInteracoesContext.Provider>;
 }
@@ -177,6 +181,6 @@ function LembretesCuidados({ user, onNavigate }) {
 
 
 export default function Lembretes({user,onNavigate}) {
-  if(user.role === 'funcionario' && user.babaCuidadora !== true) return <div className="page-bg"><main className="page-shell"><PageHeader title="Lembretes" subtitle="Seus avisos" /><p>Consulte o cardápio em Tarefas.</p></main><BottomNav user={user} activePath="/lembretes" onNavigate={onNavigate} /></div>;
+  if(user.role === 'funcionario' && user.babaCuidadora !== true) return <div className="page-bg lembretes-corporate"><main className="page-shell"><PageHeader title="Lembretes" subtitle="Seus avisos" /><p>Consulte o cardápio em Tarefas.</p></main><BottomNav user={user} activePath="/lembretes" onNavigate={onNavigate} /></div>;
   return <LembretesCuidados user={user} onNavigate={onNavigate} />;
 }
