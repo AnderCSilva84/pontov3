@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-02",
+  "node": "v22.22.0",
+  "method": "SSR local, dados fictícios; 2 aquecimentos e 5 amostras por cenário, opções do autocomplete fechadas; sem rede. Não mede rerender/digitação/DOM/INP. Sem linha temporal inicial equivalente: não prova regressão DS2.",
+  "resultados": [
+    {
+      "componente": "ProdutoAutocomplete",
+      "size": 100,
+      "samplesMs": [
+        2.7942000000002736,
+        2.427400000000034,
+        3.1428000000000793,
+        2.728099999999813,
+        3.844000000000051
+      ],
+      "medianMs": 2.7942000000002736,
+      "maxMs": 3.844000000000051,
+      "htmlBytes": 460
+    },
+    {
+      "componente": "ListaHistorico",
+      "size": 100,
+      "samplesMs": [
+        1.5886999999997897,
+        0.5774000000001251,
+        0.6911000000000058,
+        0.37989999999990687,
+        0.3591999999998734
+      ],
+      "medianMs": 0.5774000000001251,
+      "maxMs": 1.5886999999997897,
+      "htmlBytes": 394
+    },
+    {
+      "componente": "ProdutoAutocomplete",
+      "size": 1000,
+      "samplesMs": [
+        39.316699999999855,
+        34.30970000000025,
+        25.81690000000026,
+        21.907600000000002,
+        23.709200000000237
+      ],
+      "medianMs": 25.81690000000026,
+      "maxMs": 39.316699999999855,
+      "htmlBytes": 460
+    },
+    {
+      "componente": "ListaHistorico",
+      "size": 1000,
+      "samplesMs": [
+        0.2909999999997126,
+        0.240099999999984,
+        0.22229999999990468,
+        0.21630000000004657,
+        0.32320000000026994
+      ],
+      "medianMs": 0.240099999999984,
+      "maxMs": 0.32320000000026994,
+      "htmlBytes": 395
+    },
+    {
+      "componente": "ProdutoAutocomplete",
+      "size": 5000,
+      "samplesMs": [
+        131.55999999999995,
+        116.52030000000013,
+        113.8739999999998,
+        104.4676000000004,
+        115.58629999999994
+      ],
+      "medianMs": 115.58629999999994,
+      "maxMs": 131.55999999999995,
+      "htmlBytes": 460
+    },
+    {
+      "componente": "ListaHistorico",
+      "size": 5000,
+      "samplesMs": [
+        0.19440000000031432,
+        0.2660000000000764,
+        0.37210000000004584,
+        0.33819999999968786,
+        0.21250000000009095
+      ],
+      "medianMs": 0.2660000000000764,
+      "maxMs": 0.37210000000004584,
+      "htmlBytes": 395
+    }
+  ]
+}
