@@ -55,9 +55,12 @@ androidComponents {
         variant.applicationId.set('br.dev.acstech.ap1303')
         variant.outputs.each { output ->
             output.versionName.set('1.0.0')
-            // Candidato local: a configuração registra o código conferido no Console.
-            def releaseConfig = new groovy.json.JsonSlurper().parse(rootProject.file('release.local.json'))
-            output.versionCode.set(releaseConfig.versionCode as Integer)
+            // Leitura adiada: debug não consome metadados das variantes finais.
+            // Release/playQa continuam exigindo o arquivo e as validações abaixo.
+            output.versionCode.set(providers.provider {
+                def releaseConfig = new groovy.json.JsonSlurper().parse(rootProject.file('release.local.json'))
+                releaseConfig.versionCode as Integer
+            })
         }
     }
 }
