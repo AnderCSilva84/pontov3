@@ -1,0 +1,886 @@
+{
+  "date": "2026-12-02",
+  "method": "Associação dos 70 SKIP do TAP da rodada1 a nomes literais/guards AST. Nenhum teste executado. Categoria distingue gate; dependências adicionais constam no corpo e devem ser verificadas antes de habilitar.",
+  "counts": {
+    "firestore-auth-demo": 21,
+    "firestore-demo": 39,
+    "http-emulado-explicito": 9,
+    "build-local": 1
+  },
+  "skipped": [
+    {
+      "number": 1,
+      "name": "vales parcelados: autorização, idempotência, fechamento, cancelamento e concorrência",
+      "file": "tests/adiantamentos-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 13,
+      "name": "alimentação: destinos do grupo, edição atômica, notificações por refeição, replay e arquivo",
+      "file": "tests/alimentacao-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 30,
+      "name": "envio emulado filtra cuidados sem regravar tokens ou afetar o grupo vizinho",
+      "file": "tests/android-sem-cuidados.test.cjs",
+      "line": 27,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 37,
+      "name": "compartilhamento: acesso transacional, expiração, regras, ponto e preservação de identidade",
+      "file": "tests/assinaturas-compartilhamento-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "FIREBASE_AUTH_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 38,
+      "name": "consultas de preços respeitam compartilhamento e preservam transição",
+      "file": "tests/assinaturas-consultas-precos-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 39,
+      "name": "assinaturas: recibos protegidos, grupo resolvido pelo vínculo e transição sem writes",
+      "file": "tests/assinaturas-emulador.test.cjs",
+      "line": 4,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "FIREBASE_AUTH_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 40,
+      "name": "entrega Play de teste e inventário de migração",
+      "file": "tests/assinaturas-entrega-migracao-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 41,
+      "name": "Escritório: plano, perfil, regras e preservação do histórico",
+      "file": "tests/assinaturas-escritorio-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "FIREBASE_AUTH_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 42,
+      "name": "cotas de listas: todas as modalidades, concorrência, histórico e migração",
+      "file": "tests/assinaturas-listas-emulador.test.cjs",
+      "line": 4,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 43,
+      "name": "assinaturas: cadastro de membros aplica direitos e cota na transação",
+      "file": "tests/assinaturas-membros-emulador.test.cjs",
+      "line": 4,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "FIREBASE_AUTH_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 63,
+      "name": "permissão fiscal: Ouro/Diamante, expiração, revalidação e histórico",
+      "file": "tests/assinaturas-qr-emulador.test.cjs",
+      "line": 4,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 64,
+      "name": "cotas de tarefas e lembretes: fronteiras compartilhadas e bloqueio de escrita direta",
+      "file": "tests/assinaturas-tarefas-lembretes-emulador.test.cjs",
+      "line": 4,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "FIREBASE_AUTH_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 74,
+      "name": "cadastro demo pela rede: Auth → callable real; retoma resposta perdida sem novo login/grupo",
+      "file": "tests/cadastro-callable-emulador.test.js",
+      "line": 8,
+      "guard": "process.env.AP1303_TEST_CALLABLE!=='1'",
+      "env": [
+        "AP1303_TEST_CALLABLE"
+      ],
+      "category": "http-emulado-explicito"
+    },
+    {
+      "number": 75,
+      "name": "Auth inacessível retorna auth/network-request-failed antes de chamar criarGrupo",
+      "file": "tests/cadastro-callable-emulador.test.js",
+      "line": 37,
+      "guard": "process.env.AP1303_TEST_CALLABLE!=='1'",
+      "env": [
+        "AP1303_TEST_CALLABLE"
+      ],
+      "category": "http-emulado-explicito"
+    },
+    {
+      "number": 87,
+      "name": "catálogo contextual: cinco tipos, múltiplos vínculos, legado, importação, alias e mesclagem",
+      "file": "tests/catalogo-contexto-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 88,
+      "name": "catálogo: exclusão autorizada preserva preços, listas e associações",
+      "file": "tests/catalogo-exclusao-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 89,
+      "name": "catálogo legado: prova histórica, paginação, categorias, mescla e somente leitura",
+      "file": "tests/catalogo-legado-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 90,
+      "name": "pente fino: leitura paginada admin, mescla sem compras, prova e desfazer",
+      "file": "tests/catalogo-parecidos-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 98,
+      "name": "central: contribuição privada opcional, publicação mínima, deduplicação, retirada e lotes",
+      "file": "tests/central-precos-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 105,
+      "name": "comparação consulta listas completas somente no grupo e mantém relatório antigo",
+      "file": "tests/comparacao-compras-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 120,
+      "name": "associações: quatro preços, reversão, correção isolada, concorrência e grupos",
+      "file": "tests/compras-associacoes-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 135,
+      "name": "montagem colaborativa: todos adicionam na preparação com autoria protegida",
+      "file": "tests/compras-emulador.test.cjs",
+      "line": 6,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "NO_BOLSO_PILOT_UID",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 136,
+      "name": "compras: integração real com Firestore, autenticação e regras no emulador",
+      "file": "tests/compras-emulador.test.cjs",
+      "line": 33,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "NO_BOLSO_PILOT_UID",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 137,
+      "name": "estimativa autenticada consulta preços reais do emulador sem escrever em listas, histórico ou despesas",
+      "file": "tests/compras-estimativa-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 140,
+      "name": "Script11: classificação, fechamento, autorização e contratos supermercado",
+      "file": "tests/compras-farmacia-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 148,
+      "name": "categorias por grupo: padrão, permissão, concorrência, legado e fechamento desabilitado",
+      "file": "tests/compras-tipos-config-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 166,
+      "name": "conta pela rede demo: link de recuperação, reauth e solicitação recuperável",
+      "file": "tests/conta-callable.test.js",
+      "line": 8,
+      "guard": "process.env.AP1303_TEST_CALLABLE!=='1'",
+      "env": [
+        "AP1303_TEST_CALLABLE"
+      ],
+      "category": "http-emulado-explicito"
+    },
+    {
+      "number": 173,
+      "name": "conta: solicitações duráveis, próprias, idempotentes e sem cascata",
+      "file": "tests/conta-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 174,
+      "name": "Script09: exclusão efetiva, recuperação e isolamento nos emuladores",
+      "file": "tests/conta-exclusao-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "FIREBASE_AUTH_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 175,
+      "name": "Script09 HTTP: caminho web sem APK, Auth removido e regra nega acesso",
+      "file": "tests/conta-exclusao-http.test.js",
+      "line": 8,
+      "guard": "process.env.AP1303_TEST_EXCLUSAO_HTTP!=='1'",
+      "env": [
+        "AP1303_TEST_EXCLUSAO_HTTP"
+      ],
+      "category": "http-emulado-explicito"
+    },
+    {
+      "number": 177,
+      "name": "correspondência revisada: dados faltantes, prova, grupo, idempotência, aprendizado fiscal e desfazer",
+      "file": "tests/correspondencias-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 182,
+      "name": "20 associações incompatíveis são informadas juntas sem gravação parcial; correção aprende aliases",
+      "file": "tests/cupom-associacao-fluida-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 189,
+      "name": "importação monetária: zeros extras não mudam compra; valor significativo inválido não cria rascunho",
+      "file": "tests/cupom-monetario-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 190,
+      "name": "139 linhas com precisão fiscal: confirmação atômica com 139 produtos novos e retry sem duplicidade",
+      "file": "tests/cupom-monetario-emulador.test.cjs",
+      "line": 11,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 196,
+      "name": "unidade pendente não bloqueia leitura; servidor impede conversão e importa demais com total fiscal",
+      "file": "tests/cupom-unidades-pendentes-emulador.test.cjs",
+      "line": 4,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 219,
+      "name": "demo HTTP: isolamento, replay, perfis e ausência de registros reais",
+      "file": "tests/demonstracao-emulador.test.js",
+      "line": 16,
+      "guard": "process.env.AP1303_TEST_DEMO!=='1'",
+      "env": [
+        "AP1303_TEST_DEMO",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "http-emulado-explicito"
+    },
+    {
+      "number": 252,
+      "name": "folha: rascunho persistente, fechamento protegido e pagamento único",
+      "file": "tests/folha-emulador.test.cjs",
+      "line": 3,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 253,
+      "name": "folha automática: transporte pago, cálculo no servidor, fechamento e pagamentos especiais",
+      "file": "tests/folha-emulador.test.cjs",
+      "line": 63,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 254,
+      "name": "callables financeiros: transporte real, gravação de folha e recibo especial",
+      "file": "tests/folha-emulador.test.cjs",
+      "line": 93,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 261,
+      "name": "foto privada: própria edição, leitura autorizada, troca, remoção e isolamento",
+      "file": "tests/foto-perfil-emulador.test.cjs",
+      "line": 10,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 262,
+      "name": "avatares: fotos somente de participantes de registros autorizados",
+      "file": "tests/fotos-interacoes-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 264,
+      "name": "Free: login vinculado, cota, módulos e isolamento no servidor e nas Rules",
+      "file": "tests/free-login-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST||!process.env.FIREBASE_AUTH_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "FIREBASE_AUTH_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 270,
+      "name": "grupos: identidades independentes, dados isolados e permissões no cliente e servidor",
+      "file": "tests/grupos-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 271,
+      "name": "migração de grupo: inventário, manutenção, cópia e troca atômica preservam os dados e a ponte",
+      "file": "tests/grupos-migracao-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 286,
+      "name": "anexos privados: transações e acesso real no Firestore, storage em memória",
+      "file": "tests/lembretes-anexos-emulador.test.cjs",
+      "line": 11,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 287,
+      "name": "consulta: salvar, listar e editar por cliente antigo preserva compromisso sem alterar aviso",
+      "file": "tests/lembretes-compromisso-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 291,
+      "name": "pessoas e pets: atribuição, compartilhamento, supervisão e confirmação única",
+      "file": "tests/lembretes-cuidados-emulador.test.cjs",
+      "line": 3,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 292,
+      "name": "lembretes explícitos: global, dedicado, autoria e edição sem depender do filtro",
+      "file": "tests/lembretes-cuidados-emulador.test.cjs",
+      "line": 57,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 293,
+      "name": "lembretes: permissões, dose, agendamento e envio por destinatária",
+      "file": "tests/lembretes-emulador.test.cjs",
+      "line": 3,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 297,
+      "name": "feedback de conclusão: opcional, privado e idempotente",
+      "file": "tests/lembretes-feedback-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 298,
+      "name": "lembretes gerais: qualquer perfil ativo, autoria, isolamento, envio e conclusão idempotentes",
+      "file": "tests/lembretes-gerais-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 334,
+      "name": "ponte real no emulador: vínculo, isolamento por finalizador, expiração e revogação",
+      "file": "tests/no-bolso-bridge.test.cjs",
+      "line": 13,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 335,
+      "name": "consulta No Bolso por HTTP callable autentica e recusa comandos de escrita",
+      "file": "tests/no-bolso-consulta-callable.test.js",
+      "line": 9,
+      "guard": "process.env.AP1303_TEST_CALLABLE !== '1'",
+      "env": [
+        "AP1303_TEST_CALLABLE",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "http-emulado-explicito"
+    },
+    {
+      "number": 337,
+      "name": "consulta autenticada resolve grupo no servidor, não expõe finanças e não escreve",
+      "file": "tests/no-bolso-consulta.test.cjs",
+      "line": 9,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 369,
+      "name": "início QA Play: autorização e reserva transacional",
+      "file": "tests/play-inicio-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 370,
+      "name": "correção administrativa: transação, auditoria, replay, concorrência e isolamento",
+      "file": "tests/ponto-ajuste-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 391,
+      "name": "ponto v1: atomicidade, idempotência, pendências e contexto",
+      "file": "tests/ponto-operacoes-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 392,
+      "name": "publicação ponto: callable HTTP real, folha, replay, mapa e isolamento",
+      "file": "tests/ponto-publicacao-http.test.js",
+      "line": 4,
+      "guard": "process.env.AP1303_PUBLICACAO_HTTP!=='1'",
+      "env": [
+        "AP1303_PUBLICACAO_HTTP",
+        "GCLOUD_PROJECT",
+        "FIRESTORE_EMULATOR_HOST",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "http-emulado-explicito"
+    },
+    {
+      "number": 395,
+      "name": "Script10: revisão transacional e autorizações",
+      "file": "tests/ponto-revisao-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 396,
+      "name": "Script10 HTTP: callable autenticado, aprovação e regras protegidas",
+      "file": "tests/ponto-revisao-http.test.js",
+      "line": 8,
+      "guard": "process.env.AP1303_TEST_REVISAO_HTTP!=='1'",
+      "env": [
+        "AP1303_TEST_REVISAO_HTTP",
+        "FIRESTORE_EMULATOR_HOST",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "http-emulado-explicito"
+    },
+    {
+      "number": 401,
+      "name": "terminal Free: seleção, autoria, concorrência, continuidade e titularidade",
+      "file": "tests/ponto-titular-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST || !process.env.FIREBASE_AUTH_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "FIREBASE_AUTH_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 411,
+      "name": "pratos: autoria, programação, fotos, permissões e isolamento entre grupos",
+      "file": "tests/pratos-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 414,
+      "name": "suporte: dry-run, exclusão após Auth e preservação de terceiros",
+      "file": "tests/privacidade-administrativa-emulador.test.cjs",
+      "line": 5,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 419,
+      "name": "publicação: contrato de supermercado exclui farmácia sem alterar originais",
+      "file": "tests/publicacao-associacoes-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "AP1303_TEST_PACKAGE"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 420,
+      "name": "callables Android acessíveis por HTTP demo validam autenticação e grupo, sem transporte FCM",
+      "file": "tests/push-android-callable.test.js",
+      "line": 6,
+      "guard": "process.env.AP1303_TEST_CALLABLE!=='1'",
+      "env": [
+        "AP1303_TEST_CALLABLE",
+        "GCLOUD_PROJECT",
+        "FIRESTORE_EMULATOR_HOST"
+      ],
+      "category": "http-emulado-explicito"
+    },
+    {
+      "number": 421,
+      "name": "push Android: cadastro, propriedade, teste, ação idempotente e isolamento em Firestore demo",
+      "file": "tests/push-android-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 440,
+      "name": "build PWA: primeira abertura offline inclui App, Firebase e estilo do aplicativo",
+      "file": "tests/pwa-shell-build.test.cjs",
+      "line": 3,
+      "guard": "!fs.existsSync(pasta+'/app-shell-manifest.js')",
+      "env": [],
+      "category": "build-local"
+    },
+    {
+      "number": 467,
+      "name": "lote emulado: dry run, aprovacao, excecao, replay e idempotencia",
+      "file": "tests/retencao-coordenadas.test.cjs",
+      "line": 10,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT"
+      ],
+      "category": "firestore-demo"
+    },
+    {
+      "number": 515,
+      "name": "ponto somente pela funcionária e importação GF com compra sem preço",
+      "file": "tests/tres-frentes-emulador.test.cjs",
+      "line": 4,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST",
+        "GCLOUD_PROJECT",
+        "FIREBASE_CONFIG",
+        "FIREBASE_AUTH_EMULATOR_HOST"
+      ],
+      "category": "firestore-auth-demo"
+    },
+    {
+      "number": 521,
+      "name": "conclusão visual acompanha entradas manuais e notas nas cinco categorias sem status extra",
+      "file": "tests/visual-compras-emulador.test.cjs",
+      "line": 2,
+      "guard": "!process.env.FIRESTORE_EMULATOR_HOST",
+      "env": [
+        "FIRESTORE_EMULATOR_HOST"
+      ],
+      "category": "firestore-demo"
+    }
+  ]
+}

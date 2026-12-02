@@ -1,0 +1,1118 @@
+{
+  "date": "2026-12-02",
+  "method": "Mapa lexical de candidatos em src, não lista automática de alterações. Distinguir apresentação de parsing/ordenação/cálculo; arquivos de PDF em utils incluídos. Não altera dado ou contrato.",
+  "files": 49,
+  "matches": 138,
+  "candidates": [
+    {
+      "file": "src/components/Adiantamentos.jsx",
+      "line": 7,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "return <fieldset className=\"financeiro-descricao\"><legend>Desconto automático nas folhas</legend><p>O valor total é pago agora. Somente a parcela de cada competência será descontada do salário; não será lançado um novo pagamento por parcela.</p><div className=\"financeiro-form\"><label className=\"field\"><span>Quantidade de parcelas</span><input type=\"number\" min=\"1\" max=\"120\" step=\"1\" required value={pagamento.quantidadeParcelas} onChange={e=>onCha"
+    },
+    {
+      "file": "src/components/Adiantamentos.jsx",
+      "line": 18,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "return <article className=\"card\"><strong>{r.descricao} · {moeda(r.valor)}</strong><p>{r.tipoLabel} · {r.parcelamento.quantidade} parcelas · início {mes(r.parcelamento.primeiraCompetencia)} · a cada {r.parcelamento.intervaloMeses} mês(es).</p>{r.parcelamento.canceladoAPartir?<p>Parcelas canceladas a partir de {mes(r.parcelamento.canceladoAPartir)}. O pagamento original e descontos já fechados foram preservados.</p>:<details><summary>Cancelar parce"
+    },
+    {
+      "file": "src/components/AgendaTarefas.jsx",
+      "line": 1,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/components/AgendaTarefas.jsx",
+      "line": 34,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return <section className=\"agenda-dia\" aria-label=\"Agenda de tarefas\"><TarefasResumo total={itens.length} concluidas={concluidas}/><div className=\"tarefas-agenda-cabecalho\"><div><span className=\"tarefas-eyebrow\">Sua agenda</span><h2>{dataExibicao(selecionada, {weekday:'long',day:'numeric',month:'long'})}</h2></div></div><div className=\"tarefas-agenda-filtros\"><Segmented value={visao} onChange={v=>{setVisao(v);if(v==='hoje')setData(hoje);}} label="
+    },
+    {
+      "file": "src/components/AgendaTarefas.jsx",
+      "line": 35,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "<Input label=\"Data das tarefas\" type=\"date\" value={data} onChange={e=>{if(e.target.value)setData(e.target.value);}}/></div>"
+    },
+    {
+      "file": "src/components/AgendaTarefas.jsx",
+      "line": 37,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "{visao==='mes' && <section className=\"card\"><div className=\"section-header\"><button className=\"icon-button\" aria-label=\"Mês anterior\" onClick={()=>setData(dataIsoLocal(new Date(mes.getFullYear(),mes.getMonth()-1,1)))}>‹</button><h2>{mes.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}</h2><button className=\"icon-button\" aria-label=\"Próximo mês\" onClick={()=>setData(dataIsoLocal(new Date(mes.getFullYear(),mes.getMonth()+1,1)))}>›</button"
+    },
+    {
+      "file": "src/components/AnexosLembrete.jsx",
+      "line": 7,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import {dataHoraExibicao} from '../utils/datasExibicao';"
+    },
+    {
+      "file": "src/components/AnexosLembrete.jsx",
+      "line": 29,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "<ul className=\"anexos-lista\">{lista.map(a=><li key={a.id}><div className=\"anexo-identidade\"><span className=\"anexo-tipo\"><Icon name={a.tipo==='link'?'link':a.mime?.startsWith('image/')?'image':'file'}/></span><div className=\"anexo-dados\"><strong>{a.nome}</strong><small>{a.tipo==='link'?'Link HTTPS':`${a.mime==='application/pdf'?'PDF':'Imagem'} · ${bytesLegiveis(a.tamanhoBytes)}`} · <PessoaInteracao uid={a.criadaPor} nome={a.criadaPorNome} rotulo="
+    },
+    {
+      "file": "src/components/AvisoLinha.jsx",
+      "line": 4,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import {dataHoraExibicao} from '../utils/datasExibicao';"
+    },
+    {
+      "file": "src/components/AvisoLinha.jsx",
+      "line": 13,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "<p className=\"aviso-data\">{Number.isFinite(s.horarioMs)?dataHoraExibicao(new Date(s.horarioMs),{timeZone:'America/Fortaleza',dateStyle:'short',timeStyle:'short'}):'Sem horário pendente'}</p>"
+    },
+    {
+      "file": "src/components/AvisoLinha.jsx",
+      "line": 16,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "{s.estado==='concluido'&&l.proximoDisparoEmMs&&<p className=\"aviso-proximo\">Próximo aviso: {dataHoraExibicao(new Date(l.proximoDisparoEmMs),{timeZone:'America/Fortaleza',dateStyle:'short',timeStyle:'short'})}</p>}"
+    },
+    {
+      "file": "src/components/AvisoLinha.jsx",
+      "line": 17,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "{conclusao&&<section className=\"aviso-feedback\" aria-label=\"Feedback da conclusão\"><PessoaInteracao uid={conclusao.concluidaPor} nome={conclusao.concluidaPorNome||l.usuarioNome} rotulo=\"Concluído por\"/>{conclusao.concluidaEmMs&&<small>{dataHoraExibicao(new Date(conclusao.concluidaEmMs),{timeZone:'America/Fortaleza',dateStyle:'short',timeStyle:'short'})}</small>}{conclusao.feedback&&<p>{conclusao.feedback}</p>}</section>}"
+    },
+    {
+      "file": "src/components/CalculoPagamentoEspecial.jsx",
+      "line": 1,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/components/CalculoPagamentoEspecial.jsx",
+      "line": 3,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "const editar = (campo, valor) => onChange({ ...dados, [campo]: valor, ...(campo === 'dataDesligamento' && valor ? { diasSaldo: Math.min(30, Number(valor.slice(-2))) } : {}) });"
+    },
+    {
+      "file": "src/components/CalculoPagamentoEspecial.jsx",
+      "line": 28,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "{calculo && <><h3>Verbas calculadas</h3>{calculo.linhas.map((l,i) => <div className=\"folha-resumo-linha\" key={i}><span>{l.descricao}</span><strong>{(l.desconto ? -l.valor : l.valor).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}</strong></div>)}{calculo.dataProjetada && <p>Projeção do aviso: {dataExibicao(calculo.dataProjetada)}</p>}<div className=\"folha-resumo-linha\"><strong>Líquido estimado</strong><strong>{calculo.liquido.toLocaleS"
+    },
+    {
+      "file": "src/components/CentralPrecosEditor.jsx",
+      "line": 5,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import {dataExibicao} from '../utils/datasExibicao';"
+    },
+    {
+      "file": "src/components/CentralPrecosEditor.jsx",
+      "line": 18,
+      "kinds": [
+        "utilitario",
+        "campo-nativo"
+      ],
+      "snippet": "<details><summary>Contribuir com compras anteriores</summary><label>Início<input type=\"date\" value={inicio} max={hoje} onChange={e=>{setInicio(e.target.value);setPrevia(null);}}/></label><label>Fim<input type=\"date\" value={fim} max={hoje} onChange={e=>{setFim(e.target.value);setPrevia(null);}}/></label><div className=\"central-tipos\">{[['supermercado','Supermercado'],['material_construcao','Material de construção']].map(([id,n])=><label key={id}><"
+    },
+    {
+      "file": "src/components/ComprasModulo.jsx",
+      "line": 12,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataHoraExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/components/ComprasModulo.jsx",
+      "line": 51,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "function AutoriaItem({ item, autores }) { const data = item.adicionadaEm?.toDate?.(); return <small className=\"compras-autoria-item\">Adicionado por {item.solicitadaPorNome || item.solicitadoPorNome || autores[item.solicitadaPor] || 'autoria anterior não registrada'}{data ? ' · ' + dataHoraExibicao(data) : ''}</small>; }"
+    },
+    {
+      "file": "src/components/ComprasModulo.jsx",
+      "line": 273,
+      "kinds": [
+        "formatador-local",
+        "campo-nativo"
+      ],
+      "snippet": "{user && tela === 'historico' && <><div className=\"compras-form compras-historico-filtros\"><Campo nome=\"De\" type=\"date\" value={histInicio} onChange={e=>{setHistInicio(e.target.value);setHistLimite(20);}}/><Campo nome=\"Até\" type=\"date\" value={histFim} onChange={e=>{setHistFim(e.target.value);setHistLimite(20);}}/><Campo nome=\"Classificação\"><select value={tipoFiltro} onChange={e=>setTipoFiltro(e.target.value)}><option value=\"todos\">Todas as catego"
+    },
+    {
+      "file": "src/components/ConclusoesCuidados.jsx",
+      "line": 2,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import {dataHoraExibicao} from '../utils/datasExibicao';"
+    },
+    {
+      "file": "src/components/ConclusoesCuidados.jsx",
+      "line": 6,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return <details className=\"card cuidados-conclusoes\"><summary>Cuidados realizados ({itens.length})</summary><div className=\"cuidados-conclusoes-lista\">{itens.map(({l,o})=><article className=\"cuidados-conclusao\" key={l.id+':'+o.id}><h3>{l.nomeCuidado?l.nomeCuidado+' · ':''}{l.titulo}</h3><small>{dataHoraExibicao(new Date(o.concluidaEmMs||o.horarioMs),{timeZone:'America/Fortaleza',dateStyle:'short',timeStyle:'short'})}</small><div className=\"intera"
+    },
+    {
+      "file": "src/components/EscalaAcompanhamento.jsx",
+      "line": 3,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import {dataExibicao} from '../utils/datasExibicao';"
+    },
+    {
+      "file": "src/components/EscalaAcompanhamento.jsx",
+      "line": 17,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "<div aria-live=\"polite\">{!selecionado?<p>Toque em um dia para abrir o log de interação.</p>:<><h3>Log de interação · {selecionado.nome} · {dataExibicao(selecionado.data)}</h3>{carregando?<p role=\"status\">Consultando marcações…</p>:erro?<p role=\"alert\">{erro}</p>:log&&<><dl className=\"ponto-acompanhamento-horarios\">{[['Entrada',log.entrada],['Saída para intervalo',log.saidaIntervalo],['Volta do intervalo',log.entradaIntervalo],['Saída',log.saida]]"
+    },
+    {
+      "file": "src/components/FichaFuncionario.jsx",
+      "line": 5,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { exibirDataCadastro } from '../utils/dataCadastro';"
+    },
+    {
+      "file": "src/components/FichaFuncionario.jsx",
+      "line": 36,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "</div> : <><div className=\"ficha-revisao\">{campos.map((grupo, i) => <section key={i}><h3>{etapas[i]}</h3><dl>{grupo.map(([campo, label, tipo]) => <div key={campo}><dt>{label}</dt><dd>{(tipo === 'date' ? exibirDataCadastro(cadastro[campo]) : String(cadastro[campo] ?? '').trim()) || 'Não informado'}</dd></div>)}</dl><button type=\"button\" className=\"compras-link\" disabled={ocupado} onClick={() => setEtapa(i)}>Editar {etapas[i].toLowerCase()}</button"
+    },
+    {
+      "file": "src/components/GastosCompras.jsx",
+      "line": 1,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/components/GastosCompras.jsx",
+      "line": 7,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "const dataBr=valor=>/^\\d{4}-\\d{2}-\\d{2}$/.test(valor||'') ? dataExibicao(valor) : valor;"
+    },
+    {
+      "file": "src/components/ImportarCupom.jsx",
+      "line": 4,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataHoraExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/components/ImportarCupom.jsx",
+      "line": 168,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "<section className=\"card cupom-resumo\"><h3>{revisao.nota.emitente}</h3><details><summary>Dados da nota e descontos</summary><p>CNPJ: {revisao.nota.cnpj} · {dataHoraExibicao(new Date(revisao.nota.emitidaEm), { timeZone: 'America/Fortaleza' })}</p><p>{revisao.nota.endereco}</p><dl><dt>Valor original</dt><dd>{moeda(revisao.nota.totalOriginalCentavos)}</dd><dt>Desconto da nota</dt><dd>{moeda(revisao.nota.descontoCentavos)}</dd><dt>Total pago</dt><dd>"
+    },
+    {
+      "file": "src/components/LembreteNotificacao.jsx",
+      "line": 3,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataHoraExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/components/LembreteNotificacao.jsx",
+      "line": 16,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return <PessoasInteracoesContext.Provider value={dados?.pessoasInteracoes||{}}><section className=\"card lembrete-notificacao\" aria-label=\"Cuidado da notificação\"><span className=\"ui-badge\">Aberto pela notificação</span><h2>{dados?.titulo||'Lembrete de cuidado'}</h2>{alvo.destinatario!==user.uid?<p role=\"alert\">Este aviso foi enviado para outra conta. Entre com a conta que recebeu a notificação.</p>:<>{erro&&<p role=\"alert\" className=\"mensagem err"
+    },
+    {
+      "file": "src/components/NotificacoesAndroid.jsx",
+      "line": 2,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataHoraExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/components/NotificacoesAndroid.jsx",
+      "line": 57,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return <section className=\"card aviso-notificacao\" role=\"dialog\" aria-label=\"Aviso do aplicativo\"><h2>Aviso Tá no Ponto</h2>{erro&&<p role=\"alert\">{erro}</p>}{!user?<p>Entre na conta que recebeu o aviso para continuar.</p>:permitido?<>{!dados&&!feito&&<div>{aviso.conteudo==='alimentacao'&&['/tarefas','/alimentacao'].includes(aviso.rota)?<AvisoRefeicao titulo={aviso.title} mensagem={aviso.body}/>:<p>Há uma atualização disponível.</p>}</div>}{aviso"
+    },
+    {
+      "file": "src/components/NotificacoesAndroidLoja.jsx",
+      "line": 2,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataHoraExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/components/NotificacoesAndroidLoja.jsx",
+      "line": 57,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return <section className=\"card aviso-notificacao\" role=\"dialog\" aria-label=\"Aviso do aplicativo\"><h2>Aviso Tá no Ponto</h2>{erro&&<p role=\"alert\">{erro}</p>}{!user?<p>Entre na conta que recebeu o aviso para continuar.</p>:permitido?<>{!dados&&!feito&&<div>{aviso.conteudo==='alimentacao'&&['/tarefas','/alimentacao'].includes(aviso.rota)?<AvisoRefeicao titulo={aviso.title} mensagem={aviso.body}/>:<p>Há uma atualização disponível.</p>}</div>}{aviso"
+    },
+    {
+      "file": "src/components/PainelNotificacoes.jsx",
+      "line": 3,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import {dataHoraExibicao} from '../utils/datasExibicao';"
+    },
+    {
+      "file": "src/components/PainelNotificacoes.jsx",
+      "line": 26,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return <article key={item.id}><span className=\"painel-avisos-icone\"><Icon name=\"bell\"/></span><div><strong>{item.titulo}</strong><p>{item.mensagem}</p>{Number.isFinite(ms) && <time dateTime={new Date(ms).toISOString()}>{dataHoraExibicao(new Date(ms))}</time>}</div></article>;"
+    },
+    {
+      "file": "src/components/PontoAcompanhamento.jsx",
+      "line": 7,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import {dataExibicao} from '../utils/datasExibicao';"
+    },
+    {
+      "file": "src/components/PontoAcompanhamento.jsx",
+      "line": 15,
+      "kinds": [
+        "utilitario",
+        "data-crua"
+      ],
+      "snippet": "return <section className=\"card\">{expandido&&<h2>Interações no ponto nesta semana</h2>}<button type=\"button\" className=\"btn btn-secondary\" disabled={!pronto} aria-expanded={expandido} onClick={()=>setExpandido(v=>!v)}>{expandido?'Recolher semana':'Expandir semana completa'}</button>{pronto&&registros.map(r=><article className=\"ponto-acompanhamento-dia\" key={r.dataKey}><h3>{dataExibicao(r.dataKey)}</h3><dl className=\"ponto-acompanhamento-horarios\""
+    },
+    {
+      "file": "src/components/PontoAcompanhamento.jsx",
+      "line": 24,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "<section className=\"card\"><h2><IdentidadeFuncionario funcionario={funcionarios.find(f=>f.id===funcionarioId)||{nome}}/></h2><p className=\"text-muted\">{dataExibicao(hoje)} · Acompanhamento da jornada</p>{carregando&&<p role=\"status\">Consultando registros e totais…</p>}{erro&&<p role=\"alert\">{erro}</p>}</section>"
+    },
+    {
+      "file": "src/components/PontoAjuste.jsx",
+      "line": 22,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "<label className=\"field\"><span>Data da jornada</span><input type=\"date\" value={data} disabled={ocupado} onChange={e=>{setData(e.target.value);setDetalhe(null);pedido.current=null;setErro('');setAviso('');}}/></label>"
+    },
+    {
+      "file": "src/components/PontoOperacoes.jsx",
+      "line": 1,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/components/PontoOperacoes.jsx",
+      "line": 9,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "{ordenadas.slice(0,limite).map(o=><article key={o.payload.operacaoId} data-estado={o.status}><strong>{dataExibicao(o.payload.jornadaData)} · {({ENTRADA:'Entrada',SAIDA:'Saída',SAIDA_INTERVALO:'Início do intervalo',ENTRADA_INTERVALO:'Retorno do intervalo'})[o.payload.tipo]}</strong><p role=\"status\">{mensagemOperacao(o)}</p>{o.ultimoErro&&<small>{o.ultimoErro}</small>}{o.status==='recebida'&&<small>Aguarde a revisão administrativa e consulte “Minha"
+    },
+    {
+      "file": "src/components/PontoRevisao.jsx",
+      "line": 1,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataHoraExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/components/PontoRevisao.jsx",
+      "line": 7,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "const dataHora=ms=>ms?dataHoraExibicao(new Date(ms), {timeZone:'America/Fortaleza'}):'Não informado';"
+    },
+    {
+      "file": "src/components/PontoRevisao.jsx",
+      "line": 16,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "async function abrir(item){const r=await revisarPendencia({acao:'detalhe',pendenciaId:item.id});if(viva.current){setDetalhe(r);setHora(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(r.payload.capturadoEmMs)));setJustificativa('');setPedido(null);setAviso('');}}"
+    },
+    {
+      "file": "src/components/PontoRevisao.jsx",
+      "line": 31,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "<fieldset disabled={ocupado||Boolean(pedido)}><label className=\"field\"><span>De</span><input type=\"date\" value={inicio} onChange={e=>setInicio(e.target.value)}/></label><label className=\"field\"><span>Até</span><input type=\"date\" value={fim} onChange={e=>setFim(e.target.value)}/></label>"
+    },
+    {
+      "file": "src/components/PontoTitular.jsx",
+      "line": 38,
+      "kinds": [
+        "data-crua"
+      ],
+      "snippet": "if (r.status === 'confirmado') { avisarAcao('Marcação confirmada às '+r.hora); setAviso(`Marcação confirmada em ${r.dataKey} às ${r.hora}. Registrada pelo titular para o funcionário selecionado.`); }"
+    },
+    {
+      "file": "src/components/PratosDia.jsx",
+      "line": 4,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/components/PratosDia.jsx",
+      "line": 13,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "const hoje=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/Fortaleza',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());"
+    },
+    {
+      "file": "src/components/PratosDia.jsx",
+      "line": 17,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return <details className=\"prato-cartao\" onToggle={e=>setAberto(e.currentTarget.open)}><summary><span className=\"cardapio-simbolo\" aria-hidden=\"true\"><Icon name=\"meal\"/></span><span className=\"prato-identidade\"><span className=\"prato-programacao\">{prato.modo==='data'?(prato.data===hoje()?'Hoje · '+dataExibicao(prato.data):dataExibicao(prato.data)):prato.diasSemana.map(n=>DIAS[n]).join(' · ')}</span><strong>{prato.titulo}</strong>{admin&&<small>Re"
+    },
+    {
+      "file": "src/components/PratosDia.jsx",
+      "line": 23,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "return <form className=\"prato-form\" onSubmit={e=>{e.preventDefault();const f=new FormData(e.currentTarget);salvar({titulo:f.get('titulo'),usuarioId:f.get('usuarioId'),modo,data:f.get('data'),diasSemana:dias,receita:f.get('receita'),linkReceita:link,imagemUrl,...(foto!==undefined?{foto}:{}),...(prato?.id?{id:prato.id,versao:prato.versao}:{})});}}><fieldset disabled={ocupado||lendo||buscando}><legend>{prato?.id?'Editar prato':'Novo prato do dia'}</"
+    },
+    {
+      "file": "src/components/PrecosCidade.jsx",
+      "line": 4,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import {dataExibicao,dataHoraExibicao} from '../utils/datasExibicao';"
+    },
+    {
+      "file": "src/components/PrecosCidade.jsx",
+      "line": 22,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "{resultado&&<div aria-live=\"polite\"><p className=\"central-aviso\">Preços de compras anteriores. O valor atual pode ser diferente.</p><small>Resultados atualizados: {dataHoraExibicao(new Date(resultado.atualizadoMs))}. {resultado.cache?'Consulta salva por até 15 minutos. ':''}{resultado.offline?'Sem atualização de rede. ':''}{resultado.desatualizado?'Salvo e potencialmente desatualizado.':''}</small><p>{resultado.acao==='consultar'?'Uma observação "
+    },
+    {
+      "file": "src/components/ProgramacaoAlimentar.jsx",
+      "line": 5,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import {dataExibicao} from '../utils/datasExibicao';"
+    },
+    {
+      "file": "src/components/ProgramacaoAlimentar.jsx",
+      "line": 36,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "<div className=\"alimentacao-etapa-titulo\"><span>02</span><div><strong>Defina o período</strong><small>Datas, repetição e dias da semana</small></div></div><div className=\"alimentacao-periodo\"><label className=\"field\"><span>Começa em</span><input type=\"date\" name=\"inicio\" required defaultValue={plano.dataInicio||hoje()}/></label><label className=\"field\"><span>Repetição</span><select value={repeticao} onChange={e=>setRepeticao(e.target.value)}><opt"
+    },
+    {
+      "file": "src/components/ProgramacaoAlimentar.jsx",
+      "line": 67,
+      "kinds": [
+        "utilitario",
+        "data-crua"
+      ],
+      "snippet": "{visiveis.map(p=><article className=\"alimentacao-plano\" key={p.id}><header><div className=\"alimentacao-plano-identidade\"><span className=\"alimentacao-plano-icone\"><Icon name=\"meal\"/></span><div><span className=\"alimentacao-eyebrow\">Programação alimentar</span><h4>{p.titulo}</h4></div></div><Badge tone=\"neutral\">{p.repeticao==='diario'?'Todos os dias':p.repeticao==='uma_vez'?dataExibicao(p.dataInicio):p.diasSemana.map(n=>DIAS[n]).join(' · ')}</Bad"
+    },
+    {
+      "file": "src/components/RelogioPonto.jsx",
+      "line": 5,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "const partes=Object.fromEntries(new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Fortaleza',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(agora).map(p=>[p.type,p.value]));"
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 7,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataHoraExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 45,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "function formatarDataBr(dataIso) {"
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 49,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "return `${dia}-${mes}-${ano.slice(-2)}`;"
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 60,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "function formatarDataHora(valor) {"
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 63,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return dataHoraExibicao(data);"
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 1166,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "const hoje = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Fortaleza' });"
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 1665,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "type=\"month\""
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 1718,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "type=\"date\""
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 1724,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "type=\"date\""
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 1814,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "{modeloJornada && <label className=\"field\"><span>Início da escala</span><input type=\"date\" value={vigenciaJornada} min={Number(modeloJornada) === 42 ? '2026-12-01' : undefined} onChange={e => setVigenciaJornada(e.target.value)} /></label>}"
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 2030,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "type=\"date\""
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 2039,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "type=\"date\""
+    },
+    {
+      "file": "src/pages/Admin.jsx",
+      "line": 2187,
+      "kinds": [
+        "data-crua"
+      ],
+      "snippet": "{item.dataFim"
+    },
+    {
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 62,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "type=\"month\""
+    },
+    {
+      "file": "src/pages/Avisos.jsx",
+      "line": 40,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "{form&&<form ref={formRef} className=\"card lembrete-form\" onSubmit={salvar}><h2>Novo lembrete</h2><p>Após criar, adicione links, imagens ou PDFs em Anexos. O destinatário também poderá enviar uma resposta.</p><fieldset disabled={ocupado} className=\"lembrete-form-campos\"><label className=\"field\">Para quem<select name=\"usuarioId\" required defaultValue=\"\"><option value=\"\" disabled>Selecione uma pessoa do grupo</option>{pessoas?.map(p=><option key={p"
+    },
+    {
+      "file": "src/pages/Financeiro.jsx",
+      "line": 9,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/pages/Financeiro.jsx",
+      "line": 38,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "const dataBr = (valor) => dataExibicao(valor);"
+    },
+    {
+      "file": "src/pages/Financeiro.jsx",
+      "line": 295,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "<label className=\"field\"><span>Competência</span><input type=\"month\" value={competenciaFolha} disabled={ocupado} onChange={e => { if (e.target.value) abrirCompetencia(e.target.value); }} /></label>"
+    },
+    {
+      "file": "src/pages/Financeiro.jsx",
+      "line": 321,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "{aba === \"pagamentos\" && <section className=\"admin-section\"><div className=\"pagamento-atalhos\"><button type=\"button\" className={pagamento.tipo === \"transporte\" ? \"active\" : \"\"} onClick={() => setPagamento({ ...pagamento, tipo: \"transporte\", valor: \"\" })}><strong>Transporte semanal</strong><span>Informe o período da semana</span></button><button type=\"button\" className={pagamento.tipo === \"vale\" ? \"active\" : \"\"} onClick={() => setPagamento({ ...pa"
+    },
+    {
+      "file": "src/pages/Financeiro.jsx",
+      "line": 330,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "<label className=\"field\"><span>Mês do comprovante</span><input type=\"month\" required value={documento.mesReferencia} onChange={(e) => setDocumento({ ...documento, mesReferencia: e.target.value })} /></label>"
+    },
+    {
+      "file": "src/pages/HistoricoContabil.jsx",
+      "line": 54,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "<section className=\"card relatorio-filtros\"><div className=\"relatorio-intro\"><Icon name=\"chart\"/><div><h2>Visão dos registros</h2><p>Consulta dos registros existentes, sem criar ou alterar lançamentos. Disponível também após a expiração do plano.</p></div></div><label className=\"field\">Competência<input type=\"month\" value={mes === 'todas' ? '' : mes} onChange={e => { if (/^\\d{4}-(0[1-9]|1[0-2])$/.test(e.target.value)) setMes(e.target.value); }} /"
+    },
+    {
+      "file": "src/pages/HistoricoContabil.jsx",
+      "line": 56,
+      "kinds": [
+        "data-crua"
+      ],
+      "snippet": "<RelatoriosIndicadores dados={dados}/><div className=\"relatorio-listas-grade\"><ListaHistorico key={chave+\":pagamentos\"} titulo=\"Pagamentos\" registros={dados.financeiro}>{r => <article key={r.id}><h3><IdentidadeFuncionario funcionario={{nome:r.funcionarioNome||\"Funcionário\",fotoUrl:r.fotoUrl}}/> · {r.tipoLabel || r.tipo}</h3><p>{r.dataPagamento} · {moeda(r.valorLiquido ?? r.valor)} · {r.descricao}</p></article>}</ListaHistorico>"
+    },
+    {
+      "file": "src/pages/HistoricoContabil.jsx",
+      "line": 57,
+      "kinds": [
+        "data-crua"
+      ],
+      "snippet": "<ListaHistorico key={chave+\":folhas\"} titulo=\"Folhas\" registros={dados.folhasPagamento}>{r => <article key={r.id}><h3><IdentidadeFuncionario funcionario={{nome:r.funcionarioNome||\"Funcionário\",fotoUrl:r.fotoUrl}}/> · {r.competencia}</h3><p>{r.status} · Líquido: {moeda(r.liquido)}</p></article>}</ListaHistorico>"
+    },
+    {
+      "file": "src/pages/Lembretes.jsx",
+      "line": 5,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/pages/Lembretes.jsx",
+      "line": 51,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "{tipo==='consulta'&&<fieldset className=\"lembrete-dupla\"><legend>Data e hora do compromisso</legend><label className=\"field\"><span>Data do compromisso</span><input type=\"date\" name=\"dataCompromisso\" required defaultValue={lembrete?.dataCompromisso||''}/></label><label className=\"field\"><span>Hora do compromisso</span><input type=\"time\" name=\"horarioCompromisso\" required defaultValue={lembrete?.horarioCompromisso||''}/></label><p>O aviso abaixo po"
+    },
+    {
+      "file": "src/pages/Lembretes.jsx",
+      "line": 52,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "<div className=\"lembrete-dupla\"><label className=\"field\"><span>{tipo === 'consulta' ? 'Data do aviso' : repeticao === 'uma_vez' ? 'Data' : 'Começar em'}</span><input type=\"date\" name=\"dataInicio\" required defaultValue={lembrete?.dataInicio || hojeLocal()} /></label>{tipo === 'remedio' && <label className=\"field\"><span>Vezes por dia</span><select value={horarios.length} onChange={e => { const quantidade = Number(e.target.value); setHorarios(antes "
+    },
+    {
+      "file": "src/pages/Lembretes.jsx",
+      "line": 168,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "<p className=\"text-muted\">{atual.lembrete.responsavelDescricao} · <PessoaInteracao uid={atual.lembrete.criadaPor} nome={atual.lembrete.criadaPorNome} rotulo=\"Criado por\"/>{atual.lembrete.criadaEmMs ? ` · ${dataExibicao(new Date(atual.lembrete.criadaEmMs))}` : ''}</p>"
+    },
+    {
+      "file": "src/pages/Lembretes.jsx",
+      "line": 175,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "{admin && lista.length > 0 && <details className=\"card\"><summary>Gerenciar lembretes cadastrados ({lista.length})</summary><div className=\"lembretes-cadastros-grade\">{lista.map(l => <article className={`lembrete-card lembrete-gerenciar ${l.ativo ? \"ativo\" : \"pausado\"}`} key={l.id}><h2>{l.nomeCuidado ? l.nomeCuidado + ' · ' : ''}{l.titulo}</h2><p className=\"text-muted\">{l.responsavelDescricao} · <PessoaInteracao uid={l.criadaPor} nome={l.criadaPor"
+    },
+    {
+      "file": "src/pages/NoBolsoConsulta.jsx",
+      "line": 1,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao, dataHoraExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/pages/NoBolsoConsulta.jsx",
+      "line": 26,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return <div className=\"page-bg\"><main className=\"page-shell\"><section className=\"card compras-form\"><h1>No Bolso · Consulta de valores</h1><p>Consulte o histórico de preços do seu grupo. Esta integração não importa compras, não cria despesas e não altera lançamentos financeiros.</p><button className=\"btn\" onClick={() => onNavigate('/ponto')}>Voltar ao Tá no Ponto</button>{erro && <p role=\"alert\">{erro}</p>}<button className=\"btn btn-primary\" disa"
+    },
+    {
+      "file": "src/pages/Planos.jsx",
+      "line": 34,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "<section className=\"planos-introducao planos-status\"><div className=\"planos-visao\"><Icon name=\"chart\"/><div><span className=\"planos-eyebrow\">Planos para seu grupo</span><h2>Compare e escolha com clareza</h2><p>Benefícios, capacidade e limites de cada plano em um só lugar.</p></div></div><p className=\"planos-aviso\" role=\"status\">Contratação em breve · nenhuma cobrança ativa nesta tela.</p>{consulta.estado===\"carregando\"&&<LoadingState>Consultando "
+    },
+    {
+      "file": "src/pages/Ponto.jsx",
+      "line": 8,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/pages/Ponto.jsx",
+      "line": 70,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "function formatarDataBr(dataIso) {"
+    },
+    {
+      "file": "src/pages/Ponto.jsx",
+      "line": 74,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "return `${dia}-${mes}-${ano.slice(-2)}`;"
+    },
+    {
+      "file": "src/pages/Ponto.jsx",
+      "line": 305,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "const dataHojeExibicao = dataExibicao(agoraNoFusoPonto());"
+    },
+    {
+      "file": "src/pages/Ponto.jsx",
+      "line": 785,
+      "kinds": [
+        "data-crua"
+      ],
+      "snippet": "{!loadingTarefas && tarefasPendentes.length > 0 && <div className=\"tarefas-itens\">{tarefasPendentes.map((tarefa) => <div key={tarefa.id} className={`tarefas-item ${tarefa.atrasada ? \"atrasada\" : \"vence-hoje\"}`}><div><strong>{tarefa.titulo}</strong>{tarefa.solicitadoPorNome && <span className=\"tarefas-por\">Solicitado por: {tarefa.solicitadoPorNome}</span>}{tarefa.dataAgendada && <span className=\"tarefas-por\">Agendada para: {formatarDataBr(tarefa.d"
+    },
+    {
+      "file": "src/pages/Tarefas.jsx",
+      "line": 2,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao } from '../utils/datasExibicao.js';"
+    },
+    {
+      "file": "src/pages/Tarefas.jsx",
+      "line": 137,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return <Accordion className=\"tarefas-dia-grupo\" key={`${incluirAvulsas ? \"gerenciar\" : \"rotina\"}-${dia.value}`} title={<><span>{dia.label}</span><b>{itens.length}</b></>}>{itens.length ? <div className=\"tarefas-itens\">{itens.map((item) => <div className=\"tarefas-item\" key={`${item.tipoEdicao}-${item.id}`}><div><strong>{item.titulo}</strong><span className=\"tarefas-por\">{item.tipoEdicao === \"avulsa\" ? `Avulsa · ${dataExibicao(item.dataAgendada)}` "
+    },
+    {
+      "file": "src/pages/Tarefas.jsx",
+      "line": 196,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "{podeCriar && <Accordion className=\"card tarefas-expansivel tarefas-criacao tarefas-criacao-avulsa\" title={<><span className=\"tarefas-criacao-icone\"><Icon name=\"plus\"/></span><span><strong>Criar tarefa avulsa</strong><small>Uma atividade para uma data</small></span><span className=\"tarefas-criacao-abrir\" aria-hidden=\"true\">+</span></>}><form className=\"tarefas-card tarefas-form-semanal\" onSubmit={adicionarAvulsa}><label className=\"field\"><span>Ta"
+    },
+    {
+      "file": "src/pages/Tarefas.jsx",
+      "line": 199,
+      "kinds": [
+        "campo-nativo"
+      ],
+      "snippet": "{edicao && <div ref={dialogRef} className=\"tarefas-edicao-overlay\" role=\"dialog\" aria-modal=\"true\" aria-label=\"Editar tarefa\"><form className=\"card tarefas-edicao\" onSubmit={salvarEdicao}><div className=\"section-header\"><h2>Editar tarefa {edicao.tipo === \"fixa\" ? \"fixa\" : \"avulsa\"}</h2><button type=\"button\" className=\"tarefas-edicao-fechar\" onClick={() => setEdicao(null)} aria-label=\"Fechar\">×</button></div><label className=\"field\"><span>Texto da"
+    },
+    {
+      "file": "src/pages/Tarefas.jsx",
+      "line": 200,
+      "kinds": [
+        "utilitario",
+        "data-crua"
+      ],
+      "snippet": "{[...tarefas, ...tarefasAvulsas].some((item) => item.horario) && <Card className=\"card tarefas-lista tarefas-timeline\"><div className=\"tarefas-timeline-titulo\"><Icon name=\"clock\"/><h2>Horários programados</h2></div><p className=\"tarefas-timeline-contexto\">Todas as programações cadastradas</p><ol>{[...tarefas, ...tarefasAvulsas].filter((item) => item.horario).sort((a, b) => String(a.horario).localeCompare(String(b.horario))).map((item) => <li key="
+    },
+    {
+      "file": "src/utils/comparacaoCompras.js",
+      "line": 13,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "return 'R$ '+inteiro.toLocaleString('pt-BR')+','+dec;"
+    },
+    {
+      "file": "src/utils/comprasAnalise.js",
+      "line": 1,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao } from './datasExibicao.js';"
+    },
+    {
+      "file": "src/utils/comprasAnalise.js",
+      "line": 4,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "export const dataPreco = ms => dataExibicao(new Date(ms), { timeZone: 'America/Fortaleza' });"
+    },
+    {
+      "file": "src/utils/comprasConsulta.js",
+      "line": 12,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "const partes = Number.isFinite(ms) ? Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Fortaleza',year:'numeric',month:'2-digit'}).formatToParts(new Date(ms)).map(p=>[p.type,p.value])) : null;"
+    },
+    {
+      "file": "src/utils/comprasConsulta.js",
+      "line": 21,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "const partes=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Fortaleza',year:'numeric',month:'2-digit'}).formatToParts(new Date(agora)).map(p=>[p.type,p.value]));"
+    },
+    {
+      "file": "src/utils/comprasConsulta.js",
+      "line": 26,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "return {chave,nome:data.toLocaleDateString('pt-BR',{month:'long',year:'numeric',timeZone:'America/Fortaleza'}),totalCentavos:totais.get(chave)||0};"
+    },
+    {
+      "file": "src/utils/comprovantes.js",
+      "line": 9,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "const partes = Object.fromEntries(new Intl.DateTimeFormat(\"en-CA\", { timeZone: \"America/Fortaleza\", year: \"numeric\", month: \"2-digit\" }).formatToParts(data).map(({ type, value }) => [type, value]));"
+    },
+    {
+      "file": "src/utils/comprovantes.js",
+      "line": 33,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "const nome = new Date(ano, numeroMes - 1, 15).toLocaleDateString(\"pt-BR\", { month: \"long\", year: \"numeric\" });"
+    },
+    {
+      "file": "src/utils/dataCadastro.js",
+      "line": 19,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "export function exibirDataCadastro(valor) {"
+    },
+    {
+      "file": "src/utils/dataPonto.js",
+      "line": 3,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "return Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone:FUSO_PONTO, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23' }).formatToParts(new Date(agora)).map(p=>[p.type,p.value]));"
+    },
+    {
+      "file": "src/utils/datasExibicao.js",
+      "line": 2,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "export function dataExibicao(valor, opcoes = {}) {"
+    },
+    {
+      "file": "src/utils/datasExibicao.js",
+      "line": 6,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "return `${mes}-${ano.slice(-2)}`;"
+    },
+    {
+      "file": "src/utils/datasExibicao.js",
+      "line": 10,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "return `${dia}-${mes}-${ano.slice(-2)}`;"
+    },
+    {
+      "file": "src/utils/datasExibicao.js",
+      "line": 14,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "const p = Object.fromEntries(new Intl.DateTimeFormat('pt-BR', { timeZone: opcoes.timeZone, year: '2-digit', month: '2-digit', day: '2-digit' }).formatToParts(data).map(p => [p.type, p.value]));"
+    },
+    {
+      "file": "src/utils/datasExibicao.js",
+      "line": 17,
+      "kinds": [
+        "utilitario",
+        "formatador-local"
+      ],
+      "snippet": "export function dataHoraExibicao(valor, opcoes = {}) {"
+    },
+    {
+      "file": "src/utils/datasExibicao.js",
+      "line": 22,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return `${dataExibicao(data, { timeZone })} ${data.toLocaleTimeString('pt-BR', { timeZone, hour: '2-digit', minute: '2-digit' })}`;"
+    },
+    {
+      "file": "src/utils/exportarPdfComparacaoPrecos.js",
+      "line": 7,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import {dataHoraExibicao} from './datasExibicao.js';"
+    },
+    {
+      "file": "src/utils/exportarPdfComparacaoPrecos.js",
+      "line": 18,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "pdf.setFillColor(...AZUL);pdf.rect(0,0,297,34,'F');pdf.addImage(logo,'PNG',14,4,25,25,'marca-comparacao','FAST');pdf.setTextColor(255);pdf.setFont('helvetica','bold');pdf.setFontSize(18);pdf.text('Comparação de preços',45,14);pdf.setFont('helvetica','normal');pdf.setFontSize(9);pdf.text(linhas.length+' produtos em comum | '+(modo==='listas'?'Listas de compras':'Supermercados')+' | '+nomeTipoCompra({tipoCompra}),45,21);pdf.text('Gerado em '+dataHo"
+    },
+    {
+      "file": "src/utils/exportarPdfLembretes.js",
+      "line": 1,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataExibicao, dataHoraExibicao } from './datasExibicao.js';"
+    },
+    {
+      "file": "src/utils/exportarPdfLembretes.js",
+      "line": 35,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "body: grupo.itens.map(l => {const c=compromissoEscala(l),consulta=l.tipo==='consulta';return [consulta&&!c.proprio?'Não informada':dataExibicao(c.data)+(l.repeticao!=='uma_vez'&&!c.proprio?'\\n(início)':''),consulta&&!c.proprio?'Não informada':String(c.hora||'—'),l.tipo==='remedio'?l.medicamento:`${tipos[l.tipo]||'Cuidado'}: ${l.titulo}`,[l.posologia,l.observacao].filter(Boolean).join('\\n'),[l.repeticao==='diario'?'Todos os dias':l.repeticao==='di"
+    },
+    {
+      "file": "src/utils/exportarPdfLembretes.js",
+      "line": 54,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "pdf.text(`Tá no Ponto | Emitido em ${dataHoraExibicao(data, { timeZone: 'America/Fortaleza' })} | Horários de Brasília (UTC-3)`, 12, 201);"
+    },
+    {
+      "file": "src/utils/exportarPdfListaCompras.js",
+      "line": 2,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataHoraExibicao } from './datasExibicao.js';"
+    },
+    {
+      "file": "src/utils/exportarPdfListaCompras.js",
+      "line": 30,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "pdf.setFontSize(8); pdf.text(`Itens pendentes - ${dataHoraExibicao(data)}`, 49, 40);"
+    },
+    {
+      "file": "src/utils/exportarPdfPonto.js",
+      "line": 22,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "function formatarDataBr(dataIso) {"
+    },
+    {
+      "file": "src/utils/exportarPdfPonto.js",
+      "line": 26,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "return `${dia}-${mes}-${ano.slice(-2)}`;"
+    },
+    {
+      "file": "src/utils/exportarPdfTarefas.js",
+      "line": 2,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "import { dataHoraExibicao } from './datasExibicao.js';"
+    },
+    {
+      "file": "src/utils/exportarPdfTarefas.js",
+      "line": 18,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "function formatarDataHora(valor) {"
+    },
+    {
+      "file": "src/utils/exportarPdfTarefas.js",
+      "line": 21,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "return dataHoraExibicao(data);"
+    },
+    {
+      "file": "src/utils/exportarPdfTarefas.js",
+      "line": 37,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "function formatarDataBr(dataIso) {"
+    },
+    {
+      "file": "src/utils/exportarPdfTarefas.js",
+      "line": 41,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "return `${dia}-${mes}-${ano.slice(-2)}`;"
+    },
+    {
+      "file": "src/utils/exportarPdfTarefas.js",
+      "line": 87,
+      "kinds": [
+        "utilitario"
+      ],
+      "snippet": "pdf.text(`Gerado em: ${dataHoraExibicao(new Date())}`, 14, 28);"
+    },
+    {
+      "file": "src/utils/exportarReciboFinanceiro.js",
+      "line": 9,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "function dataBr(valor) {"
+    },
+    {
+      "file": "src/utils/exportarReciboFinanceiro.js",
+      "line": 11,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "return ano && mes && dia ? `${dia}-${mes}-${ano.slice(-2)}` : \"\";"
+    },
+    {
+      "file": "src/utils/exportarReciboFinanceiro.js",
+      "line": 17,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "return ano && mes ? new Date(ano, mes - 1, 1).toLocaleDateString(\"pt-BR\", { month: \"long\", year: \"numeric\" }) : valor;"
+    },
+    {
+      "file": "src/utils/exportarReciboFinanceiro.js",
+      "line": 119,
+      "kinds": [
+        "data-crua"
+      ],
+      "snippet": "return { blob: pdf.output(\"blob\"), nomeArquivo: `Contracheque_${item.competenciaMes || item.dataPagamento}.pdf` };"
+    },
+    {
+      "file": "src/utils/exportarReciboFinanceiro.js",
+      "line": 158,
+      "kinds": [
+        "data-crua"
+      ],
+      "snippet": "return { blob: pdf.output(\"blob\"), nomeArquivo: `Recibo_${item.tipo}_${item.dataPagamento}.pdf` };"
+    },
+    {
+      "file": "src/utils/exportarReciboFinanceiro.js",
+      "line": 185,
+      "kinds": [
+        "data-crua"
+      ],
+      "snippet": "return { blob: pdf.output('blob'), nomeArquivo:`Recibo_${item.tipo}_${item.dataPagamento}.pdf` };"
+    },
+    {
+      "file": "src/utils/pontoOperacao.js",
+      "line": 3,
+      "kinds": [
+        "formatador-local"
+      ],
+      "snippet": "fuso:Intl.DateTimeFormat().resolvedOptions().timeZone||'desconhecido',offsetMin:new Date(agora).getTimezoneOffset(),"
+    }
+  ]
+}
