@@ -34,6 +34,7 @@ import {
 } from "../utils/roles";
 import "../styles/admin.css";
 import "../styles/nav.css";
+import "../styles/relatorios-corporate.css";
 
 function mesAtualISO() {
   const hoje = new Date();
@@ -1636,10 +1637,10 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
         )}
 
         {mostrarAdmPonto && user.role === 'admin' && funcionarioSelecionado && <PontoAjuste key={funcionarioSelecionado} funcionarioId={funcionarioSelecionado} nome={nomeFuncionario}/>}
-        {mostrarAdmPonto && <section className="admin-section">
+        {mostrarAdmPonto && <section className="admin-section relatorios-ponto" id="relatorio-ponto">
           <div className="section-header">
-            <h2>Controle de Ponto</h2>
-            <span className="section-sub">Filtros e resumo</span>
+            <h2><Icon name="chart"/> Relatório de ponto</h2>
+            <span className="section-sub">Jornada, resultados e banco de horas</span>
           </div>
 
           {funcionarioAtual&&<div className="cadastro-proximos-passos"><IdentidadeFuncionario funcionario={funcionarioAtual}/><button type="button" className="btn btn-primary" onClick={()=>{setMostrarAdmPonto(true);requestAnimationFrame(()=>document.getElementById("configuracao-jornada")?.scrollIntoView({behavior:"smooth",block:"start"}));}}>Configurar escala e locais</button><button type="button" className="btn btn-secondary" onClick={()=>{sessionStorage.setItem("ap1303:cadastro-escritorio",JSON.stringify({uid:user.uid,grupoId:user.grupoId||"",id:funcionarioSelecionado}));onNavigate("/admin/financeiro");}}>Completar cadastro</button></div>}<div className="card filtros-card">
@@ -1670,18 +1671,18 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
               Buscar
             </button>
           </div>
-          <div className="resumo-grid">
-            <article className="card resumo-card">
+          <p className="relatorio-contexto">Totais do mês selecionado. O intervalo de datas abaixo filtra somente o detalhamento.</p><div className="resumo-grid relatorios-indicadores">
+            <article className="card resumo-card relatorio-indicador primary"><Icon name="calendar"/>
               <span>Meta do mês</span>
               <strong>{formatMinutos(metaMensalMin)}</strong>
             </article>
 
-            <article className="card resumo-card">
+            <article className="card resumo-card relatorio-indicador success"><Icon name="clock"/>
               <span>Trabalhado até o momento</span>
               <strong>{formatMinutos(trabalhadoAteMin)}</strong>
             </article>
 
-            <article className="card resumo-card destaque">
+            <article className={`card resumo-card relatorio-indicador saldo ${getSaldoClass(saldoPeriodo)}`}><Icon name="chart"/>
               <span>Banco de horas</span>
               <strong className={getSaldoClass(saldoPeriodo)}>{formatMinutos(saldoPeriodo)}</strong>
             </article>
@@ -1690,14 +1691,14 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
           {podeGerenciarUsuarios && (
             <button
               type="button"
-              className="btn btn-danger"
+              className="btn btn-primary relatorio-exportar"
               onClick={async () => {
                 const { exportarPdfPonto } = await import("../utils/exportarPdfPonto");
                 await exportarPdfPonto(funcionarioSelecionado, nomeFuncionario, dataInicio, dataFim);
               }}
               disabled={!funcionarioSelecionado || !mesSelecionado}
             >
-              Exportar PDF
+              <Icon name="file"/> Exportar PDF
             </button>
           )}
 
@@ -1711,14 +1712,16 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
 
           {loading && <p className="text-muted">Carregando...</p>}
 
-          <div className="filtros-data">
+          <div className="filtros-data" role="group" aria-label="Intervalo do detalhamento">
             <input
               type="date"
+              aria-label="Início do detalhamento"
               value={dataFiltroInicio}
               onChange={(e) => setDataFiltroInicio(e.target.value)}
             />
             <input
               type="date"
+              aria-label="Fim do detalhamento"
               value={dataFiltroFim}
               onChange={(e) => setDataFiltroFim(e.target.value)}
             />

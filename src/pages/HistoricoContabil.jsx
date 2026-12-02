@@ -6,7 +6,9 @@ import { useEffect, useState } from 'react';
 import { getDocs, query, where } from 'firebase/firestore';
 import { collection } from '../services/dadosGrupo';
 import { db } from '../services/firebase';
-import { PageHeader } from '../components/ui';
+import { PageHeader, Icon, LoadingState, Feedback } from '../components/ui';
+import RelatoriosIndicadores from '../components/RelatoriosIndicadores';
+import '../styles/relatorios-corporate.css';
 import BottomNav from '../components/BottomNav';
 import { ComprovanteLink } from '../components/ComprovanteLink';
 import { urlComprovante } from '../utils/comprovantes';
@@ -48,12 +50,12 @@ export default function HistoricoContabil({ user, onNavigate }) {
     } catch { setErroArquivo('Não foi possível gerar o arquivo. Tente novamente.'); }
     finally { setGerando(false); }
   }
-  return <div className="page-bg"><main className="page-shell"><PageHeader title="Histórico contábil" back={() => onNavigate('/admin')} />
-    <section className="card"><p>Consulta dos registros existentes, sem criar ou alterar lançamentos. Disponível também após a expiração do plano.</p><label className="field">Competência<input type="month" value={mes === 'todas' ? '' : mes} onChange={e => { if (/^\d{4}-(0[1-9]|1[0-2])$/.test(e.target.value)) setMes(e.target.value); }} /></label><button className="btn btn-secondary" disabled={!dados || gerando} onClick={exportar}>{gerando ? 'Gerando PDF…' : 'Exportar histórico em PDF'}</button><button className="btn btn-secondary" onClick={() => setMes('todas')}>Consultar todo o histórico</button>{erroArquivo && <p role="alert">{erroArquivo}</p>}{pdf?.chave === chave && <PdfAcoes arquivo={pdf.arquivo} url={pdf.url} nome={pdf.nome} onErro={setErroArquivo} />}</section>
-    {consulta?.chave === chave && consulta.erro ? <section className="card"><p role="alert">Não foi possível consultar o histórico.</p><button className="btn btn-secondary" onClick={() => setTentativa(v => v + 1)}>Tentar novamente</button></section> : !dados ? <p role="status">Consultando registros…</p> : <>
-      <ListaHistorico key={chave+":pagamentos"} titulo="Pagamentos" registros={dados.financeiro}>{r => <article key={r.id}><h3><IdentidadeFuncionario funcionario={{nome:r.funcionarioNome||"Funcionário",fotoUrl:r.fotoUrl}}/> · {r.tipoLabel || r.tipo}</h3><p>{r.dataPagamento} · {moeda(r.valorLiquido ?? r.valor)} · {r.descricao}</p></article>}</ListaHistorico>
+  return <div className="page-bg relatorios-contabil"><main className="page-shell"><PageHeader title="Histórico contábil" back={() => onNavigate('/admin')} />
+    <section className="card relatorio-filtros"><div className="relatorio-intro"><Icon name="chart"/><div><h2>Visão dos registros</h2><p>Consulta dos registros existentes, sem criar ou alterar lançamentos. Disponível também após a expiração do plano.</p></div></div><label className="field">Competência<input type="month" value={mes === 'todas' ? '' : mes} onChange={e => { if (/^\d{4}-(0[1-9]|1[0-2])$/.test(e.target.value)) setMes(e.target.value); }} /></label><button className="btn btn-primary relatorio-exportar" disabled={!dados || gerando} onClick={exportar}>{gerando ? 'Gerando PDF…' : 'Exportar histórico em PDF'}</button><button className="btn btn-secondary" onClick={() => setMes('todas')}>Consultar todo o histórico</button>{erroArquivo && <p role="alert">{erroArquivo}</p>}{pdf?.chave === chave && <PdfAcoes arquivo={pdf.arquivo} url={pdf.url} nome={pdf.nome} onErro={setErroArquivo} />}</section>
+    {consulta?.chave === chave && consulta.erro ? <section className="card"><Feedback tone="danger">Não foi possível consultar o histórico.</Feedback><button className="btn btn-secondary" onClick={() => setTentativa(v => v + 1)}>Tentar novamente</button></section> : !dados ? <LoadingState>Consultando registros…</LoadingState> : <>
+      <RelatoriosIndicadores dados={dados}/><div className="relatorio-listas-grade"><ListaHistorico key={chave+":pagamentos"} titulo="Pagamentos" registros={dados.financeiro}>{r => <article key={r.id}><h3><IdentidadeFuncionario funcionario={{nome:r.funcionarioNome||"Funcionário",fotoUrl:r.fotoUrl}}/> · {r.tipoLabel || r.tipo}</h3><p>{r.dataPagamento} · {moeda(r.valorLiquido ?? r.valor)} · {r.descricao}</p></article>}</ListaHistorico>
       <ListaHistorico key={chave+":folhas"} titulo="Folhas" registros={dados.folhasPagamento}>{r => <article key={r.id}><h3><IdentidadeFuncionario funcionario={{nome:r.funcionarioNome||"Funcionário",fotoUrl:r.fotoUrl}}/> · {r.competencia}</h3><p>{r.status} · Líquido: {moeda(r.liquido)}</p></article>}</ListaHistorico>
       <ListaHistorico key={chave+":documentos"} titulo="Documentos" registros={dados.documentosTrabalhistas}>{r => <article key={r.id}><h3><IdentidadeFuncionario funcionario={{nome:r.funcionarioNome||"Funcionário",fotoUrl:r.fotoUrl}}/> · {r.titulo}</h3>{urlComprovante(r.url) && <ComprovanteLink url={urlComprovante(r.url)} onErro={setErroArquivo}>Abrir documento</ComprovanteLink>}</article>}</ListaHistorico>
-    </>}
+    </div></>}
   </main><BottomNav user={user} activePath="/admin" onNavigate={onNavigate} /></div>;
 }
