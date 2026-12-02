@@ -1,4 +1,4 @@
-import { dataHoraExibicao } from '../utils/datasExibicao.js';
+import { dataHoraExibicao, dataExibicao } from '../utils/datasExibicao.js';
 import {useRef,useState,useEffect} from 'react';
 import {revisarPendencia} from '../services/pontoRevisao';
 import {dataOperacional} from '../utils/dataPonto';
@@ -18,7 +18,7 @@ export default function PontoRevisao({user}){
     let atual=pedido;
     if(!atual){
       if(justificativa.trim().length<5)throw Error('Informe uma justificativa com pelo menos 5 caracteres.');
-      if(!window.confirm(`${resultado==='aprovada'?'Aprovar':'Rejeitar'}: ${detalhe.funcionarioNome} · ${tipos[detalhe.payload.tipo]} · ${detalhe.payload.jornadaData} às ${hora}?`))return;
+      if(!window.confirm(`${resultado==='aprovada'?'Aprovar':'Rejeitar'}: ${detalhe.funcionarioNome} · ${tipos[detalhe.payload.tipo]} · ${dataExibicao(detalhe.payload.jornadaData)} às ${hora}?`))return;
       atual={acao:'decidir',versao:1,pendenciaId:detalhe.id,decisaoId:crypto.randomUUID(),resultado,horaRevisada:hora,justificativa,revisaoDia:detalhe.revisaoDia};setPedido(atual);
     }
     try{const r=await revisarPendencia(atual);if(viva.current){setDetalhe(d=>({...d,status:r.status==='confirmado'?'aprovada':'rejeitada',decisao:{resultado:r,justificativa:r.justificativa}}));setPedido(null);setAviso('Decisão salva. Atualize a lista para consultar.');}}
@@ -34,7 +34,7 @@ export default function PontoRevisao({user}){
       </fieldset>
       {ocupado&&<p role="status">Aguarde…</p>}{erro&&<p role="alert">{erro}</p>}{aviso&&<p role="status">{aviso}</p>}
       {!ocupado&&!pagina.itens.length&&<p>Nenhuma captura neste período.</p>}
-      {pagina.itens.map(item=><article key={item.id}><strong>{item.payload.jornadaData} · {tipos[item.payload.tipo]}</strong><p>{estados[item.status]} · {item.funcionarioId}</p><button type="button" className="btn btn-secondary" disabled={ocupado||Boolean(pedido)} onClick={()=>executar(()=>abrir(item))}>Examinar captura</button></article>)}
+      {pagina.itens.map(item=><article key={item.id}><strong>{dataExibicao(item.payload.jornadaData)} · {tipos[item.payload.tipo]}</strong><p>{estados[item.status]} · {item.funcionarioId}</p><button type="button" className="btn btn-secondary" disabled={ocupado||Boolean(pedido)} onClick={()=>executar(()=>abrir(item))}>Examinar captura</button></article>)}
       {pagina.cursor&&<button type="button" className="btn btn-secondary" disabled={ocupado||Boolean(pedido)} onClick={()=>executar(()=>listar(pagina.cursor))}>Próxima página</button>}
       {detalhe&&<article className="card"><h3>{detalhe.funcionarioNome} · {tipos[detalhe.payload.tipo]}</h3><p>{estados[detalhe.status]}</p>
         <p>Horário informado pelo dispositivo — sujeito à revisão: {dataHora(detalhe.payload.capturadoEmMs)}</p><p>Recebido pelo Tá no Ponto: {dataHora(detalhe.recebidoEm)}</p>

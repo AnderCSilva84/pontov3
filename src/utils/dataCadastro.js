@@ -1,3 +1,4 @@
+import {dataExibicao} from './datasExibicao.js';
 export function partesDataCadastro(valor = '') {
   const m = /^(\d{0,4})-(\d{0,2})-(\d{0,2})$/.exec(valor);
   return m ? { ano: m[1], mes: m[2], dia: m[3] } : { ano: '', mes: '', dia: '' };
@@ -18,6 +19,5 @@ export function dataCadastroValida(valor) {
 
 export function exibirDataCadastro(valor) {
   if (!valor || !dataCadastroValida(valor)) return valor || '';
-  const { dia, mes, ano } = partesDataCadastro(valor);
-  return `${dia}/${mes}/${ano}`;
+  return dataExibicao(valor);
 }

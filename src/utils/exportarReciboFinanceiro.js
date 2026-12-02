@@ -1,3 +1,4 @@
+import {dataExibicao,competenciaExibicao} from './datasExibicao.js';
 import { jsPDF } from "jspdf";
 import { autoTable } from "jspdf-autotable";
 import logoUrl from "../assets/ta-no-ponto.png";
@@ -7,14 +8,11 @@ const numero = (valor) => Number(valor || 0) || 0;
 const moeda = (valor) => numero(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 function dataBr(valor) {
-  const [ano, mes, dia] = String(valor || "").split("-");
-  return ano && mes && dia ? `${dia}-${mes}-${ano.slice(-2)}` : "";
+  return valor ? dataExibicao(valor) : "";
 }
 
 function mesPorExtenso(valor) {
-  if (!valor) return "período não informado";
-  const [ano, mes] = valor.split("-").map(Number);
-  return ano && mes ? new Date(ano, mes - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) : valor;
+  return valor ? competenciaExibicao(valor) : "período não informado";
 }
 
 function referenciaPagamento(item) {

@@ -10,7 +10,7 @@ test('organiza recibos pelo pagamento e documentos pelo mês informado, em ordem
   assert.equal(grupos[0].itens.length, 2);
   assert.notEqual(grupos[0].itens[0].chave, grupos[0].itens[1].chave);
   assert.equal(recibos[0].competenciaMes, '2026-09');
-  assert.equal(nomeMesComprovante('2026-10'), 'Outubro de 2026');
+  assert.equal(nomeMesComprovante('2026-10'), '10-2026');
 });
 
 test('preserva comprovantes antigos sem mês e trata cadastro no fuso local', () => {

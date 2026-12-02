@@ -1,3 +1,4 @@
+import {dataExibicao} from '../utils/datasExibicao.js';
 import { Icon } from './ui';
 import IdentidadeFuncionario from './IdentidadeFuncionario';
 import { avisarAcao } from '../utils/feedbackAcao';
@@ -35,7 +36,7 @@ export default function PontoTitular({ user, cadastros = [] }) {
   }
   const mostrarResultado = r => {
     if (!vivo.current || !r) return;
-    if (r.status === 'confirmado') { avisarAcao('Marcação confirmada às '+r.hora); setAviso(`Marcação confirmada em ${r.dataKey} às ${r.hora}. Registrada pelo titular para o funcionário selecionado.`); }
+    if (r.status === 'confirmado') { avisarAcao('Marcação confirmada às '+r.hora); setAviso(`Marcação confirmada em ${dataExibicao(r.dataKey)} às ${r.hora}. Registrada pelo titular para o funcionário selecionado.`); }
     else setAviso(r.mensagem || 'Tentativa reconciliada sem nova marcação.');
     setConfirmado(false);
   };

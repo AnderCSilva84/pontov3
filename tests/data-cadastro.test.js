@@ -12,6 +12,6 @@ test('datas opcionais e edição parcial conservam dia, mês e ano sem inventar 
 test('calendário rejeita datas impossíveis e respeita regras de anos bissextos', () => {
   for (const v of ['1985-02-29', '1900-02-29', '2026-04-31', '0000-01-01', '2026-13-01', '2026-01-00', '-02-15', '12/06/1985']) assert.equal(dataCadastroValida(v), false, v);
   for (const v of ['1985-06-12', '2000-02-29', '2024-02-29', '2026-12-31']) assert.equal(dataCadastroValida(v), true, v);
-  assert.equal(exibirDataCadastro('1985-06-12'), '12/06/1985');
+  assert.equal(exibirDataCadastro('1985-06-12'), '12-06-1985');
   assert.equal(exibirDataCadastro(''), '');
 });

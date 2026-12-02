@@ -1,3 +1,4 @@
+import {dataExibicao} from './datasExibicao.js';
 import { carregarLogo } from './exportarPdfListaCompras.js';
 import { entregarPdf, pdfAndroid, registrarPdf, validarPdf } from '../services/pdfArquivos';
 import { collection } from '../services/dadosGrupo';
@@ -21,9 +22,7 @@ function labelAjusteTipo(valor) {
 
 function formatarDataBr(dataIso) {
   if (!dataIso) return "-";
-  const [ano, mes, dia] = String(dataIso).split("-");
-  if (!ano || !mes || !dia) return dataIso;
-  return `${dia}-${mes}-${ano.slice(-2)}`;
+  return dataExibicao(dataIso);
 }
 
 export async function exportarPdfPonto(funcionarioId, nome, dataInicio, dataFim) {

@@ -69,9 +69,7 @@ function dataKeyDeDate(data) {
 
 function formatarDataBr(dataIso) {
   if (!dataIso) return "";
-  const [ano, mes, dia] = String(dataIso).split("-");
-  if (!ano || !mes || !dia) return dataIso;
-  return `${dia}-${mes}-${ano.slice(-2)}`;
+  return dataExibicao(dataIso);
 }
 
 
@@ -302,7 +300,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
       setFuncionarioConsulta(atual => porId.has(atual) ? atual : '');
     }, () => setMensagem('Não foi possível consultar as funcionárias.'));
   }, [administrador, podeAcessarPonto]);
-  const dataHojeExibicao = dataExibicao(agoraNoFusoPonto());
+  const dataHojeExibicao = dataExibicao(dataOperacional());
   const dataHojeKey = dataOperacional();
 
   const cadastroResumo=useMemo(()=>({escala,cargaSegSexMin,cargaSabadoMin,desconsiderarIntervalo,intervaloPrevistoMin,jornadas}),[escala,cargaSegSexMin,cargaSabadoMin,desconsiderarIntervalo,intervaloPrevistoMin,jornadas]);
@@ -857,7 +855,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
           {!loadingLogDia && logDiaSelecionado && (
             <div className="log-detalhe">
               <p className="log-dia">
-                {DIAS_EXIBICAO[logDiaSelecionado.diaSemana]} ({logDiaSelecionado.dataKey})
+                {DIAS_EXIBICAO[logDiaSelecionado.diaSemana]} ({dataExibicao(logDiaSelecionado.dataKey)})
               </p>
               <div className="log-linha">
                 <span>Entrada</span>

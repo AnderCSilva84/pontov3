@@ -4,7 +4,7 @@ import { avisarAcao } from '../utils/feedbackAcao';
 import IdentidadeFuncionario from '../components/IdentidadeFuncionario';
 import { gerirAcesso } from '../services/gestaoAcessos';
 import { criarModeloJornada, validarModeloJornada, cargaNaData, jornadaNaData } from '../../functions/jornada.mjs';
-import { dataHoraExibicao } from '../utils/datasExibicao.js';
+import { dataExibicao, dataHoraExibicao } from '../utils/datasExibicao.js';
 import SenhaInput from '../components/SenhaInput';
 import {cuidadosDisponiveis} from '../utils/edicaoBuild';
 import {coordenadasValidas} from '../utils/mapaLocal';
@@ -44,9 +44,7 @@ function mesAtualISO() {
 
 function formatarDataBr(dataIso) {
   if (!dataIso) return "-";
-  const [ano, mes, dia] = String(dataIso).split("-");
-  if (!ano || !mes || !dia) return dataIso;
-  return `${dia}-${mes}-${ano.slice(-2)}`;
+  return dataExibicao(dataIso);
 }
 
 function dataParaDate(valor) {

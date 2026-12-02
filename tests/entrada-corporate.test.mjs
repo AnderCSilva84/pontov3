@@ -1,3 +1,4 @@
+// Formatadores/saídas PDF intencionalmente migrados: datas-exibicao e datas-contratos cobrem a mudança.
 import {test,after} from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -27,7 +28,7 @@ test('entradas reais mantêm campos, avisos e rotas; contratação pública cont
 });
 test('AST preserva efeitos, handlers, validadores, disabled, funções internas e condições comerciais',()=>{
  const norm=node=>JSON.stringify(node,(key,value)=>['start','end','loc','extra','leadingComments','trailingComments','innerComments'].includes(key)?undefined:value);
- const roots=['Planos','PlanosCatalogo','Ponto','Admin','Login','CadastroGrupo','RecuperarSenha'];
+ const roots=['Planos','PlanosCatalogo','Ponto','Admin','Login','CadastroGrupo','RecuperarSenha','formatarDataBr'];
  function collect(source){const funcs=new Map(),handlers=[],calls=[],campos=[],comercial=[];const walk=(node,parent)=>{if(!node||typeof node!=='object')return;if(node.type==='FunctionDeclaration'&&!roots.includes(node.id.name))funcs.set(node.id.name,norm(node));if(node.type==='JSXAttribute'&&/^on[A-Z]/.test(node.name.name||''))handlers.push(norm(node.value));if(node.type==='JSXAttribute'&&parent?.name?.name!=='Icon'&&['disabled','required','minLength','maxLength','min','max','autoComplete','type','name'].includes(node.name.name))campos.push(norm(node));if(node.type==='CallExpression'&&['useEffect','useMemo','consultarAssinatura','abrirSessaoPlayBilling','playBillingDisponivel','ofertaMensalPlay','login','cadastrarTitular','recuperarSenha','observarCadastroTitular'].includes(node.callee?.name))calls.push(norm(node));if(node.type==='VariableDeclarator'&&['android','dados','oferta','recursos','moeda'].includes(node.id?.name))comercial.push(norm(node));for(const [k,v]of Object.entries(node))if(k!=='loc')Array.isArray(v)?v.forEach(n=>walk(n,node)):walk(v,node);};walk(parse(source,{sourceType:'module',plugins:['jsx']}));return {funcs,handlers,calls,campos,comercial};}
  for(const file of ['src/pages/Planos.jsx','src/components/PlanosCatalogo.jsx','src/pages/Ponto.jsx','src/pages/Admin.jsx','src/pages/Login.jsx','src/pages/CadastroGrupo.jsx','src/pages/RecuperarSenha.jsx']){
   const before=collect(execFileSync('git',['show',`fe254d3:${file}`],{encoding:'utf8'})),now=collect(fs.readFileSync(file,'utf8'));

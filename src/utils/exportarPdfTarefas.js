@@ -1,5 +1,5 @@
 import { carregarLogo } from './exportarPdfListaCompras.js';
-import { dataHoraExibicao } from './datasExibicao.js';
+import { dataExibicao, dataHoraExibicao } from './datasExibicao.js';
 import { entregarPdf, pdfAndroid, registrarPdf, validarPdf } from '../services/pdfArquivos';
 import { collection } from '../services/dadosGrupo';
 import jsPDF from "jspdf";
@@ -36,9 +36,7 @@ function labelDiaSemana(valor) {
 
 function formatarDataBr(dataIso) {
   if (!dataIso) return "-";
-  const [ano, mes, dia] = String(dataIso).split("-");
-  if (!ano || !mes || !dia) return dataIso;
-  return `${dia}-${mes}-${ano.slice(-2)}`;
+  return dataExibicao(dataIso);
 }
 
 function ordenarTarefas(lista) {
