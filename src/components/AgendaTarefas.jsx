@@ -30,7 +30,7 @@ export default function AgendaTarefas({ user, fixas, avulsas, editar, podeEditar
     }catch{setErro('Não foi possível concluir a tarefa. Tente novamente.');}finally{setSalvando('');}
   }
   if (erro) return <Feedback tone="danger">{erro}</Feedback>;
-  if (carregando || podeConcluir && conclusoes.chave !== funcionarioId+'_'+data) return <LoadingState>Carregando tarefas…</LoadingState>;
+  if (carregando || podeConcluir && conclusoes.chave !== funcionarioId+'_'+data) return <LoadingState skeleton>Carregando tarefas…</LoadingState>;
   return <section className="agenda-dia" aria-label="Agenda de tarefas"><TarefasResumo total={itens.length} concluidas={concluidas}/><div className="tarefas-agenda-cabecalho"><div><span className="tarefas-eyebrow">Sua agenda</span><h2>{dataExibicao(data)}</h2></div></div><div className="tarefas-agenda-filtros"><Segmented value={visao} onChange={v=>{setVisao(v);if(v==='hoje')setData(hoje);}} label="Visualização das tarefas" options={[["hoje","Hoje"],["semana","Semana"],["mes","Mês"]]}/>
     <Input label="Data das tarefas" type="date" value={data} onChange={e=>{if(e.target.value)setData(e.target.value);}}/></div>
     {visao==='semana' && <div className="agenda-datas">{semana.map(d=><button key={dataIsoLocal(d)} className={data===dataIsoLocal(d)?'active':''} onClick={()=>setData(dataIsoLocal(d))}><small>{dias[d.getDay()]}</small><b>{d.getDate()}</b></button>)}</div>}

@@ -158,7 +158,7 @@ function LembretesCuidados({ user, onNavigate }) {
     <div className="lembrete-acoes"><button className="btn btn-secondary" disabled={testandoAviso} onClick={async () => { setTestandoAviso(true); setErro(''); setAviso(''); try { await registrarPush(user.uid); await testarPush(); setAviso('Aviso de teste enviado para este celular.'); } catch (e) { setErro(e.message); } finally { setTestandoAviso(false); } }}>{testandoAviso ? 'Testando…' : 'Testar aviso neste celular'}</button></div>
     </details>
     {admin && edicao && <FormLembrete key={edicao.id || `novo-${alvo}`} lembrete={edicao.id ? edicao : null} cuidados={cuidados} pessoas={pessoas} cuidadoInicial={cadastroAtual?.id} ocupado={ocupado} cancelar={() => setEdicao(null)} salvar={dados => executar('salvar', { ...dados, ...(edicao.id ? { id: edicao.id, versao: edicao.versao } : {}) }, 'Lembrete salvo.')} />}
-    {(alvo || cadastroAtual) && carregando && <LoadingState>Carregando lembretes…</LoadingState>}
+    {(alvo || cadastroAtual) && carregando && <LoadingState skeleton>Carregando lembretes…</LoadingState>}
     {(alvo || cadastroAtual) && !carregando && !lista.length && (filtroCuidado==='todos'||atorAtual) && <EmptyState title="Nenhum lembrete neste filtro">Escolha outro filtro para consultar os cuidados disponíveis.</EmptyState>}
     {!carregando && !erroConsulta && lista.length > 0 && <section className="lembretes-acao-dia" aria-label="Ação do dia" aria-live="polite">
       {atual ? <article className="card lembrete-card lembrete-atual" key={atual.id + atual.lembrete.id}>

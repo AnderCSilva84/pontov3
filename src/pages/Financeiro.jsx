@@ -293,7 +293,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
 
     {aba === 'folha' && <section className="admin-section">
       <label className="field"><span>Competência</span><input type="month" value={competenciaFolha} disabled={ocupado} onChange={e => { if (e.target.value) abrirCompetencia(e.target.value); }} /></label>
-      {carregandoFolha && <LoadingState>Carregando folha…</LoadingState>}
+      {carregandoFolha && <LoadingState skeleton>Carregando folha…</LoadingState>}
       {avisoFolha && <Feedback tone="success">{avisoFolha}</Feedback>}
       {folha.pontoRevisaoPendente && <label className="folha-checkbox"><input type="checkbox" checked={folha.confirmarRevisaoPonto===true} onChange={e=>editarFolha({confirmarRevisaoPonto:e.target.checked})} /><span>O ponto foi revisado. Conferi a jornada e atualizei as horas e descontos desta folha.</span></label>}
       {etapaFolha === 0 && <article className="card financeiro-folha-principal"><div className="section-header"><h2>Folha {dataBr(competenciaFolha)}</h2><Badge tone={estadoFolha.status === 'erro' ? 'danger' : estadoFolha.status === 'paga' ? 'success' : estadoFolha.status === 'pronta_pagamento' ? 'neutral' : 'warning'}>{statusFolhaLabel}</Badge></div><FinanceiroIndicadores totais={totais} moeda={moeda} disponivel={Boolean(funcionarioId) && !carregandoFolha && estadoFolha.status !== 'erro' && !totais.erroCalculo && (folhaBloqueada || financeiroCarregado)}/><button className="btn btn-primary" disabled={carregandoFolha || !funcionarioId || estadoFolha.status === 'erro'} onClick={() => setEtapaFolha(folhaBloqueada ? 3 : 1)}>{folhaBloqueada ? 'Ver folha fechada' : estadoFolha.status === 'em_andamento' ? 'Continuar preparação' : 'Preparar folha'}</button></article>}

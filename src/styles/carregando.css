@@ -1,10 +1,7 @@
-.carregando-gatinho{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;background:#082783;color:#fff;text-align:center}.carregando-gatinho p{font-size:16px;margin:0}.carregando-simbolo{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#ff1525;color:#fff}
-.carregando-marca{width:min(240px,60vw);height:auto;aspect-ratio:1;object-fit:contain;flex:none}
-.carregando-simbolo{width:40px;height:40px}
-.carregando-simbolo .ui-icon{width:24px;height:24px;animation:ap1303-relogio 2.4s linear infinite}
-.carregando-gatinho small{color:#e2eaff;max-width:28rem}
-.carregando-gatinho .btn{min-height:44px;padding:10px 16px;border:1px solid var(--border-strong);border-radius:7px;background:white;color:var(--accent-strong);font:inherit;font-weight:600}
-.carregando-marca{border-radius:14px}
-.carregando-offline .carregando-simbolo .ui-icon{animation:none}
-@keyframes ap1303-relogio{to{transform:rotate(360deg)}}
-@media(prefers-reduced-motion:reduce){.carregando-simbolo .ui-icon{animation:none}}
+.carregando-gatinho{min-height:100svh;display:grid;place-items:center;padding:calc(var(--ds-space-6) + env(safe-area-inset-top)) calc(var(--ds-space-4) + env(safe-area-inset-right)) calc(var(--ds-space-6) + env(safe-area-inset-bottom)) calc(var(--ds-space-4) + env(safe-area-inset-left));background:var(--ds-surface-page);color:var(--ds-text-primary)}
+.carregando-painel{display:grid;justify-items:start;gap:var(--ds-space-5);width:min(100%,400px);padding:var(--ds-space-6);border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);background:var(--ds-surface-panel);box-shadow:var(--ds-shadow-card)}
+.carregando-marca{width:100px;height:100px;object-fit:contain;border-radius:var(--ds-radius-card)}
+.carregando-contexto{font-weight:var(--ds-font-weight-action);color:var(--ds-color-primary-deep)}
+.carregando-painel small{color:var(--ds-text-secondary);line-height:var(--ds-line-height-body)}
+.carregando-painel .ds-button{width:100%}.carregando-painel .ds-loading{width:100%}
+.carregando-offline .ds-spinner{animation:none}

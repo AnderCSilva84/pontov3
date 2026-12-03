@@ -1,3 +1,4 @@
+import AuthBrand from '../components/AuthBrand';
 import '../styles/entrada-corporate.css';
 
 import SenhaInput from '../components/SenhaInput';
@@ -26,9 +27,9 @@ export default function Login() {
   }
 
   return (
-    <div className="login-page entrada-corporate">
-      <div className="login-card">
-        <img className="login-marca-app" src="/marca-ta-no-ponto.png" alt="Tá no Ponto"/><h1>Entrar no Tá no Ponto</h1>
+    <div className="login-page entrada-corporate auth-corporate">
+      <main className="page-shell auth-layout"><header><AuthBrand contexto="Painel Administrativo"/></header><section className="login-card card">
+        <h1>Entrar no Tá no Ponto</h1>
         <p className="login-subtitle">Painel Administrativo</p>
 
         <form onSubmit={handleLogin} className="login-form">
@@ -61,10 +62,10 @@ export default function Login() {
           <p className="login-subtitle">Ao entrar, o celular poderá pedir permissão para os avisos do app.</p>
 
           <button type="submit" disabled={loading} className="btn-entrar">
-            {loading ? "Entrando..." : "Entrar"}
+            {loading ? <span className="auth-submit-busy"><span className="ds-spinner" aria-hidden="true"/>Entrando...</span> : "Entrar"}
           </button>
         </form>
-      </div>
+      </section></main>
     </div>
   );
 }

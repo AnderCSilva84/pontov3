@@ -32,8 +32,8 @@ export function SegmentedTabs({value,onChange,options,label,disabled=false,class
 export function Accordion({title,children,className='',...props}) {
   return <details {...props} className={`ds-accordion ${className}`}><summary>{title}</summary><div>{children}</div></details>;
 }
-export function LoadingState({children='Carregando…',className='',...props}) {
-  return <div {...props} className={`ds-loading ${className}`} role="status" aria-live="polite"><span className="ds-spinner" aria-hidden="true"/>{children}</div>;
+export function LoadingState({children='Carregando…',className='',skeleton=false,...props}) {
+  return <div {...props} className={`ds-loading ${skeleton?'ds-loading-skeleton':''} ${className}`} role="status" aria-live="polite" aria-atomic="true"><span className="ds-loading-label"><span className="ds-spinner" aria-hidden="true"/>{children}</span>{skeleton&&<div className="ds-skeleton" aria-hidden="true"><span/><span/><span/></div>}</div>;
 }
 export function Feedback({tone='info',children,className='',...props}) {
   return <div role={tone==='danger'?'alert':'status'} {...props} className={`ds-feedback ds-feedback-${tone} ${className}`}>{children}</div>;

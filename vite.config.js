@@ -24,7 +24,7 @@ function shellManifest() {
     // não pode deixar o bootstrap fora do shell; telas opcionais seguem lazy.
     for(const item of Object.values(bundle))if(item.type==='chunk'&&item.isEntry)
       for(const nome of item.dynamicImports)incluir(nome);
-    const assets=[...necessarios],publicos=['icon-192.png','icon-512.png','marca-ta-no-ponto.png','apple-touch-icon-ta-no-ponto-v1.png','manifest.json'];
+    const assets=[...necessarios],publicos=['bootstrap.css','icon-192.png','icon-512.png','marca-ta-no-ponto.png','apple-touch-icon-ta-no-ponto-v1.png','manifest.json'];
     const hash=createHash('sha256');
     for(const n of [...assets].sort())hash.update(n).update(bundle[n].type==='asset'?bundle[n].source:bundle[n].code);
     for(const n of publicos)hash.update(n).update(readFileSync(new URL('./public/'+n,import.meta.url)));

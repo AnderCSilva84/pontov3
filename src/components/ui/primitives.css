@@ -14,7 +14,13 @@
 .ds-field .ds-field-error{color:var(--ds-color-danger)}.ds-input[aria-invalid=true]{border-color:var(--ds-color-danger);outline:var(--ds-border-width) solid var(--ds-color-danger);outline-offset:0}
 .ds-segmented{display:flex;flex-wrap:wrap;gap:var(--ds-space-1);padding:var(--ds-space-1);background:var(--ds-color-primary-soft);border-radius:var(--ds-radius-action)}.ds-segmented>.ds-button{flex:1 1 auto}
 .ds-accordion{border:var(--ds-border-width) solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);padding:var(--ds-space-4);background:var(--ds-surface-panel)}.ds-accordion>summary{cursor:pointer;min-height:var(--ds-control-min-height);font-weight:var(--ds-font-weight-label)}.ds-accordion>div{padding-top:var(--ds-space-3)}
-.ds-loading{display:flex;align-items:center;gap:var(--ds-space-3);color:var(--ds-text-secondary)}
+.ds-loading{display:flex;align-items:center;gap:var(--ds-space-3);color:var(--ds-text-secondary);padding:var(--ds-space-3) 0;min-width:0;line-height:var(--ds-line-height-body)}
+.ds-loading-label{display:inline-flex;align-items:center;gap:var(--ds-space-3)}
+.ds-loading .ds-spinner{color:var(--ds-color-primary)}
+.ds-loading-skeleton{display:grid;align-items:start;gap:var(--ds-space-4);width:100%}
+.ds-skeleton{display:grid;gap:var(--ds-space-3);width:100%}
+.ds-skeleton>span{display:block;height:16px;border-radius:var(--ds-radius-input);background:var(--ds-surface-subtle)}
+.ds-skeleton>span:first-child{height:64px}.ds-skeleton>span:last-child{width:65%}
 .ds-spinner{display:inline-block;width:1em;height:1em;flex:none;border:2px solid currentColor;border-right-color:transparent;border-radius:var(--ds-radius-pill);animation:ds-spin 1s linear infinite}
 .ds-feedback{padding:var(--ds-space-3) var(--ds-space-4);border-radius:var(--ds-radius-input);overflow-wrap:anywhere;background:var(--ds-color-primary-soft);color:var(--ds-color-primary-deep)}
 .ds-feedback-danger{background:var(--ds-color-danger-soft);color:var(--ds-color-danger)}.ds-feedback-success{background:var(--ds-color-success-soft);color:var(--ds-text-success)}.ds-feedback-warning{background:var(--ds-color-warning-soft);color:var(--ds-color-warning)}

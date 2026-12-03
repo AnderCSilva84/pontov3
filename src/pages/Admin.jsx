@@ -1,3 +1,5 @@
+import {LoadingState} from '../components/ui/primitives';
+import AuthBrand from '../components/AuthBrand';
 import '../styles/entrada-corporate.css';
 import { jornadasParaExibicao, removerProgramacaoFutura } from '../utils/programacaoJornada';
 import { avisarAcao } from '../utils/feedbackAcao';
@@ -1359,11 +1361,9 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
 
   if (!user) {
     return (
-      <div className="page-bg admin-bg entrada-corporate">
-        <main className="page-shell admin-shell">
-          <header className="admin-header">
-            <h1>Escritório</h1>
-          </header>
+      <div className="page-bg admin-bg entrada-corporate auth-corporate">
+        <main className="page-shell admin-shell auth-layout">
+          <header><AuthBrand contexto="Escritório"/></header>
           <section className="card admin-login-card">
             <h2>Acesso ao sistema</h2>
             <p className="text-muted">Entre com seu email e senha para acessar o painel.</p>
@@ -1393,7 +1393,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
               <button type="button" className="compras-link" onClick={() => onNavigate('/recuperar-senha')}>Esqueci minha senha</button>
               <p className="text-muted">Ao entrar, o celular poderá pedir permissão para os avisos do app.</p>
               <button type="submit" className="btn btn-primary" disabled={adminLoading}>
-                {adminLoading ? "Entrando..." : "Entrar"}
+                {adminLoading ? <span className="auth-submit-busy"><span className="ds-spinner" aria-hidden="true"/>Entrando...</span> : "Entrar"}
               </button>
             </form>
           </section>
@@ -1505,7 +1505,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
             <div className="card tarefas-lista">
               <div className="usuarios-expandir"><h2>Usuários cadastrados</h2><Button variant="secondary" className="btn btn-secondary" aria-expanded={mostrarUsuarios} aria-controls="usuarios-cadastrados-conteudo" onClick={() => setMostrarUsuarios((atual) => !atual)}><Icon name="chevron" style={{transform:mostrarUsuarios?'rotate(-90deg)':'rotate(90deg)'}}/><span>{mostrarUsuarios?'Recolher':'Expandir'}</span></Button></div>
               {mostrarUsuarios && <><GestaoFiltrosUsuarios buscaUsuario={buscaUsuario} setBuscaUsuario={setBuscaUsuario} filtroPerfil={filtroPerfil} setFiltroPerfil={setFiltroPerfil} perfis={ROLE_LABELS}/>
-              {loadingUsuarios && <p className="text-muted">Carregando usuários...</p>}
+              {loadingUsuarios && <LoadingState>Carregando usuários...</LoadingState>}
               {!loadingUsuarios && usuarios.length === 0 && (
                 <p className="text-muted">Nenhum usuário encontrado.</p>
               )}
@@ -1709,7 +1709,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
             {ultimaAcao?.data && <span className="text-muted">Data: {formatarDataBr(ultimaAcao.data)}</span>}
           </div>
 
-          {loading && <p className="text-muted">Carregando...</p>}
+          {loading && <LoadingState>Carregando...</LoadingState>}
 
           <div className="filtros-data" role="group" aria-label="Intervalo do detalhamento">
             <input
@@ -1974,7 +1974,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
               </button>
 
               <div className="locais-lista">
-                {loadingLocais && <p className="text-muted">Carregando locais...</p>}
+                {loadingLocais && <LoadingState>Carregando locais...</LoadingState>}
                 {!loadingLocais && locais.length === 0 && (
                   <p className="text-muted">Nenhum local cadastrado ainda.</p>
                 )}
@@ -2168,7 +2168,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
               <button type="button" className="btn btn-success" onClick={carregarAjustesLog}>
                 Atualizar histórico
               </button>
-              {ajustesLogLoading && <p className="text-muted">Carregando histórico...</p>}
+              {ajustesLogLoading && <LoadingState>Carregando histórico...</LoadingState>}
               {ajustesLogErro && <p role="alert" className="mensagem erro">{ajustesLogErro}</p>}
               {!ajustesLogLoading && ajustesLog.length === 0 && (
                 <p className="text-muted">Nenhum ajuste registrado.</p>

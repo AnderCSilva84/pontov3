@@ -1,3 +1,5 @@
+import {LoadingState} from '../components/ui/primitives';
+import AuthBrand from '../components/AuthBrand';
 import '../styles/entrada-corporate.css';
 import modulos from '../../functions/permissoes-modulos.cjs';
 import { cadastroPontoSelecionado } from '../utils/cadastroPonto';
@@ -635,18 +637,13 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
 
   if (!user) {
     return (
-      <div className="page-bg page-ponto ponto-corporate entrada-corporate">
-        <main className="page-shell">
-          <header className="ponto-header page-header">
-            <div className="page-title-row">
-              <img className="login-marca-app" src="/marca-ta-no-ponto.png" alt="Tá no Ponto"/>
-            </div>
-            <p className="page-subtitle">Registro de ponto</p>
-          </header>
+      <div className="page-bg page-ponto ponto-corporate entrada-corporate auth-corporate">
+        <main className="page-shell auth-layout">
+          <header><AuthBrand contexto="Registro de ponto"/></header>
 
           <section className="card status-card">
             <h2>Entrar no ponto</h2>
-            <p className="text-muted">Para reconciliar tentativas salvas, conecte-se e entre na mesma conta e grupo. Sem recuperar o contexto da jornada nesta abertura, não é possível capturar outro ponto offline.</p>
+            <details className="auth-nota"><summary>Sobre registros offline</summary><p className="text-muted">Para reconciliar tentativas salvas, conecte-se e entre na mesma conta e grupo. Sem recuperar o contexto da jornada nesta abertura, não é possível capturar outro ponto offline.</p></details>
             <p className="text-muted">
               Entre com seu email e senha para acessar suas marcacoes, banco de horas e horarios.
             </p>
@@ -681,7 +678,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
               <button type="button" className="btn btn-secondary" onClick={() => onNavigate('/recuperar-senha')}>Esqueci minha senha</button></div>
 
               <button type="submit" className="btn btn-primary" disabled={loadingLogin}>
-                {loadingLogin ? "Entrando..." : "Entrar"}
+                {loadingLogin ? <span className="auth-submit-busy"><span className="ds-spinner" aria-hidden="true"/>Entrando...</span> : "Entrar"}
               </button>
             </form>
           </section>
@@ -777,7 +774,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
         </ResumoTarefas>
 
         <ResumoTarefas titulo="Tarefas avulsas" concluidas={avulsasConcluidasHoje.length} total={tarefasPendentes.length + avulsasConcluidasHoje.length} carregando={loadingTarefas}>
-          {loadingTarefas && <p className="text-muted">Carregando tarefas...</p>}
+          {loadingTarefas && <LoadingState>Carregando tarefas...</LoadingState>}
           {erroTarefas && <p className="mensagem erro">{erroTarefas}</p>}
           {!loadingTarefas && tarefasPendentes.length === 0 && <p className="text-muted">Nenhuma tarefa pendente.</p>}
           {!loadingTarefas && tarefasPendentes.length > 0 && <div className="tarefas-itens">{tarefasPendentes.map((tarefa) => <div key={tarefa.id} className={`tarefas-item ${tarefa.atrasada ? "atrasada" : "vence-hoje"}`}><div><strong>{tarefa.titulo}</strong>{tarefa.solicitadoPorNome && <span className="tarefas-por">Solicitado por: {tarefa.solicitadoPorNome}</span>}{tarefa.dataAgendada && <span className="tarefas-por">Agendada para: {formatarDataBr(tarefa.dataAgendada)}</span>}{tarefa.diaSemana && <span className="tarefas-por">Dia: <span className={tarefa.atrasada ? "tarefas-dia-atrasada" : "tarefas-dia-selecionado"}>{tarefa.diaSemana}</span></span>}</div><button type="button" className="btn btn-secondary tarefas-concluir" disabled={usuarioSemLogin} onClick={() => handleConcluirTarefa(tarefa.id)}>Concluir</button></div>)}</div>}
@@ -846,7 +843,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
 
         <section className="card log-card">
           <h2>Histórico do dia selecionado</h2>
-          {loadingLogDia && <p className="text-muted">Carregando...</p>}
+          {loadingLogDia && <LoadingState>Carregando...</LoadingState>}
 
           {!loadingLogDia && !logDiaSelecionado && (
             <p className="text-muted">Toque em um dia da sua escala para visualizar o log.</p>
