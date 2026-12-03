@@ -76,7 +76,7 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
   try {
     let prova = interpretar(await cliente.consultar(r.token));
     let podeReconhecer = false;
-    if (prova.vigente && prova.estado === 'ativo' && !prova.reconhecida) {
+    if (prova.vigente && ['ativo','cancelamento_agendado'].includes(prova.estado) && !prova.reconhecida) {
       podeReconhecer = await raiz.runTransaction(async tx => {
         const docs = await tx.getAll(...refs, raiz.doc(`assinaturasEntregas/${compraId}`), raiz.doc(`assinaturasGrupos/${r.grupoId}`));
         const { c, recibo, grupo } = conferirContexto(docs, r);
@@ -183,6 +183,9 @@ async function enfileirarEntregaPlay(raiz, compraId, opcoes = {}) {
     const s = await tx.get(ref);
     if (!s.exists) tx.create(ref, { tipo: 'google_play_reconciliacao', origem: 'entrega', compraId,
       estado: 'pendente', criadoEm: agora(), retomarEm: agora() });
+    else if (opcoes.reiniciarConcluida === true && ['concluida','revisao'].includes(s.data().estado)) {
+      tx.update(ref, {estado:'pendente',criadoEm:agora(),retomarEm:agora()});
+    }
   });
   return retomarEventoPlay(raiz, ref, opcoes);
 }

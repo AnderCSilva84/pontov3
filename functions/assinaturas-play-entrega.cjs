@@ -46,7 +46,7 @@ async function entregarCompraPlay(raiz, compraId, { cliente = criarClientePlay()
   if (iniciar !== true) return iniciar;
   try {
     const prova = interpretarCompraPlay(await cliente.consultar(r.token), { uid: r.uid, grupoId: r.grupoId, agora: relogio() });
-    if (prova.teste !== teste || !prova.vigente || prova.estado !== 'ativo') falha('failed-precondition', 'A compra ainda não está ativa.');
+    if (prova.teste !== teste || !prova.vigente || !['ativo','cancelamento_agendado'].includes(prova.estado)) falha('failed-precondition', 'A compra ainda não está ativa.');
     await raiz.runTransaction(async tx => {
       const { recibo } = conferir(await tx.getAll(...refs));
       if (recibo.reconciliacaoLease?.rodada !== rodada || recibo.reconciliacaoLease.ate <= relogio()
@@ -77,6 +77,12 @@ async function processarCompraPlayTeste(raiz, request, opcoes = {}) {
 const entregarCompraPlayTeste = (raiz, compraId, opcoes) => entregarCompraPlay(raiz, compraId, opcoes, true);
 async function processarCompraPlayComercial(raiz, request, opcoes = {}) {
   await verificarCompraPlayComercial(raiz, request, opcoes);
-  return entregarCompraPlay(raiz, `google_play_${hash(request.data.token)}`, opcoes, false);
+  const compraId = `google_play_${hash(request.data.token)}`;
+  const primeiraEntrega = await entregarCompraPlay(raiz, compraId, opcoes, false);
+  // Restauração consulta o estado atual mesmo quando o evento RTDN não chegou.
+  // A fila durável retoma falhas de ACK; nunca reconhecer antes da entrega.
+  const reconciliacao = await require('./assinaturas-play-reconciliacao.cjs').enfileirarEntregaPlay(raiz, compraId, {...opcoes,reiniciarConcluida:true});
+  const entrega = await entregarCompraPlay(raiz, compraId, opcoes, false);
+  return {...entrega,repetida:primeiraEntrega.repetida,reconciliacaoPendente:reconciliacao.estado !== 'concluida'};
 }
 module.exports = { entregarCompraPlayTeste, processarCompraPlayTeste, processarCompraPlayComercial };

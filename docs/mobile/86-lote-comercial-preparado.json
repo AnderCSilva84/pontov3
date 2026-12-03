@@ -1,0 +1,40 @@
+{
+  "data": "03-12-2026",
+  "projeto": "ponto-app-1c55a",
+  "somentePreparacao": true,
+  "autorizaDeploy": false,
+  "entradas": [
+    "consultarAssinatura",
+    "autorizarInicioCompraPlayTeste",
+    "verificarCompraPlayTeste",
+    "processarCompraPlayTeste",
+    "autorizarInicioCompraPlayComercial",
+    "processarCompraPlayComercial",
+    "receberRtdnPlay",
+    "retomarRtdnPlay",
+    "reconhecerEntregaPlay"
+  ],
+  "comandoFuturoNaoExecutado": "firebase deploy --project ponto-app-1c55a --only functions:consultarAssinatura,functions:autorizarInicioCompraPlayTeste,functions:verificarCompraPlayTeste,functions:processarCompraPlayTeste,functions:autorizarInicioCompraPlayComercial,functions:processarCompraPlayComercial,functions:receberRtdnPlay,functions:retomarRtdnPlay,functions:reconhecerEntregaPlay",
+  "naoInclui": [
+    "Rules",
+    "indices",
+    "dados financeiros",
+    "gates/grupos",
+    "PWA",
+    "APK/AAB",
+    "Play Console"
+  ],
+  "hashes": {
+    "functions/index.js": "5735c52a50eea3e109abb8e6b67279861a2f57f694f8dfb06427ce3095763a6f",
+    "functions/assinaturas.cjs": "d25f45d8e1bdee234202014a38aa7a3ee616256283cc835df98f46b0ba68e05f",
+    "functions/assinaturas-play.cjs": "5846fc0f5de1af7b9ccbab823456453c4564486e30517201c9243860a9e25fd6",
+    "functions/assinaturas-play-config.json": "6c6707d62138ec9312738be35d2006803586b8308a45fc21179a7ff1b0a80836",
+    "functions/assinaturas-play-politica.cjs": "592e85331078d276c9f2c2fc4d54c673bd68b570ec4722bb62233b21460463c0",
+    "functions/assinaturas-play-inicio.cjs": "b3b8771154b28753f80fa14bfc35adc1a76c3d90d5023be5f25028a65c46e547",
+    "functions/assinaturas-play-verificacao.cjs": "956fdc8289b2e34aebf3d2a8ba2554da770ca16b6bca798eabb2424ec8a37c62",
+    "functions/assinaturas-play-entrega.cjs": "a32feeed2cd57b934d58fdd0116cf9395b72dad28b663d90e433c854deb30529",
+    "functions/assinaturas-play-reconciliacao.cjs": "1e72631145240ca6b794537b3566bfc136fdb2f140287b214142772512e2640f",
+    "functions/assinaturas-dominio.cjs": "ee174ed4e8c0c9d624b0fc38ac5bc6bf0445acfe513528a41375d88824006844",
+    "functions/assinaturas-planos.json": "143e58b4ba963dcdb4de11c734011f113af7965c7ef767ba89455bf342e9ff32"
+  }
+}

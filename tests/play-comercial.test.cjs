@@ -36,7 +36,7 @@ test('comercial: início separado, entrega atômica, restauração idempotente e
   assert.equal((await autorizarInicioCompraPlayComercial(f.db,inicio,f.agora)).teste,false);
   await reconciliarCompraPlayTeste(f.db,f.compraId,f.opcoes);assert.equal(f.posts(),0);
   const r=await processarCompraPlayComercial(f.db,f.request,f.opcoes);assert.equal(r.teste,false);assert.equal(r.direitosConcedidos,true);
-  const original=structuredClone(f.dados['assinaturasGrupos/g']);assert.equal(original.teste,false);assert.equal(f.posts(),0);
+  const original=structuredClone(f.dados['assinaturasGrupos/g']);assert.equal(original.teste,false);assert.equal(f.posts(),1);
   assert.equal((await processarCompraPlayComercial(f.db,f.request,f.opcoes)).repetida,true);
   assert.deepEqual(f.dados['assinaturasGrupos/g'],original);
   await reconciliarCompraPlayTeste(f.db,f.compraId,f.opcoes);assert.equal(f.posts(),1);
