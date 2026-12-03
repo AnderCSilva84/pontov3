@@ -50,17 +50,17 @@ android {
 
 // Identidade apenas da variante final. Release continua bloqueado abaixo.
 androidComponents {
+    def versaoFinal = providers.provider {
+        new groovy.json.JsonSlurper().parse(rootProject.file('release.local.json'))
+    }
     onVariants(selector().all()) { variant ->
         if (!(variant.buildType in ['release', 'playQa'])) return
         variant.applicationId.set('br.dev.acstech.ap1303')
         variant.outputs.each { output ->
-            output.versionName.set('1.0.0')
+            output.versionName.set(versaoFinal.map { it.versionName as String })
             // Leitura adiada: debug não consome metadados das variantes finais.
             // Release/playQa continuam exigindo o arquivo e as validações abaixo.
-            output.versionCode.set(providers.provider {
-                def releaseConfig = new groovy.json.JsonSlurper().parse(rootProject.file('release.local.json'))
-                releaseConfig.versionCode as Integer
-            })
+            output.versionCode.set(versaoFinal.map { it.versionCode as Integer })
         }
     }
 }

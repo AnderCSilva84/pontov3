@@ -3,6 +3,7 @@ import {pathToFileURL} from 'node:url';
 import process from 'node:process';
 
 // Valida somente arquivos locais. Não inicializa SDK, não consulta rede e não habilita release.
+export const versaoReleaseValida = valor => typeof valor === 'string' && /^\d+\.\d+\.\d+$/.test(valor);
 export function validarConfiguracaoRelease(c,{capacitor={},stamp={},google={},assinatura={},arquivoExiste=existsSync,env={},somenteArtefato=false,canalPlayQa=false}={}){
  const erros=[];
  const exigir=(ok,mensagem)=>{if(!ok)erros.push(mensagem);};
@@ -10,7 +11,7 @@ export function validarConfiguracaoRelease(c,{capacitor={},stamp={},google={},as
  const https=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.includes('.')&&!/^\d+(?:\.\d+){3}$/.test(u.hostname)&&!u.hostname.startsWith('[')&&!u.hostname.endsWith('.local')&&!u.hostname.endsWith('.test')&&!u.hostname.endsWith('.example')&&texto(v);}catch{return false;}};
  exigir(texto(c.nomePublico),'Definir nome público.');
  exigir(texto(c.applicationId)&&/^[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){2,}$/.test(c.applicationId)&&!/(?:\.dev|\.debug|\.test|\.teste)$/.test(c.applicationId),'Definir applicationId definitivo, diferente do pacote debug.');
- exigir(texto(c.versionName)&&/^\d+\.\d+\.\d+$/.test(c.versionName),'Definir versionName de lançamento.');
+ exigir(versaoReleaseValida(c.versionName),'Definir versionName de lançamento.');
  exigir(Number.isSafeInteger(c.versionCode)&&c.versionCode>0,'Definir versionCode positivo e conferir disponibilidade no Play Console.');
  exigir(c.versionCodeDisponivel===true,'Confirmar no Play Console que o versionCode aprovado ainda não foi utilizado.');
  exigir(texto(c.firebaseProjectId)&&!/(demo-|teste|test)/i.test(c.firebaseProjectId),'Definir projeto Firebase final aprovado pelo titular.');

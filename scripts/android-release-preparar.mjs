@@ -5,6 +5,7 @@ import {loadEnv} from 'vite';
 import {resolverAmbiente} from '../src/utils/ambiente.js';
 import {validarIntencaoPlayQa} from './android-play-qa-validacao.mjs';
 import {fingerprintPlayQa} from './android-play-qa-fontes.mjs';
+import {versaoReleaseValida} from './android-release-validacao.mjs';
 
 // Apenas build local. Nao inicializa Firebase, faz deploy ou usa Admin SDK.
 const ler=p=>JSON.parse(readFileSync(p,'utf8').replace(/^\uFEFF/,''));
@@ -14,7 +15,7 @@ if(playQa){const erros=validarIntencaoPlayQa(ler('android/play-qa.local.json'),c
 const tipo=playQa?'playQa':'release';
 const webDir=playQa?'output/play-qa-dist':'dist-android-release';
 const fontePlayQaSha256=playQa?fingerprintPlayQa():null;
-if(c.applicationId!=='br.dev.acstech.ap1303'||c.versionName!=='1.0.0'||!Number.isSafeInteger(c.versionCode)||c.versionCode<1||!c.versionCodeDisponivel||c.firebaseProjectId!=='ponto-app-1c55a'||!c.identidadeAprovada)throw Error('Identidade/destino divergente da decisão aprovada.');
+if(c.applicationId!=='br.dev.acstech.ap1303'||!versaoReleaseValida(c.versionName)||!Number.isSafeInteger(c.versionCode)||c.versionCode<1||!c.versionCodeDisponivel||c.firebaseProjectId!=='ponto-app-1c55a'||!c.identidadeAprovada)throw Error('Identidade/destino divergente da decisão aprovada.');
 const env={...loadEnv('mobile-release',process.cwd(),'VITE_'),VITE_AP1303_DESTINO:'producao'};
 delete env.VITE_EMULATOR_HOST;
 delete env.VITE_TEST_FIREBASE_EMULADORES;
