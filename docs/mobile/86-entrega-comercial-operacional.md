@@ -26,3 +26,9 @@ Logs locais ignorados: `output/monetizacao-integracao-final.log`, `monetizacao-r
 Titular confirma bases mensais existentes ativas e código11 instalado pela Play com a conta licenciada/login fictício. Com autorização específica, agente abre a janela privada para uma primeira compra Prata com meio fictício, acompanha API→direito/cotas→ACK→RTDN e fecha os controles. Não pedir recadastro bancário/produtos/API nem novo pacote para esse teste.
 
 Após esse aceite: validar/autorizar implantação seletiva do circuito comercial e geração da futura candidata com código superior ao maior da Play. Não executar `comercialBundle` enquanto os aceites/configuração comercial permanecerem pendentes. Testes locais aprovados não são autorização de cobrança pública. Trocas/cadeia de tokens continuam conservadoramente bloqueadas conforme85.
+
+## Prontidão autorizada — aguardando disponibilidade
+
+Em 03-12-2026 o titular confirmou os três planos-base ativos por evidência visual própria e autorizou janela privada de30min exclusivamente para fixture/conta licenciada no AAB11, incluindo apenas configurações/implantações indispensáveis. Não houve nova auditoria da Play. Login fictício recuperado diretamente do Auth da fixture já selecionada, sem executar login ou expor senha; nome de usuário não reproduzido no GitHub.
+
+O circuito QA remoto existente atende à primeira compra licenciada; não é necessário implantar o lote comercial86 para abrir esse teste. Gates públicos e privados continuam fechados. Plano privado local atualizado com autorização e `disponibilidadeConfirmada:false`; nenhum horário de abertura foi definido. Por instrução explícita, aguardar a confirmação de disponibilidade do titular antes de executar `abrir` e contar os30min. Não solicitar nova autorização para a mesma janela; a pendência é disponibilidade. Nenhum deploy, compra, AAB ou escrita em produção executado nesta preparação.
