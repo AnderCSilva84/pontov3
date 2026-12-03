@@ -1,3 +1,4 @@
+const { politicaPlay } = require('./assinaturas-play-politica.cjs');
 const { randomUUID } = require('node:crypto');
 const { HttpsError } = require('firebase-functions/v2/https');
 const { interpretarCompraPlay, criarClientePlay, conferirToken, hash, config } = require('./assinaturas-play.cjs');
@@ -9,9 +10,9 @@ const erroSeguro = e => definitivo.has(e?.code) ? e.code : 'unavailable';
 const terminal = Number.MAX_SAFE_INTEGER;
 
 function conferirRecibo(r, compraId) {
-  if (!r || r.versao !== 1 || r.provedor !== 'google_play' || r.pacote !== config.pacote || r.teste !== true
+  if (!r || r.versao !== 1 || r.provedor !== 'google_play' || r.pacote !== config.pacote || typeof r.teste !== 'boolean'
     || typeof r.uid !== 'string' || !r.uid || /\//.test(r.uid) || !grupoValido(r.grupoId)) {
-    throw new HttpsError('failed-precondition', 'Recibo de teste não disponível para reconciliação.');
+    throw new HttpsError('failed-precondition', 'Recibo não disponível para reconciliação.');
   }
   conferirToken(r.token);
   if (compraId !== `google_play_${hash(r.token)}`) throw new HttpsError('failed-precondition', 'Vínculo da compra inválido.');
@@ -22,14 +23,14 @@ function contextoRefs(raiz, r, reciboRef) {
 }
 function conferirContexto(docs, r) {
   const [c, recibo, grupo, vinculo, perfil, exclusao] = docs.map(s => s.data());
-  if (recibo?.token !== r.token || recibo.uid !== r.uid || recibo.grupoId !== r.grupoId || recibo.teste !== true
+  if (recibo?.token !== r.token || recibo.uid !== r.uid || recibo.grupoId !== r.grupoId || recibo.teste !== r.teste
     || recibo.versao !== 1 || recibo.provedor !== 'google_play' || recibo.pacote !== config.pacote
     || grupo?.ativo !== true || grupo.titularUid !== r.uid || vinculo?.ativo !== true || vinculo.grupoId !== r.grupoId
     || perfil?.role !== 'admin' || perfil.ativo === false || exclusao?.etapa != null) {
     throw new HttpsError('permission-denied', 'O vínculo da compra precisa ser revisado.');
   }
-  if (c?.homologacaoAtiva !== true || !Array.isArray(c.gruposPermitidos) || !c.gruposPermitidos.includes(r.grupoId)) {
-    throw new HttpsError('failed-precondition', 'Homologação não habilitada.');
+  if (!politicaPlay(c, r.grupoId, r.teste).habilitada) {
+    throw new HttpsError('failed-precondition', 'Reconciliação não habilitada.');
   }
   return { c, recibo, grupo };
 }
@@ -51,7 +52,7 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
   if (!adquirido) return { estado: 'ocupada' };
   const interpretar = dados => {
     const prova = interpretarCompraPlay(dados, { uid: r.uid, grupoId: r.grupoId, agora: relogio() });
-    if (!prova.teste) throw new HttpsError('failed-precondition', 'A reconciliação aceita somente compras de teste.');
+    if (prova.teste !== r.teste) throw new HttpsError('failed-precondition', 'A compra não corresponde ao circuito autorizado.');
     return prova;
   };
   async function guardar(prova, extra = {}) {
@@ -65,7 +66,7 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
       const atual = docs.at(-1).data();
       const mesmoDireito = atual?.provedor === 'google_play' && atual.compraId === compraId && atual.verificado === true;
       // Atualiza somente direito já entregue desta mesma compra. Nunca cria/ativa grupo nem troca canal/plano.
-      const atualizarDireito = c.direitosHomologados === true && grupo.assinaturasAtivas === true && mesmoDireito
+      const atualizarDireito = politicaPlay(c, r.grupoId, r.teste).direitos && grupo.assinaturasAtivas === true && mesmoDireito
         && atual.plano === prova.plano && (!prova.vigente || prova.reconhecida);
       if (atualizarDireito) tx.update(direitoRef, { estado: prova.estado, inicioEm: prova.inicioEm,
         validoAte: prova.validoAte, renovacaoAutomatica: prova.renovacaoAutomatica, reconciliadoEm: relogio() });
@@ -82,8 +83,9 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
         const entrega = docs.at(-2).data(), assinatura = docs.at(-1).data();
         if (recibo.reconciliacaoLease?.rodada !== rodada || recibo.reconciliacaoLease.ate <= relogio()) throw new HttpsError('aborted', 'Reconciliação substituída.');
         const direitos = resolverAssinatura(assinatura, relogio());
-        const autorizada = c.reconhecimentoTesteAtivo === true && c.direitosHomologados === true && grupo.assinaturasAtivas === true
-          && entrega?.versao === 1 && entrega.confirmada === true && entrega.teste === true && entrega.compraId === compraId
+        const politica = politicaPlay(c, r.grupoId, r.teste);
+        const autorizada = politica.reconhecimento && politica.direitos && grupo.assinaturasAtivas === true
+          && entrega?.versao === 1 && entrega.confirmada === true && entrega.teste === r.teste && entrega.compraId === compraId
           && entrega.uid === r.uid && entrega.grupoId === r.grupoId && entrega.produtoId === prova.produtoId
           && entrega.planoBase === config.planoBase && assinatura?.compraId === compraId && assinatura.provedor === 'google_play'
           && direitos.plano === prova.plano && direitos.validoAte >= prova.validoAte;

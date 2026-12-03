@@ -1,3 +1,4 @@
+const { politicaPlay } = require('./assinaturas-play-politica.cjs');
 const { HttpsError } = require('firebase-functions/v2/https');
 const { bancoDoUsuario } = require('./grupos-contexto.cjs');
 const { catalogo, resolverAssinatura } = require('./assinaturas-dominio.cjs');
@@ -24,8 +25,13 @@ async function consultarAssinatura(raiz, request, agora = Date.now()) {
     const homologacaoPlayDisponivel = modo === 'ativo' && titular && perfil.data().role === 'admin' && !exclusao.data()?.etapa
       && c?.homologacaoAtiva === true && c.entregaTesteAtiva === true && c.direitosHomologados === true
       && c.reconhecimentoTesteAtivo === true && Array.isArray(c.gruposPermitidos) && c.gruposPermitidos.includes(banco.grupoId);
+    const politica = politicaPlay(c, banco.grupoId, false);
+    const contratacaoDisponivel = modo === 'ativo' && titular && perfil.data().role === 'admin' && !exclusao.data()?.etapa
+      && politica.habilitada && politica.inicio && politica.entrega && politica.direitos && politica.reconhecimento && !assinatura.exists;
+    const restauracaoPlayDisponivel = modo === 'ativo' && titular && perfil.data().role === 'admin' && !exclusao.data()?.etapa
+      && politica.habilitada && politica.entrega && politica.direitos && politica.reconhecimento;
     return { modo, assinatura: modo === 'ativo' ? resolverAssinatura(assinatura.data(), agora) : null,
-      titular, catalogo, contratacaoDisponivel: false, homologacaoPlayDisponivel,
+      titular, catalogo, contratacaoDisponivel, restauracaoPlayDisponivel, homologacaoPlayDisponivel,
       inicioCompraPlayDisponivel: homologacaoPlayDisponivel && c.inicioCompraTesteAtivo === true && !assinatura.exists };
   });
 }

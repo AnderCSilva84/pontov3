@@ -4,9 +4,14 @@ import process from 'node:process';
 
 // Valida somente arquivos locais. Não inicializa SDK, não consulta rede e não habilita release.
 export const versaoReleaseValida = valor => typeof valor === 'string' && /^\d+\.\d+\.\d+$/.test(valor);
-export function validarConfiguracaoRelease(c,{capacitor={},stamp={},google={},assinatura={},arquivoExiste=existsSync,env={},somenteArtefato=false,canalPlayQa=false}={}){
+export function validarConfiguracaoRelease(c,{capacitor={},stamp={},google={},assinatura={},arquivoExiste=existsSync,env={},somenteArtefato=false,canalPlayQa=false,billingComercial=false}={}){
  const erros=[];
  const exigir=(ok,mensagem)=>{if(!ok)erros.push(mensagem);};
+ if(billingComercial){
+  exigir(!somenteArtefato&&!canalPlayQa,'Billing comercial não aceita dispensa de artefato ou canal QA.');
+  for(const campo of ['assinaturasComerciaisAprovadas','homologacaoPlayCompraAprovada','backendComprasReaisValidado','planosBaseAtivosConferidos'])exigir(c[campo]===true,'Billing comercial bloqueado: '+campo+'.');
+  exigir(Number.isSafeInteger(c.maiorVersionCodePlay)&&c.maiorVersionCodePlay>=11&&c.versionCode>c.maiorVersionCodePlay,'Conferir maior versionCode Play e usar código superior ao AAB11.');
+ }
  const texto=v=>typeof v==='string'&&v.trim().length>0&&!/exemplo|example|placeholder|definir|pendente/i.test(v);
  const https=v=>{try{const u=new URL(v);return u.protocol==='https:'&&!u.username&&!u.password&&u.hostname.includes('.')&&!/^\d+(?:\.\d+){3}$/.test(u.hostname)&&!u.hostname.startsWith('[')&&!u.hostname.endsWith('.local')&&!u.hostname.endsWith('.test')&&!u.hostname.endsWith('.example')&&texto(v);}catch{return false;}};
  exigir(texto(c.nomePublico),'Definir nome público.');
@@ -40,7 +45,7 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  try{
   const somenteArtefato=process.argv.includes('--artefato-local');
   if(somenteArtefato)console.error('ARTEFATO LOCAL: documentos pendentes não autorizam distribuição ou submissão à Play.');
-  const erros=validarConfiguracaoRelease(ler('android/release.local.json'),{capacitor:ler('android/app/src/release/assets/capacitor.config.json'),stamp:ler('android/app/src/release/assets/public/mobile-build.json'),google:ler('android/app/src/release/google-services.json'),assinatura:ler('android/signing.local.json'),env:process.env,somenteArtefato});
+  const erros=validarConfiguracaoRelease(ler('android/release.local.json'),{capacitor:ler('android/app/src/release/assets/capacitor.config.json'),stamp:ler('android/app/src/release/assets/public/mobile-build.json'),google:ler('android/app/src/release/google-services.json'),assinatura:ler('android/signing.local.json'),env:process.env,somenteArtefato,billingComercial:process.argv.includes('--billing-comercial')});
   for(const erro of erros)console.error('BLOQUEIO: '+erro);
   process.exitCode=erros.length?1:0;
  }catch{console.error('BLOQUEIO: arquivo local inválido; confira o formato sem compartilhar seu conteúdo.');process.exitCode=1;}

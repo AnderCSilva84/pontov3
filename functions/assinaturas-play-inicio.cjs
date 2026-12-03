@@ -1,9 +1,10 @@
 const { HttpsError } = require('firebase-functions/v2/https');
 const { bancoDoUsuario } = require('./grupos-contexto.cjs');
+const { politicaPlay } = require('./assinaturas-play-politica.cjs');
 const { config, hash } = require('./assinaturas-play.cjs');
 
 // Apenas primeira compra QA. Não concede direitos, ativa grupo ou reconhece compra.
-async function autorizarInicioCompraPlayTeste(raiz, request, agora = Date.now()) {
+async function autorizarInicioCompraPlay(raiz, request, agora = Date.now(), teste = true) {
   const d = request.data;
   if (!d || typeof d !== 'object' || Array.isArray(d) || Object.keys(d).length !== 1 || !Object.hasOwn(config.produtos, d.produtoId)) {
     throw new HttpsError('invalid-argument', 'Selecione um produto de teste válido.');
@@ -21,17 +22,18 @@ async function autorizarInicioCompraPlayTeste(raiz, request, agora = Date.now())
       || p?.role !== 'admin' || p.ativo === false || e?.etapa != null) {
       throw new HttpsError('permission-denied', 'Somente o titular ativo pode iniciar este teste.');
     }
-    if (g.assinaturasAtivas !== true || c?.homologacaoAtiva !== true || c.inicioCompraTesteAtivo !== true
-      || c.entregaTesteAtiva !== true || c.direitosHomologados !== true || c.reconhecimentoTesteAtivo !== true
-      || !Array.isArray(c.gruposPermitidos) || !c.gruposPermitidos.includes(grupoId)) {
-      throw new HttpsError('failed-precondition', 'Início de compra de teste desabilitado.');
+    const politica = politicaPlay(c, grupoId, teste);
+    if (g.assinaturasAtivas !== true || !politica.habilitada || !politica.inicio || !politica.entrega || !politica.direitos || !politica.reconhecimento) {
+      throw new HttpsError('failed-precondition', 'Início de compra desabilitado.');
     }
     if (direito) throw new HttpsError('failed-precondition', 'Consulte a assinatura existente antes de outra compra.');
     if (anterior?.ate > agora) throw new HttpsError('resource-exhausted', 'Há uma tentativa recente. Consulte as compras antes de tentar novamente.');
     // Reserva entre aparelhos; inclusive cancelamento/erro mantém a pausa conservadora.
     const ate = agora + 15 * 60000;
     tx.set(reserva, { versao: 1, uid, grupoId, produtoId: d.produtoId, criadoEm: agora, ate });
-    return { autorizada: true, teste: true, produtoId: d.produtoId, validoAte: ate };
+    return { autorizada: true, teste, produtoId: d.produtoId, validoAte: ate };
   });
 }
-module.exports = { autorizarInicioCompraPlayTeste };
+const autorizarInicioCompraPlayTeste = (raiz, request, agora) => autorizarInicioCompraPlay(raiz, request, agora, true);
+const autorizarInicioCompraPlayComercial = (raiz, request, agora) => autorizarInicioCompraPlay(raiz, request, agora, false);
+module.exports = { autorizarInicioCompraPlayTeste, autorizarInicioCompraPlayComercial };

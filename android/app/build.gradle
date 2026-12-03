@@ -2,6 +2,10 @@ apply plugin: 'com.android.application'
 
 // Opt-in restrito à variante Play QA; não muda debug/release público.
 def playQaOptIn = project.findProperty('ap1303PlayQa') == 'true'
+def playComercialOptIn = project.findProperty('ap1303PlayComercial') == 'true'
+if (playComercialOptIn && (playQaOptIn || project.findProperty('ap1303Assinatura') != 'true' || project.findProperty('ap1303ArtefatoLocal') == 'true' || !gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') } || gradle.startParameter.taskNames.any { it.toLowerCase().contains('debug') || it.toLowerCase().contains('playqa') })) {
+    throw new GradleException('Billing comercial exige release assinado, autorização e homologação próprias; não aceita QA/debug/artefato local.')
+}
 if (playQaOptIn && (project.findProperty('ap1303Assinatura') != 'true' || gradle.startParameter.taskNames.any { it.toLowerCase().contains('debug') || it.toLowerCase().contains('release') })) {
     throw new GradleException('Opt-in Play QA exige assinatura autorizada e tarefas somente PlayQa.')
 }
@@ -35,6 +39,7 @@ android {
     buildTypes {
         debug { buildConfigField 'boolean', 'CUIDADOS_DISPONIVEIS', 'true' }
         release {
+            buildConfigField 'boolean', 'BILLING_COMPRAS_HABILITADAS', playComercialOptIn ? 'true' : 'false'
             buildConfigField 'boolean', 'CUIDADOS_DISPONIVEIS', 'false'
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
@@ -94,6 +99,7 @@ def validarReleaseFinal = tasks.register('validarDistribuicaoFinal') {
         def resultado = providers.exec {
             workingDir rootProject.projectDir.parentFile
             def argumentos = [nodeLocal.absolutePath, 'scripts/android-release-validacao.mjs']
+            if (playComercialOptIn) argumentos.add('--billing-comercial')
             if (project.findProperty('ap1303ArtefatoLocal') == 'true') argumentos.add('--artefato-local')
             commandLine argumentos
             ignoreExitValue = true

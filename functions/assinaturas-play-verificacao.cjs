@@ -1,10 +1,11 @@
+const { politicaPlay } = require('./assinaturas-play-politica.cjs');
 const { randomUUID } = require('node:crypto');
 const { HttpsError } = require('firebase-functions/v2/https');
 const { bancoDoUsuario } = require('./grupos-contexto.cjs');
 const { conferirToken, interpretarCompraPlay, criarClientePlay, hash, config } = require('./assinaturas-play.cjs');
 
-// Etapa de homologação: registra prova privada, sem escrever direitos/confirmar compra na loja.
-async function verificarCompraPlayTeste(raiz, request, { cliente = criarClientePlay(), relogio = Date.now, novoId = randomUUID } = {}) {
+// Registra prova privada por circuito, sem escrever direitos/confirmar compra na loja.
+async function verificarCompraPlay(raiz, request, { cliente = criarClientePlay(), relogio = Date.now, novoId = randomUUID } = {}, teste = true) {
   const dados = request.data;
   if (!dados || typeof dados !== 'object' || Array.isArray(dados)
     || Object.keys(dados).length !== 1 || !Object.hasOwn(dados, 'token')) {
@@ -23,9 +24,8 @@ async function verificarCompraPlayTeste(raiz, request, { cliente = criarClienteP
       || !perfil || perfil.ativo === false || perfil.role !== 'admin' || exclusao?.etapa != null) {
       throw new HttpsError('permission-denied', 'Somente o titular ativo deste grupo pode verificar compras.');
     }
-    if (habilitacao?.homologacaoAtiva !== true || !Array.isArray(habilitacao.gruposPermitidos)
-      || !habilitacao.gruposPermitidos.includes(grupoId)) {
-      throw new HttpsError('failed-precondition', 'A homologação de compras não está habilitada para este grupo.');
+    if (!politicaPlay(habilitacao, grupoId, teste).habilitada) {
+      throw new HttpsError('failed-precondition', 'Compras não habilitadas para este grupo.');
     }
   }
   const limiteRef = raiz.doc(`assinaturasEventos/limite_play_${hash(uid)}`);
@@ -41,7 +41,7 @@ async function verificarCompraPlayTeste(raiz, request, { cliente = criarClienteP
   const resposta = await cliente.consultar(dados.token);
   const consultadoEm = relogio();
   const prova = interpretarCompraPlay(resposta, { uid, grupoId, agora: consultadoEm });
-  if (!prova.teste) throw new HttpsError('failed-precondition', 'Esta etapa aceita somente compras de teste da Google Play.');
+  if (prova.teste !== teste) throw new HttpsError('failed-precondition', 'A compra não corresponde ao circuito autorizado.');
   const reciboRef = raiz.doc(`assinaturasCompras/google_play_${hash(dados.token)}`);
   const tentativaRef = reciboRef.collection('validacoes').doc(novoId());
   await raiz.runTransaction(async tx => {
@@ -50,18 +50,20 @@ async function verificarCompraPlayTeste(raiz, request, { cliente = criarClienteP
     autorizar(docs);
     const anterior = docs.at(-1).data();
     if (anterior && (anterior.grupoId !== grupoId || anterior.uid !== uid || anterior.provedor !== 'google_play'
-      || anterior.token !== dados.token || anterior.pacote !== config.pacote)) {
+      || anterior.token !== dados.token || anterior.pacote !== config.pacote || anterior.teste !== teste)) {
       throw new HttpsError('permission-denied', 'A compra já está associada a outro vínculo.');
     }
     // Vínculo imutável. Tentativas são append-only: resposta lenta não sobrescreve estado mais recente.
     if (!anterior) tx.create(reciboRef, { versao: 1, provedor: 'google_play', pacote: config.pacote,
-      uid, grupoId, token: dados.token, criadoEm: consultadoEm, teste: true });
+      uid, grupoId, token: dados.token, criadoEm: consultadoEm, teste });
     tx.create(tentativaRef, { versao: 1, consultadoEm, ...prova, direitosConcedidos: false });
   });
   // Não expõe recibos, conta ofuscada, IDs de pedidos ou detalhes de pagamento.
-  return { verificadaNaLoja: true, teste: true, plano: prova.plano, estado: prova.estado,
+  return { verificadaNaLoja: true, teste, plano: prova.plano, estado: prova.estado,
     vigente: prova.vigente, reconhecida: prova.reconhecida, validoAte: prova.validoAte,
     direitosConcedidos: false, contratacaoDisponivel: false };
 }
 
-module.exports = { verificarCompraPlayTeste };
+const verificarCompraPlayTeste = (raiz, request, opcoes) => verificarCompraPlay(raiz, request, opcoes, true);
+const verificarCompraPlayComercial = (raiz, request, opcoes) => verificarCompraPlay(raiz, request, opcoes, false);
+module.exports = { verificarCompraPlayTeste, verificarCompraPlayComercial };

@@ -1,7 +1,7 @@
 import { ofertaMensalPlay } from './playBilling.js';
 
 // Um dono da ponte por tela. Tokens só em memória; eventos nunca concedem acesso.
-export function criarFluxoCompraTeste({ criarSessao, conferir, autorizar, entregar, aoEstado, relogio = Date.now }) {
+export function criarFluxoCompraTeste({ criarSessao, conferir, autorizar, entregar, aoEstado, relogio = Date.now, teste = true }) {
   let encerrado = false, ocupado = false, aberta = false, nativo = false, loja, mensagem = '', eventos = 0, processando = 0;
   let fila = Promise.resolve();
   const entregues = new Set();
@@ -17,10 +17,10 @@ export function criarFluxoCompraTeste({ criarSessao, conferir, autorizar, entreg
       if (compra.pendente) { pendentes++; continue; }
       if (compra.suspensa || !compra.token || entregues.has(compra.token)) continue;
       const resultado = await entregar(compra.token); validar();
-      if (resultado?.direitosConcedidos === true && resultado.teste === true) { entregues.add(compra.token); confirmadas++; }
+      if (resultado?.direitosConcedidos === true && resultado.teste === teste) { entregues.add(compra.token); confirmadas++; }
     }
     aberta = false;
-    informar(confirmadas ? 'Acesso de teste confirmado pelo servidor. Atualize o plano.'
+    informar(confirmadas ? (teste ? 'Acesso de teste confirmado pelo servidor. Atualize o plano.' : 'Acesso confirmado pelo servidor. Atualize o plano.')
       : pendentes ? 'Pagamento pendente na loja. Nenhum acesso liberado; consulte após a confirmação.'
         : 'Consulta concluída. Nenhum novo acesso confirmado.');
   }
@@ -35,7 +35,7 @@ export function criarFluxoCompraTeste({ criarSessao, conferir, autorizar, entreg
     async carregar() {
       validar(); const c = await sessao.conectar(); validar(); nativo = c?.comprasHabilitadas === true;
       loja = await sessao.consultarProdutos(); validar(); informar(nativo
-        ? 'Confira o meio de pagamento fictício na janela da Play antes de confirmar.'
+        ? (teste ? 'Confira o meio de pagamento fictício na janela da Play antes de confirmar.' : 'Confira o preço e as condições na janela da Play antes de confirmar.')
         : 'Compras desativadas nesta versão. Você pode consultar compras existentes.');
       return loja;
     },
@@ -57,10 +57,10 @@ export function criarFluxoCompraTeste({ criarSessao, conferir, autorizar, entreg
         const rodada = eventos;
         const a = await autorizar(produtoId); validar();
         if (rodada !== eventos) throw Error('A loja mudou durante a autorização. Consulte novamente.');
-        if (a?.autorizada !== true || a.teste !== true || a.produtoId !== produtoId || !(a.validoAte > relogio())) throw Error('Autorização indisponível.');
+        if (a?.autorizada !== true || a.teste !== teste || a.produtoId !== produtoId || !(a.validoAte > relogio())) throw Error('Autorização indisponível.');
         aberta = true;
         await sessao.comprar(produtoId); validar();
-        if (aberta) informar('Janela da Play aberta. Confirme somente com meio de pagamento de teste.');
+        if (aberta) informar(teste ? 'Janela da Play aberta. Confirme somente com meio de pagamento de teste.' : 'Janela da Play aberta. Confira o preço e as condições antes de confirmar.');
       } catch (e) { aberta = false; throw e; }
       finally { ocupado = false; if (!encerrado) informar(); }
     },
