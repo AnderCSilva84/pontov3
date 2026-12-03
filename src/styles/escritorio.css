@@ -10,3 +10,9 @@
 .escritorio-shell :is(button,a,summary):focus-visible,.planos-shell :is(button,a,summary):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(max-width:640px){.escritorio-shell .escritorio-toolbar{grid-template-columns:1fr 1fr}.escritorio-toolbar>.field{grid-column:1/-1}.escritorio-shell .escritorio-toolbar .btn{width:100%;white-space:normal}.folha-bloco-cabecalho{padding:16px 16px 12px}.folha-total-parcelas{padding:12px 16px}.folha-parcelas-lista{padding:0 16px!important}.folha-parcelas-lista li{gap:12px}.folha-bloco-cabecalho h2{font-size:1.0625rem!important}.escritorio-shell .section-header{align-items:flex-start}.escritorio-shell .financeiro-item>.btn{width:100%}}
 @media(max-width:360px){.folha-parcelas-lista li{grid-template-columns:1fr;gap:6px}.escritorio-shell .escritorio-toolbar{grid-template-columns:1fr}}
+.folha-adiantamentos-compacta{margin:12px 0 16px;border:1px solid var(--border);border-radius:12px;background:var(--bg-panel);overflow:hidden}
+.folha-adiantamentos-compacta .folha-bloco-cabecalho{padding:12px}
+.folha-adiantamentos-compacta h3{margin:0;font-size:1rem}
+.folha-adiantamentos-compacta .folha-total-parcelas{padding:12px}
+.folha-adiantamentos-compacta .folha-parcelas-lista{padding:0 12px!important}
+.folha-adiantamentos>.text-muted{padding:0 12px 12px;font-size:.875rem;line-height:1.5}

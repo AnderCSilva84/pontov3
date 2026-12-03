@@ -1,4 +1,5 @@
 import {dataExibicao,competenciaExibicao} from './datasExibicao.js';
+import {rubricasAdiantamentosRecibo} from './adiantamentosFolha.js';
 import { jsPDF } from "jspdf";
 import { autoTable } from "jspdf-autotable";
 import logoUrl from "../assets/ta-no-ponto.png";
@@ -54,14 +55,14 @@ async function gerarContracheque(item) {
   [
     ["010", "Bônus", "bonus", true], ["020", "Horas extras", "horasExtras", true], ["030", "Outros adicionais", "adicionais", true],
     ["101", "Horas devidas", "descontoHoras", false], ["110", "Faltas / atrasos", "faltas", false], ["120", "INSS", "inss", false],
-    ["130", "Vales / adiantamentos", "adiantamentos", false], ["140", "Outros descontos", "outrosDescontos", false],
+    ["130", "Outros adiantamentos (manuais)", "adiantamentos", false], ["140", "Outros descontos", "outrosDescontos", false],
     ["150", "Participação no vale-transporte", "descontoValeTransporte", false],
   ].forEach(([codigo, descricao, campo, provento]) => {
     const valor = numero(item[campo]);
     if (valor) itens.push(linha(codigo, descricao, campo === "descontoHoras" && item.horasDevidas ? `${item.horasDevidas} h` : "", provento ? valor : 0, provento ? 0 : valor));
   });
   if (numero(item.valeTransportePago)) itens.push(["VT", "Vale-transporte antecipado - PAGO", moeda(item.valeTransportePago), "", ""]);
-  for(const p of item.parcelasAdiantamentos||[])itens.push(linha('131',p.descricao||'Vale / adiantamento',`Parcela ${p.numero}/${p.quantidade}`,0,p.valor));
+  for(const p of rubricasAdiantamentosRecibo(item))itens.push(linha('131',p.descricao,p.referencia,0,p.valor));
   const descontosDetalhados = numero(item.descontoHoras) + numero(item.faltas) + numero(item.inss) + numero(item.adiantamentos) + numero(item.adiantamentosAutomaticos) + numero(item.outrosDescontos) + numero(item.descontoValeTransporte);
   if (!descontosDetalhados && totalDescontos) itens.push(linha("199", "Descontos", "", 0, totalDescontos));
 
