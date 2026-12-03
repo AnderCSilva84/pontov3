@@ -1,3 +1,4 @@
+import { identificarContracheque } from '../utils/identificacaoContracheque';
 import {atualizarCompetenciaPagamento,atualizarDataPagamento,totaisFolhaExibida} from '../utils/adiantamentosFolha';
 import FichaFuncionario from '../components/FichaFuncionario';
 import EmpregadorCadastro from '../components/EmpregadorCadastro';
@@ -18,7 +19,7 @@ import { especialInicial } from '../utils/pagamentoEspecial';
 import { PageHeader, Badge, Steps, FinancialSummary, Icon, EmptyState, LoadingState, Feedback } from '../components/ui';
 import { salvarFolhaPagamento } from '../services/folhaPagamento';
 import { useEffect, useMemo, useRef, useState } from "react";
-import { onSnapshot, getDoc } from 'firebase/firestore';
+import { onSnapshot, getDoc, getDocFromServer } from 'firebase/firestore';
 import { criarLancamentoFinanceiro, excluirLancamentoFinanceiro, observarLancamentosFinanceiros, cancelarParcelasAdiantamento } from "../services/financeiro";
 import { calcularBancoHorasMes } from "../services/ponto";
 import { db } from "../services/firebase";
@@ -242,13 +243,17 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
       setDocumento({ titulo: "", tipo: "contrato", url: "", mesReferencia: mesAtual() });
     }, "Informe o funcionário, o mês, um título e um link válido.");
   }
-  function abrirRecibo(item, compartilhar = false) {
+  function abrirRecibo(item, compartilhar = false, atualizarIdentificacao = false) {
+    if (atualizarIdentificacao && !window.confirm('Reemitir com o cadastro atual do empregador? Somente a identificação deste novo PDF será atualizada. Valores, folha e pagamento originais serão preservados.')) return;
+    const identidadeAtual = atualizarIdentificacao || ['nova', 'em_andamento'].includes(item.status);
     const sessaoPdf = registrarPdf({});
     executar(async () => {
       const { gerarReciboFinanceiro } = await import("../utils/exportarReciboFinanceiro");
       const folhaRelacionada = item.tipo === "salario" ? folhas.find((folhaItem) => folhaItem.id === item.folhaId || (folhaItem.funcionarioId === item.funcionarioId && folhaItem.competencia === item.competenciaMes)) : null;
       const funcionarioRelacionado = funcionarios.find((funcionarioItem) => funcionarioItem.id === item.funcionarioId);
-      const arquivo = await gerarReciboFinanceiro({ ...folhaRelacionada, ...item, cargo: item.cargo || funcionarioRelacionado?.cargo, cpf: item.cpf || funcionarioRelacionado?.cpf });
+      const cadastroAtual = identidadeAtual ? (await getDocFromServer(doc(db, 'escritorioConfiguracoes', 'empregador'))).data() : null;
+      const dadosPdf = identificarContracheque({ ...folhaRelacionada, ...item, cargo: item.cargo || funcionarioRelacionado?.cargo, cpf: item.cpf || funcionarioRelacionado?.cpf }, cadastroAtual, identidadeAtual);
+      const arquivo = await gerarReciboFinanceiro(dadosPdf);
       validarPdf(sessaoPdf);
       setRecibo({ ...arquivo, compartilhar, arquivo: typeof File !== "undefined" ? registrarPdf(new File([arquivo.blob], arquivo.nomeArquivo, { type: "application/pdf" })) : null, url: URL.createObjectURL(arquivo.blob) });
     }, "Não foi possível abrir o recibo.", { avisar: false });
@@ -298,6 +303,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
       {avisoFolha && <Feedback tone="success">{avisoFolha}</Feedback>}
       {folha.pontoRevisaoPendente && <label className="folha-checkbox"><input type="checkbox" checked={folha.confirmarRevisaoPonto===true} onChange={e=>editarFolha({confirmarRevisaoPonto:e.target.checked})} /><span>O ponto foi revisado. Conferi a jornada e atualizei as horas e descontos desta folha.</span></label>}
       {etapaFolha === 0 && <article className="card financeiro-folha-principal"><div className="section-header"><h2>Folha {dataBr(competenciaFolha)}</h2><Badge tone={estadoFolha.status === 'erro' ? 'danger' : estadoFolha.status === 'paga' ? 'success' : estadoFolha.status === 'pronta_pagamento' ? 'neutral' : 'warning'}>{statusFolhaLabel}</Badge></div><FinanceiroIndicadores totais={totais} moeda={moeda} disponivel={Boolean(funcionarioId) && !carregandoFolha && estadoFolha.status !== 'erro' && !totais.erroCalculo && (folhaBloqueada || financeiroCarregado)}/><button className="btn btn-primary" disabled={carregandoFolha || !funcionarioId || estadoFolha.status === 'erro'} onClick={() => setEtapaFolha(folhaBloqueada ? 3 : 1)}>{folhaBloqueada ? 'Ver folha fechada' : estadoFolha.status === 'em_andamento' ? 'Continuar preparação' : 'Preparar folha'}</button></article>}
+      {!folhaBloqueada && <button type="button" className="btn btn-secondary" disabled={ocupado || carregandoFolha || !financeiroCarregado || !funcionarioId || empregadorAlterado || !!totais.erroCalculo} onClick={() => abrirRecibo({ ...folha, ...totais, status: estadoFolha.status, tipo: 'salario', funcionarioId, funcionarioNome: funcionario?.nome || '', competenciaMes: competenciaFolha, valor: totais.proventos, valorLiquido: totais.liquido })}>Prévia do contracheque (não registra pagamento)</button>}
       {etapaFolha !== 1 && <ParcelasNaFolha totais={totais}/>}<button type="button" className="btn btn-secondary" disabled={ocupado} onClick={()=>{setAba('pagamentos');setPagamento({...pagamentoInicial(),tipo:'adiantamento',valor:'',competenciaMes:competenciaFolha,primeiraCompetencia:folhaBloqueada?somarMeses(competenciaFolha,1):competenciaFolha});}}>Registrar vale ou adiantamento</button>
       <article className="card folha-transporte"><div className="section-header"><h2>Vale-transporte antecipado</h2><Badge>{totais.valeTransportePago > 0 ? "PAGO" : "Sem antecipações"}</Badge></div><strong>{moeda(totais.valeTransportePago)}</strong><p className="text-muted">{folhaBloqueada ? 'Valor preservado no fechamento.' : 'Atualizado pelos pagamentos desta competência.'} Não será pago novamente com o salário.</p>{!financeiroCarregado && !folhaBloqueada && <p role="status">Carregando pagamentos…</p>}</article>
 
@@ -343,6 +349,7 @@ export default function Financeiro({ user, onNavigate, rotaAtual }) {
           <div className="financeiro-acoes">
             {categoria === "recibo" ? <button type="button" className="btn btn-secondary" disabled={ocupado} onClick={() => abrirRecibo(item)}>Abrir</button> : urlComprovante(item.url) ? <ComprovanteLink url={urlComprovante(item.url)} onErro={setErro}>Abrir</ComprovanteLink> : <button type="button" className="btn btn-secondary" disabled>Link indisponível</button>}
             <button type="button" className="btn btn-secondary" disabled={ocupado} onClick={() => categoria === "recibo" ? abrirRecibo(item, true) : compartilharLink(item)}>Compartilhar</button>
+            {categoria === "recibo" && item.tipo === "salario" && <button type="button" className="btn btn-secondary" disabled={ocupado || empregadorAlterado} onClick={() => abrirRecibo(item, false, true)}>Reemitir com cadastro atual</button>}
             <button type="button" className="btn btn-danger" disabled={ocupado} onClick={() => apagarComprovante(item, categoria)}>Apagar</button>
           </div>
         </article>)}</div>

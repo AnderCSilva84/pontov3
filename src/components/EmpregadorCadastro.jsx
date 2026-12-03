@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { onSnapshot } from 'firebase/firestore';
+import { onSnapshot, getDocFromServer } from 'firebase/firestore';
 import { db } from '../services/firebase';
 import { doc } from '../services/dadosGrupo';
 import { operarEscritorio } from '../services/escritorio';
@@ -15,7 +15,10 @@ export default function EmpregadorCadastro({ onAlterado }) {
   function editar(campo,valor){editando.current=true;onAlterado(true);setSalvo(false);setDados(d=>({...d,[campo]:valor}));}
   async function salvar(e){
     e.preventDefault();setOcupado(true);setErro('');setSalvo(false);
-    try{await operarEscritorio('empregador','empregador',dados);editando.current=false;onAlterado(false);setSalvo(true);}
+    try{await operarEscritorio('empregador','empregador',dados);
+      const confirmado = (await getDocFromServer(doc(db,'escritorioConfiguracoes','empregador'))).data();
+      if (!confirmado?.nome) throw new Error('Cadastro não confirmado');
+      setDados({nome:confirmado.nome,documento:confirmado.documento||'',endereco:confirmado.endereco||''});editando.current=false;onAlterado(false);setSalvo(true);}
     catch{setErro('Não foi possível salvar. Confira os campos e tente novamente. O preenchimento foi preservado.');}
     finally{setOcupado(false);}
   }

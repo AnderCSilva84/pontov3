@@ -66,3 +66,14 @@ test('PDF novo contém a rubrica integral de R$200 e mantém totais congelados',
  assert.match(texto,/Integral/);assert.match(texto,/200,00/);assert.equal(JSON.stringify(item),antes);
  fs.mkdirSync('output/issue30',{recursive:true});fs.writeFileSync('output/issue30/contracheque-ficticio.pdf',bytes);
 });
+
+test('PDF reemitido restaura identificação sem alterar descontos, empregado ou histórico',async()=>{
+ const {identificarContracheque}=await import('../src/utils/identificacaoContracheque.js');
+ const {gerarReciboFinanceiro}=await server.ssrLoadModule('/src/utils/exportarReciboFinanceiro.js');
+ const item={...folha,...total(registros),tipo:'salario',funcionarioNome:'Pessoa Ficticia',cpf:'CPF ficticio',competenciaMes:'2026-11',dataPagamento:'2026-12-03',valorLiquido:1700,empregador:null};
+ const antes=JSON.stringify(item);
+ const novo=identificarContracheque(item,{nome:'Responsavel Ficticio '+ 'Sobrenome '.repeat(10),documento:'Documento ficticio',endereco:'Endereco ficticio '.repeat(15)},true);
+ const arquivo=await gerarReciboFinanceiro(novo),bytes=Buffer.from(await arquivo.blob.arrayBuffer()),texto=bytes.toString('latin1');
+ for(const t of ['Responsavel Ficticio','Documento ficticio','Pessoa Ficticia','CPF ficticio','Integral','200,00','1.700,00'])assert.ok(texto.includes(t),t);
+ assert.equal(JSON.stringify(item),antes);fs.writeFileSync('output/issue30/contracheque-reemitido-ficticio.pdf',bytes);
+});
