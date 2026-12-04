@@ -1,4 +1,4 @@
-const { politicaPlay } = require('./assinaturas-play-politica.cjs');
+const { politicaPlay, homologacaoComercialPrivada } = require('./assinaturas-play-politica.cjs');
 const { randomUUID } = require('node:crypto');
 const { HttpsError } = require('firebase-functions/v2/https');
 const { interpretarCompraPlay, criarClientePlay, hash, config } = require('./assinaturas-play.cjs');
@@ -19,6 +19,7 @@ async function entregarCompraPlay(raiz, compraId, { cliente = criarClientePlay()
     raiz.doc(`vinculosUsuarios/${r.uid}`), raiz.doc(`grupos/${r.grupoId}/users/${r.uid}`), raiz.doc(`contaSolicitacoes/${r.uid}`), direitoRef, entregaRef];
   function conferir(docs) {
     const [c, recibo, grupo, vinculo, perfil, exclusao, direito, entrega] = docs.map(s => s.data());
+    if (r.homologacaoComercialPrivada === true && !homologacaoComercialPrivada(c, r.grupoId, r.uid, relogio())) falha('failed-precondition', 'Janela comercial privada encerrada.');
     const politica = politicaPlay(c, r.grupoId, teste);
     if (!politica.habilitada || !politica.entrega || !politica.direitos || !politica.reconhecimento
       || grupo?.ativo !== true || grupo.assinaturasAtivas !== true) falha('failed-precondition', 'Entrega não habilitada para este grupo.');
@@ -76,13 +77,13 @@ async function processarCompraPlayTeste(raiz, request, opcoes = {}) {
 }
 const entregarCompraPlayTeste = (raiz, compraId, opcoes) => entregarCompraPlay(raiz, compraId, opcoes, true);
 async function processarCompraPlayComercial(raiz, request, opcoes = {}) {
-  await verificarCompraPlayComercial(raiz, request, opcoes);
+  const verificacao = await verificarCompraPlayComercial(raiz, request, opcoes);
   const compraId = `google_play_${hash(request.data.token)}`;
-  const primeiraEntrega = await entregarCompraPlay(raiz, compraId, opcoes, false);
+  const primeiraEntrega = await entregarCompraPlay(raiz, compraId, opcoes, verificacao.teste);
   // Restauração consulta o estado atual mesmo quando o evento RTDN não chegou.
   // A fila durável retoma falhas de ACK; nunca reconhecer antes da entrega.
   const reconciliacao = await require('./assinaturas-play-reconciliacao.cjs').enfileirarEntregaPlay(raiz, compraId, {...opcoes,reiniciarConcluida:true});
-  const entrega = await entregarCompraPlay(raiz, compraId, opcoes, false);
-  return {...entrega,repetida:primeiraEntrega.repetida,reconciliacaoPendente:reconciliacao.estado !== 'concluida'};
+  const entrega = await entregarCompraPlay(raiz, compraId, opcoes, verificacao.teste);
+  return {...entrega,homologacaoPrivada:verificacao.homologacaoPrivada,repetida:primeiraEntrega.repetida,reconciliacaoPendente:reconciliacao.estado !== 'concluida'};
 }
 module.exports = { entregarCompraPlayTeste, processarCompraPlayTeste, processarCompraPlayComercial };

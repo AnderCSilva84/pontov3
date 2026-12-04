@@ -13,4 +13,13 @@ function politicaPlay(c, grupoId, teste = true) {
     direitos: c?.direitosComerciaisHomologados === true, reconhecimento: c?.reconhecimentoComercialAtivo === true,
   };
 }
-module.exports = { politicaPlay };
+function homologacaoComercialPrivada(c, grupoId, uid, agora = Date.now()) {
+  return c?.homologacaoComercialPrivadaAtiva === true
+    && c.homologacaoComercialPrivadaUid === uid
+    && c.gruposPermitidos?.length === 1 && c.gruposPermitidos[0] === grupoId
+    && typeof c.janelaPrivadaACS?.id === 'string' && c.janelaPrivadaACS.id.length > 0
+    && Number.isSafeInteger(c.janelaPrivadaACS.fecharAte) && c.janelaPrivadaACS.fecharAte > agora
+    && ['homologacaoAtiva','inicioCompraTesteAtivo','entregaTesteAtiva','direitosHomologados','reconhecimentoTesteAtivo'].every(k=>c[k]===true)
+    && ['comercialAtivo','inicioCompraComercialAtivo','entregaComercialAtiva','direitosComerciaisHomologados','reconhecimentoComercialAtivo'].every(k=>c[k]!==true);
+}
+module.exports = { politicaPlay, homologacaoComercialPrivada };

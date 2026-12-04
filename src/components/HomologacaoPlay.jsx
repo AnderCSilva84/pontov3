@@ -4,7 +4,7 @@ import { ofertaMensalPlay } from '../utils/playBilling';
 import { mensagemErroCompraPlay } from '../utils/erroCompraPlay';
 import PlanoCompraBotao from './PlanoCompraBotao';
 
-export default function HomologacaoPlay({ user, inicioDisponivel, comercial = false }) {
+export default function HomologacaoPlay({ user, inicioDisponivel, comercial = false, homologacaoPrivada = false }) {
   const fluxo = useRef(null), vivo = useRef(false);
   const [estado, setEstado] = useState({ ocupado: true, mensagem: 'Consultando a loja…' });
   useEffect(() => {
@@ -25,6 +25,7 @@ export default function HomologacaoPlay({ user, inicioDisponivel, comercial = fa
     }
   }
   return <section className="card"><h2>{comercial ? 'Assinatura Google Play' : 'Validação de compras de teste'}</h2>
+    {homologacaoPrivada && <p role="status">Homologação privada: use somente cartão de teste. Nenhuma contratação pública está habilitada.</p>}
     <p>{comercial ? 'A contratação e o acesso são confirmados pelo servidor. Gerencie o cancelamento nas assinaturas da Google Play.' : 'Somente para o grupo de homologação autorizado. O acesso depende da confirmação pelo servidor.'}</p>
     {inicioDisponivel && estado.nativo && <><p>{comercial ? 'Confira o preço mensal e as condições na janela da Google Play antes de confirmar.' : 'Na janela da Play, confirme somente se aparecer um meio de pagamento de teste. Se aparecer cobrança real, cancele.'}</p>
       <div className={comercial ? 'planos-contratacao-grade' : undefined}>{['prata', 'ouro', 'diamante'].map(plano => {

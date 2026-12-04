@@ -67,3 +67,23 @@ test('comercial: cancelamento conserva período pago; expiração não remove ca
   await reconciliarCompraPlayTeste(f.db,f.compraId,f.opcoes);
   assert.equal(f.dados['assinaturasGrupos/g'].estado,'expirado');assert.equal(f.dados['grupos/g/users/u'].ativo,true);
 });
+
+function tornarPrivada(f){
+ for(const k of ['comercialAtivo','inicioCompraComercialAtivo','entregaComercialAtiva','direitosComerciaisHomologados','reconhecimentoComercialAtivo'])f.config[k]=false;
+ Object.assign(f.config,{homologacaoAtiva:true,inicioCompraTesteAtivo:true,entregaTesteAtiva:true,direitosHomologados:true,reconhecimentoTesteAtivo:true,gruposPermitidos:['g'],homologacaoComercialPrivadaAtiva:true,homologacaoComercialPrivadaUid:'u',janelaPrivadaACS:{id:'janela-ficticia',fecharAte:f.agora+1800000}});
+ f.resposta.testPurchase={};return f;
+}
+test('comercial privado: mesmos endpoints/CTAs com compra realmente marcada como teste',async()=>{
+ const f=tornarPrivada(fixture()),dados=await consultarAssinatura(f.db,{auth:{uid:'u'},data:{}},f.agora);
+ assert.equal(dados.homologacaoComercialPrivada,true);assert.equal(dados.homologacaoPlayDisponivel,false);assert.equal(dados.contratacaoDisponivel,true);
+ const a=await autorizarInicioCompraPlayComercial(f.db,{auth:{uid:'u'},data:{produtoId:'ta_no_ponto_prata'}},f.agora);
+ assert.equal(a.teste,true);assert.equal(a.homologacaoPrivada,true);
+ const r=await processarCompraPlayComercial(f.db,f.request,f.opcoes);assert.equal(r.teste,true);assert.equal(r.homologacaoPrivada,true);assert.equal(r.direitosConcedidos,true);
+ assert.equal(f.dados['assinaturasGrupos/g'].teste,true);assert.equal(f.posts(),1);assert.equal(f.config.comercialAtivo,false);
+ assert.equal((await processarCompraPlayComercial(f.db,f.request,f.opcoes)).repetida,true);
+});
+test('comercial privado: conta, prazo, compra real e mudança de janela não passam',async()=>{
+ for(const alterar of [f=>{f.config.homologacaoComercialPrivadaUid='outro';},f=>{f.config.janelaPrivadaACS.fecharAte=f.agora-1;},f=>{delete f.resposta.testPurchase;},f=>{f.opcoes.cliente.consultar=async()=>{f.config.homologacaoComercialPrivadaAtiva=false;return f.resposta;};}]){
+ const f=tornarPrivada(fixture());alterar(f);await assert.rejects(processarCompraPlayComercial(f.db,f.request,f.opcoes));assert.ok(!f.dados['assinaturasGrupos/g']);assert.equal(f.posts(),0);
+ }
+});

@@ -26,7 +26,7 @@ function abrirFluxoCompraPlay(user, aoEstado, teste) {
     if (auth.currentUser?.uid !== user.uid || obterGrupoAtual() !== user.grupoId) throw Error('A sessão mudou. Abra os planos novamente.');
   };
   conferir();
-  return criarFluxoCompraTeste({ criarSessao: abrirSessaoPlayBilling, conferir, aoEstado, teste,
+  return criarFluxoCompraTeste({ criarSessao: abrirSessaoPlayBilling, conferir, aoEstado, teste, permitirHomologacaoPrivada: !teste,
     autorizar: async produtoId => (await httpsCallable(functions, teste ? 'autorizarInicioCompraPlayTeste' : 'autorizarInicioCompraPlayComercial')({ produtoId })).data,
     entregar: async token => (await httpsCallable(functions, teste ? 'processarCompraPlayTeste' : 'processarCompraPlayComercial', { timeout: 60000 })({ token })).data });
 }

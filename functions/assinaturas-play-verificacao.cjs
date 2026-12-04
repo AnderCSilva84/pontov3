@@ -1,4 +1,4 @@
-const { politicaPlay } = require('./assinaturas-play-politica.cjs');
+const { politicaPlay, homologacaoComercialPrivada } = require('./assinaturas-play-politica.cjs');
 const { randomUUID } = require('node:crypto');
 const { HttpsError } = require('firebase-functions/v2/https');
 const { bancoDoUsuario } = require('./grupos-contexto.cjs');
@@ -18,12 +18,18 @@ async function verificarCompraPlay(raiz, request, { cliente = criarClientePlay()
   const grupoId = banco.grupoId;
   const refs = [raiz.doc('assinaturasConfiguracao/google_play'), raiz.doc(`grupos/${grupoId}`),
     raiz.doc(`vinculosUsuarios/${uid}`), banco.doc(`users/${uid}`), raiz.doc(`contaSolicitacoes/${uid}`)];
+  const circuitoTeste = teste;
+  let modoInicial = null, homologacaoPrivada = false;
   function autorizar(docs) {
     const [habilitacao, grupo, vinculo, perfil, exclusao] = docs.map(s => s.data());
     if (grupo?.ativo !== true || grupo.titularUid !== uid || vinculo?.ativo !== true || vinculo.grupoId !== grupoId
       || !perfil || perfil.ativo === false || perfil.role !== 'admin' || exclusao?.etapa != null) {
       throw new HttpsError('permission-denied', 'Somente o titular ativo deste grupo pode verificar compras.');
     }
+    const privado = !circuitoTeste && homologacaoComercialPrivada(habilitacao, grupoId, uid, relogio());
+    const selecionado = circuitoTeste || privado;
+    if (modoInicial !== null && modoInicial !== selecionado) throw new HttpsError('aborted', 'A janela mudou. Consulte novamente.');
+    modoInicial = selecionado; teste = selecionado; homologacaoPrivada = privado;
     if (!politicaPlay(habilitacao, grupoId, teste).habilitada) {
       throw new HttpsError('failed-precondition', 'Compras não habilitadas para este grupo.');
     }
@@ -55,11 +61,11 @@ async function verificarCompraPlay(raiz, request, { cliente = criarClientePlay()
     }
     // Vínculo imutável. Tentativas são append-only: resposta lenta não sobrescreve estado mais recente.
     if (!anterior) tx.create(reciboRef, { versao: 1, provedor: 'google_play', pacote: config.pacote,
-      uid, grupoId, token: dados.token, criadoEm: consultadoEm, teste });
+      uid, grupoId, token: dados.token, criadoEm: consultadoEm, teste, homologacaoComercialPrivada:homologacaoPrivada });
     tx.create(tentativaRef, { versao: 1, consultadoEm, ...prova, direitosConcedidos: false });
   });
   // Não expõe recibos, conta ofuscada, IDs de pedidos ou detalhes de pagamento.
-  return { verificadaNaLoja: true, teste, plano: prova.plano, estado: prova.estado,
+  return { verificadaNaLoja: true, teste, homologacaoPrivada, plano: prova.plano, estado: prova.estado,
     vigente: prova.vigente, reconhecida: prova.reconhecida, validoAte: prova.validoAte,
     direitosConcedidos: false, contratacaoDisponivel: false };
 }

@@ -1,4 +1,4 @@
-const { politicaPlay } = require('./assinaturas-play-politica.cjs');
+const { politicaPlay, homologacaoComercialPrivada } = require('./assinaturas-play-politica.cjs');
 const { randomUUID } = require('node:crypto');
 const { HttpsError } = require('firebase-functions/v2/https');
 const { interpretarCompraPlay, criarClientePlay, conferirToken, hash, config } = require('./assinaturas-play.cjs');
@@ -21,7 +21,7 @@ function contextoRefs(raiz, r, reciboRef) {
   return [raiz.doc(CONFIG), reciboRef, raiz.doc(`grupos/${r.grupoId}`),
     raiz.doc(`vinculosUsuarios/${r.uid}`), raiz.doc(`grupos/${r.grupoId}/users/${r.uid}`), raiz.doc(`contaSolicitacoes/${r.uid}`)];
 }
-function conferirContexto(docs, r) {
+function conferirContexto(docs, r, agora) {
   const [c, recibo, grupo, vinculo, perfil, exclusao] = docs.map(s => s.data());
   if (recibo?.token !== r.token || recibo.uid !== r.uid || recibo.grupoId !== r.grupoId || recibo.teste !== r.teste
     || recibo.versao !== 1 || recibo.provedor !== 'google_play' || recibo.pacote !== config.pacote
@@ -29,6 +29,7 @@ function conferirContexto(docs, r) {
     || perfil?.role !== 'admin' || perfil.ativo === false || exclusao?.etapa != null) {
     throw new HttpsError('permission-denied', 'O vínculo da compra precisa ser revisado.');
   }
+  if (r.homologacaoComercialPrivada === true && !homologacaoComercialPrivada(c, r.grupoId, r.uid, agora)) throw new HttpsError('failed-precondition', 'Janela comercial privada encerrada.');
   if (!politicaPlay(c, r.grupoId, r.teste).habilitada) {
     throw new HttpsError('failed-precondition', 'Reconciliação não habilitada.');
   }
@@ -44,7 +45,7 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
   const refs = contextoRefs(raiz, r, ref), rodada = novoId();
   const adquirido = await raiz.runTransaction(async tx => {
     const docs = await tx.getAll(...refs);
-    const { recibo } = conferirContexto(docs, r);
+    const { recibo } = conferirContexto(docs, r, relogio());
     if (recibo.reconciliacaoLease?.ate > relogio()) return false;
     tx.update(ref, { reconciliacaoLease: { rodada, ate: relogio() + 90000 } });
     return true;
@@ -59,7 +60,7 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
     return raiz.runTransaction(async tx => {
       const direitoRef = raiz.doc(`assinaturasGrupos/${r.grupoId}`);
       const docs = await tx.getAll(...refs, direitoRef);
-      const { recibo, c, grupo } = conferirContexto(docs, r);
+      const { recibo, c, grupo } = conferirContexto(docs, r, relogio());
       if (recibo.reconciliacaoLease?.rodada !== rodada || recibo.reconciliacaoLease.ate <= relogio()) {
         throw new HttpsError('aborted', 'A reconciliação foi substituída.');
       }
@@ -79,7 +80,7 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
     if (prova.vigente && ['ativo','cancelamento_agendado'].includes(prova.estado) && !prova.reconhecida) {
       podeReconhecer = await raiz.runTransaction(async tx => {
         const docs = await tx.getAll(...refs, raiz.doc(`assinaturasEntregas/${compraId}`), raiz.doc(`assinaturasGrupos/${r.grupoId}`));
-        const { c, recibo, grupo } = conferirContexto(docs, r);
+        const { c, recibo, grupo } = conferirContexto(docs, r, relogio());
         const entrega = docs.at(-2).data(), assinatura = docs.at(-1).data();
         if (recibo.reconciliacaoLease?.rodada !== rodada || recibo.reconciliacaoLease.ate <= relogio()) throw new HttpsError('aborted', 'Reconciliação substituída.');
         const direitos = resolverAssinatura(assinatura, relogio());

@@ -1,6 +1,6 @@
 const { HttpsError } = require('firebase-functions/v2/https');
 const { bancoDoUsuario } = require('./grupos-contexto.cjs');
-const { politicaPlay } = require('./assinaturas-play-politica.cjs');
+const { politicaPlay, homologacaoComercialPrivada } = require('./assinaturas-play-politica.cjs');
 const { config, hash } = require('./assinaturas-play.cjs');
 
 // Apenas primeira compra QA. Não concede direitos, ativa grupo ou reconhece compra.
@@ -22,7 +22,9 @@ async function autorizarInicioCompraPlay(raiz, request, agora = Date.now(), test
       || p?.role !== 'admin' || p.ativo === false || e?.etapa != null) {
       throw new HttpsError('permission-denied', 'Somente o titular ativo pode iniciar este teste.');
     }
-    const politica = politicaPlay(c, grupoId, teste);
+    const homologacaoPrivada = !teste && homologacaoComercialPrivada(c, grupoId, uid, agora);
+    const testeEfetivo = teste || homologacaoPrivada;
+    const politica = politicaPlay(c, grupoId, testeEfetivo);
     if (g.assinaturasAtivas !== true || !politica.habilitada || !politica.inicio || !politica.entrega || !politica.direitos || !politica.reconhecimento) {
       throw new HttpsError('failed-precondition', 'Início de compra desabilitado.');
     }
@@ -31,7 +33,7 @@ async function autorizarInicioCompraPlay(raiz, request, agora = Date.now(), test
     // Reserva entre aparelhos; inclusive cancelamento/erro mantém a pausa conservadora.
     const ate = agora + 15 * 60000;
     tx.set(reserva, { versao: 1, uid, grupoId, produtoId: d.produtoId, criadoEm: agora, ate });
-    return { autorizada: true, teste, produtoId: d.produtoId, validoAte: ate };
+    return { autorizada: true, teste:testeEfetivo, homologacaoPrivada, produtoId: d.produtoId, validoAte: ate };
   });
 }
 const autorizarInicioCompraPlayTeste = (raiz, request, agora) => autorizarInicioCompraPlay(raiz, request, agora, true);

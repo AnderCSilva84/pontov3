@@ -1,4 +1,4 @@
-const { politicaPlay } = require('./assinaturas-play-politica.cjs');
+const { politicaPlay, homologacaoComercialPrivada } = require('./assinaturas-play-politica.cjs');
 const { HttpsError } = require('firebase-functions/v2/https');
 const { bancoDoUsuario } = require('./grupos-contexto.cjs');
 const { catalogo, resolverAssinatura } = require('./assinaturas-dominio.cjs');
@@ -22,16 +22,17 @@ async function consultarAssinatura(raiz, request, agora = Date.now()) {
     const modo = grupo.data().assinaturasAtivas === true ? 'ativo' : 'transicao';
     const titular = grupo.data().titularUid === request.auth.uid;
     const c = configuracao.data();
-    const homologacaoPlayDisponivel = modo === 'ativo' && titular && perfil.data().role === 'admin' && !exclusao.data()?.etapa
+    const privado = homologacaoComercialPrivada(c, banco.grupoId, request.auth.uid, agora);
+    const homologacaoPlayDisponivel = !privado && modo === 'ativo' && titular && perfil.data().role === 'admin' && !exclusao.data()?.etapa
       && c?.homologacaoAtiva === true && c.entregaTesteAtiva === true && c.direitosHomologados === true
       && c.reconhecimentoTesteAtivo === true && Array.isArray(c.gruposPermitidos) && c.gruposPermitidos.includes(banco.grupoId);
-    const politica = politicaPlay(c, banco.grupoId, false);
+    const politica = politicaPlay(c, banco.grupoId, privado);
     const contratacaoDisponivel = modo === 'ativo' && titular && perfil.data().role === 'admin' && !exclusao.data()?.etapa
       && politica.habilitada && politica.inicio && politica.entrega && politica.direitos && politica.reconhecimento && !assinatura.exists;
     const restauracaoPlayDisponivel = modo === 'ativo' && titular && perfil.data().role === 'admin' && !exclusao.data()?.etapa
       && politica.habilitada && politica.entrega && politica.direitos && politica.reconhecimento;
     return { modo, assinatura: modo === 'ativo' ? resolverAssinatura(assinatura.data(), agora) : null,
-      titular, catalogo, contratacaoDisponivel, restauracaoPlayDisponivel, homologacaoPlayDisponivel,
+      titular, catalogo, homologacaoComercialPrivada:privado, contratacaoDisponivel, restauracaoPlayDisponivel, homologacaoPlayDisponivel,
       inicioCompraPlayDisponivel: homologacaoPlayDisponivel && c.inicioCompraTesteAtivo === true && !assinatura.exists };
   });
 }

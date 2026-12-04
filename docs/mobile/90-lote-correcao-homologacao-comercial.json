@@ -1,0 +1,43 @@
+{
+  "data": "04-12-2026",
+  "projeto": "ponto-app-1c55a",
+  "autorizaDeploy": false,
+  "finalidade": "Homologação privada pelos endpoints e CTAs comerciais sem falsificar compra de teste",
+  "entradas": [
+    "consultarAssinatura",
+    "autorizarInicioCompraPlayTeste",
+    "verificarCompraPlayTeste",
+    "processarCompraPlayTeste",
+    "autorizarInicioCompraPlayComercial",
+    "processarCompraPlayComercial",
+    "receberRtdnPlay",
+    "retomarRtdnPlay",
+    "reconhecerEntregaPlay"
+  ],
+  "hashes": {
+    "functions/index.js": "5735c52a50eea3e109abb8e6b67279861a2f57f694f8dfb06427ce3095763a6f",
+    "functions/assinaturas.cjs": "68c7a1a39f4b07530c240d490a4866af242b690162f97c4165f39b43509fdc15",
+    "functions/assinaturas-play.cjs": "5846fc0f5de1af7b9ccbab823456453c4564486e30517201c9243860a9e25fd6",
+    "functions/assinaturas-play-config.json": "6c6707d62138ec9312738be35d2006803586b8308a45fc21179a7ff1b0a80836",
+    "functions/assinaturas-play-politica.cjs": "a8edd7923ca8eee2fc21344ea7fbfcd87739f3eeab56f2af20c94d1eca216912",
+    "functions/assinaturas-play-inicio.cjs": "d952a22540f36be506bd721d851ad920245b0d1fd25715794571bcf4fc168bc7",
+    "functions/assinaturas-play-verificacao.cjs": "1f5d1d4b064b4137db42a83d7736cd821390970b17f4bfb5a968f9a86521cc17",
+    "functions/assinaturas-play-entrega.cjs": "44cb45b352875243f9ab3e8975db5eaf3816311474cb0c43972800418efae51f",
+    "functions/assinaturas-play-reconciliacao.cjs": "ea413d21240640f32183e6c825986662e6ad65b113e505b0ac64319321b1322c",
+    "functions/assinaturas-dominio.cjs": "ee174ed4e8c0c9d624b0fc38ac5bc6bf0445acfe513528a41375d88824006844",
+    "functions/assinaturas-planos.json": "143e58b4ba963dcdb4de11c734011f113af7965c7ef767ba89455bf342e9ff32"
+  },
+  "gatesPublicos": "permanecer fechados",
+  "novoAabNecessario": true,
+  "aab12Preservar": true,
+  "camposPrivadosAdicionais": [
+    "homologacaoComercialPrivadaAtiva",
+    "homologacaoComercialPrivadaUid"
+  ],
+  "restricoes": [
+    "uma fixture/conta explícita",
+    "janela com prazo válido",
+    "nenhuma compra real aceita na sessão fictícia",
+    "não apagar compra/direito anterior"
+  ]
+}
