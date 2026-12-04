@@ -1440,7 +1440,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
         {normalizeRole(user.role) === ROLE_ADMIN && (
           <div className="admin-atalhos">
             <button type="button" className="btn btn-secondary admin-financeiro-link" onClick={() => onNavigate && onNavigate("/admin/financeiro")}><Icon name="file"/><span>Escritório contábil</span></button>
-            <button type="button" className="btn btn-secondary" onClick={() => onNavigate?.('/historico-contabil')}>Histórico contábil</button>
+            <button type="button" className="btn btn-secondary" onClick={() => onNavigate?.('/historico-contabil')}><Icon name="history"/><span>Histórico contábil</span></button>
             <button type="button" className={`btn admin-ponto-link ${mostrarAdmPonto ? "btn-primary" : "btn-secondary"}`} onClick={() => setMostrarAdmPonto((atual) => !atual)} aria-expanded={mostrarAdmPonto}><Icon name="clock"/><span>{mostrarAdmPonto ? "Fechar ponto e configurações" : "Ponto, ajustes e locais"}</span></button>
           </div>
         )}
@@ -1452,7 +1452,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
               <span className="section-sub">Crie acessos para administrador, funcionário e consulta</span>
             </div>
 
-            <Accordion className="card gestao-categoria" title="+ Novo usuário"><form className="filtros-card" onSubmit={handleCriarUsuario}>
+            <Accordion className="card gestao-categoria" title="Novo usuário"><form className="filtros-card" onSubmit={handleCriarUsuario}>
               <label className="field">
                 <span>Nome</span>
                 <input
