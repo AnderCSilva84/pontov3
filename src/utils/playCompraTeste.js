@@ -1,7 +1,7 @@
 import { ofertaMensalPlay } from './playBilling.js';
 
 // Um dono da ponte por tela. Tokens só em memória; eventos nunca concedem acesso.
-export function criarFluxoCompraTeste({ criarSessao, conferir, autorizar, entregar, aoEstado, relogio = Date.now, teste = true, permitirHomologacaoPrivada = false }) {
+export function criarFluxoCompraTeste({ criarSessao, conferir, autorizar, entregar, aoEstado, aoAcessoConfirmado = () => {}, relogio = Date.now, teste = true, permitirHomologacaoPrivada = false }) {
   let encerrado = false, ocupado = false, aberta = false, nativo = false, loja, mensagem = '', eventos = 0, processando = 0;
   let fila = Promise.resolve();
   const entregues = new Set();
@@ -24,6 +24,7 @@ export function criarFluxoCompraTeste({ criarSessao, conferir, autorizar, entreg
     informar(confirmadas ? (teste ? 'Acesso de teste confirmado pelo servidor. Atualize o plano.' : 'Acesso confirmado pelo servidor. Atualize o plano.')
       : pendentes ? 'Pagamento pendente na loja. Nenhum acesso liberado; consulte após a confirmação.'
         : 'Consulta concluída. Nenhum novo acesso confirmado.');
+    if (confirmadas) aoAcessoConfirmado();
   }
   function enfileirar(r) {
     eventos++; processando++;
@@ -60,7 +61,13 @@ export function criarFluxoCompraTeste({ criarSessao, conferir, autorizar, entreg
         if (rodada !== eventos) throw Error('A loja mudou durante a autorização. Consulte novamente.');
         if (a?.autorizada !== true || !compraCompativel(a) || a.produtoId !== produtoId || !(a.validoAte > relogio())) throw Error('Autorização indisponível.');
         aberta = true;
-        await sessao.comprar(produtoId); validar();
+        const abertura = await sessao.comprar(produtoId); validar();
+        // Falhas imediatas de launchBillingFlow não geram necessariamente callback.
+        if (abertura && (abertura.codigo !== 0 || abertura.aberta !== true)) {
+          aberta = false;
+          informar('A Google Play não abriu a contratação. Consulte as compras antes de tentar novamente.');
+          return;
+        }
         if (aberta) informar(teste ? 'Janela da Play aberta. Confirme somente com meio de pagamento de teste.' : 'Janela da Play aberta. Confira o preço e as condições antes de confirmar.');
       } catch (e) { aberta = false; throw e; }
       finally { ocupado = false; if (!encerrado) informar(); }

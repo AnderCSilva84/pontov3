@@ -4,7 +4,7 @@ import { setImmediate as turno } from 'node:timers/promises';
 import { criarFluxoCompraTeste } from '../src/utils/playCompraTeste.js';
 
 function fixture() {
-  const estados = [], entregas = [], pagamentos = [], autorizacoes = [];
+  const estados = [], entregas = [], pagamentos = [], autorizacoes = [], confirmacoes = [];
   let opcoes, mudou = false;
   const config = { nativo: true, compras: { compras: [], outrasContas: 0 }, autorizar: null, entregar: null };
   const produto = 'ta_no_ponto_prata';
@@ -13,15 +13,16 @@ function fixture() {
       conectar: async () => ({ comprasHabilitadas: config.nativo }),
       consultarProdutos: async () => ({ produtos: [{ produtoId: produto, ofertas: [{ planoBase: 'mensal', preco: 'R$ 14,90' }] }] }),
       consultarCompras: async () => config.compras,
-      comprar: async id => { assert.equal(opcoes.podeComprar(), true); pagamentos.push(id); },
+      comprar: async id => { assert.equal(opcoes.podeComprar(), true); pagamentos.push(id); return config.retornoCompra; },
       encerrar: async () => {},
     }; },
     conferir: () => { if (mudou) throw Error('sessão mudou'); },
     autorizar: async id => { autorizacoes.push(id); return config.autorizar ? config.autorizar() : { autorizada: true, teste: true, produtoId: id, validoAte: 2000 }; },
     entregar: async token => { entregas.push(token); return config.entregar ? config.entregar() : { direitosConcedidos: true, teste: true }; },
     aoEstado: e => estados.push(e),
+    aoAcessoConfirmado: () => confirmacoes.push(true),
   });
-  return { fluxo, config, produto, pagamentos, autorizacoes, entregas, estados, emitir: r => opcoes.aoCompras(r), trocar: () => { mudou = true; } };
+  return { fluxo, config, produto, pagamentos, autorizacoes, entregas, estados, confirmacoes, emitir: r => opcoes.aoCompras(r), trocar: () => { mudou = true; } };
 }
 test('QA: gate nativo e oferta ausente impedem autorização e compra', async () => {
   const f = fixture(); f.config.nativo = false; await f.fluxo.carregar();
@@ -76,4 +77,23 @@ test('QA: resposta sem comprovação de teste nunca anuncia acesso confirmado', 
 test('QA: consulta de loja incompleta não autoriza nova compra', async () => {
   const f = fixture(); await f.fluxo.carregar(); f.config.compras = {};
   await assert.rejects(f.fluxo.comprar(f.produto), /incompleta/); assert.equal(f.autorizacoes.length, 0);
+});
+
+test('retorno imediato de falha da Play libera a interface sem conceder acesso', async () => {
+  const f = fixture(); f.config.retornoCompra = { codigo: 3, aberta: false };
+  await f.fluxo.carregar(); await f.fluxo.comprar(f.produto);
+  assert.equal(f.estados.at(-1).ocupado, false);
+  assert.equal(f.entregas.length, 0);
+  assert.doesNotMatch(f.estados.at(-1).mensagem, /Janela da Play aberta/);
+});
+
+test('atualização do plano só é solicitada após confirmação do servidor e não duplica em restauração', async () => {
+  const f = fixture(); await f.fluxo.carregar();
+  f.config.compras = { compras: [{ token: 'compra-confirmada' }], outrasContas: 0 };
+  f.config.entregar = async () => ({ direitosConcedidos: false, teste: true });
+  await f.fluxo.consultar(); assert.equal(f.confirmacoes.length, 0);
+  f.config.entregar = async () => ({ direitosConcedidos: true, teste: true });
+  await f.fluxo.consultar(); assert.equal(f.confirmacoes.length, 1);
+  await f.fluxo.consultar(); assert.equal(f.confirmacoes.length, 1);
+  await f.fluxo.encerrar();
 });

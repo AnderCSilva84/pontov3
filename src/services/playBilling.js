@@ -20,19 +20,19 @@ export function abrirSessaoPlayBilling(opcoes = {}) {
   });
 }
 
-function abrirFluxoCompraPlay(user, aoEstado, teste) {
+function abrirFluxoCompraPlay(user, aoEstado, teste, aoAcessoConfirmado) {
   if (!playBillingDisponivel()) throw Error('Teste disponível somente no Android.');
   const conferir = () => {
     if (auth.currentUser?.uid !== user.uid || obterGrupoAtual() !== user.grupoId) throw Error('A sessão mudou. Abra os planos novamente.');
   };
   conferir();
-  return criarFluxoCompraTeste({ criarSessao: abrirSessaoPlayBilling, conferir, aoEstado, teste, permitirHomologacaoPrivada: !teste,
+  return criarFluxoCompraTeste({ criarSessao: abrirSessaoPlayBilling, conferir, aoEstado, aoAcessoConfirmado, teste, permitirHomologacaoPrivada: !teste,
     autorizar: async produtoId => (await httpsCallable(functions, teste ? 'autorizarInicioCompraPlayTeste' : 'autorizarInicioCompraPlayComercial')({ produtoId })).data,
     entregar: async token => (await httpsCallable(functions, teste ? 'processarCompraPlayTeste' : 'processarCompraPlayComercial', { timeout: 60000 })({ token })).data });
 }
 
-export const abrirFluxoCompraTestePlay = (user, aoEstado) => abrirFluxoCompraPlay(user, aoEstado, true);
-export const abrirFluxoCompraComercialPlay = (user, aoEstado) => abrirFluxoCompraPlay(user, aoEstado, false);
+export const abrirFluxoCompraTestePlay = (user, aoEstado, aoAcessoConfirmado) => abrirFluxoCompraPlay(user, aoEstado, true, aoAcessoConfirmado);
+export const abrirFluxoCompraComercialPlay = (user, aoEstado, aoAcessoConfirmado) => abrirFluxoCompraPlay(user, aoEstado, false, aoAcessoConfirmado);
 
 export async function restaurarComprasTestePlay(user) {
   const conferir = () => {
