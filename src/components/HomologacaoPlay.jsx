@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { abrirFluxoCompraTestePlay, abrirFluxoCompraComercialPlay } from '../services/playBilling';
 import { ofertaMensalPlay } from '../utils/playBilling';
+import { mensagemErroCompraPlay } from '../utils/erroCompraPlay';
+import PlanoCompraBotao from './PlanoCompraBotao';
 
 export default function HomologacaoPlay({ user, inicioDisponivel, comercial = false }) {
   const fluxo = useRef(null), vivo = useRef(false);
@@ -18,17 +20,18 @@ export default function HomologacaoPlay({ user, inicioDisponivel, comercial = fa
     try {
       if (produtoId) await controle?.comprar(produtoId);
       else await controle?.consultar();
-    } catch {
-      if (vivo.current && fluxo.current === controle) setEstado(e => ({ ...e, mensagem: 'Operação não concluída. Consulte as compras com a mesma conta antes de tentar novamente.' }));
+    } catch (erro) {
+      if (vivo.current && fluxo.current === controle) setEstado(e => ({ ...e, mensagem: mensagemErroCompraPlay(erro) }));
     }
   }
   return <section className="card"><h2>{comercial ? 'Assinatura Google Play' : 'Validação de compras de teste'}</h2>
     <p>{comercial ? 'A contratação e o acesso são confirmados pelo servidor. Gerencie o cancelamento nas assinaturas da Google Play.' : 'Somente para o grupo de homologação autorizado. O acesso depende da confirmação pelo servidor.'}</p>
     {inicioDisponivel && estado.nativo && <><p>{comercial ? 'Confira o preço mensal e as condições na janela da Google Play antes de confirmar.' : 'Na janela da Play, confirme somente se aparecer um meio de pagamento de teste. Se aparecer cobrança real, cancele.'}</p>
-      {['prata', 'ouro', 'diamante'].map(plano => {
+      <div className={comercial ? 'planos-contratacao-grade' : undefined}>{['prata', 'ouro', 'diamante'].map(plano => {
         const id = `ta_no_ponto_${plano}`, oferta = ofertaMensalPlay(estado.loja, id);
+        if (comercial) return <PlanoCompraBotao key={id} plano={plano} preco={oferta?.preco} disabled={estado.ocupado || !oferta} onClick={() => executar(id)} />;
         return <button key={id} className="btn btn-secondary" disabled={estado.ocupado || !oferta} onClick={() => executar(id)}>{comercial ? 'Assinar' : 'Testar'} {plano} {oferta?.preco || '— indisponível'}</button>;
-      })}</>}
+      })}</div></>}
     <button className="btn btn-secondary" disabled={estado.ocupado && !estado.nativo} onClick={() => executar()}>{comercial ? 'Restaurar compras' : 'Consultar compras de teste'}</button>
     {estado.mensagem && <p role="status">{estado.mensagem}</p>}
   </section>;

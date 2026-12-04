@@ -24,3 +24,19 @@
 .planos-corporate .planos-shell > .card .btn {min-height:44px;margin:4px;}
 .planos-corporate :is(button,summary):focus-visible {outline:var(--ds-focus-width) solid var(--ds-color-focus);outline-offset:var(--ds-focus-offset);}
 @media(max-width:767px){.planos-corporate .planos-status{padding:16px}.planos-corporate .planos-visao{gap:10px}.planos-corporate .planos-visao > .ui-icon{padding:8px}.planos-corporate .planos-cartao{gap:12px}.planos-corporate .planos-preco{font-size:1.875rem}.planos-corporate .planos-preco-indisponivel{font-size:1.125rem}}
+
+.planos-corporate .planos-contratacao-grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-block:16px}
+.planos-corporate .planos-oferta{display:flex;flex-direction:column;gap:12px;padding:16px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);background:var(--ds-surface-panel);min-width:0}
+.planos-corporate .planos-oferta h3,.planos-corporate .planos-oferta p{margin:0}
+.planos-corporate .planos-oferta p{font-size:.875rem;color:var(--ds-text-secondary);line-height:1.5;flex:1}
+.planos-corporate .planos-oferta-ouro{border:2px solid #102F86}
+.planos-corporate .planos-recomendado{align-self:flex-start;background:var(--ds-color-primary-soft);color:#102F86;border-radius:var(--ds-radius-input);padding:5px 10px;font-size:.8125rem;font-weight:700}
+.planos-corporate .planos-assinar{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:76px;margin-top:auto;padding:16px;border:0;border-radius:var(--ds-radius-input);color:#fff;text-align:left;font:inherit;font-weight:700;cursor:pointer}
+.planos-corporate .planos-assinar strong{display:block;font-size:1.25rem;line-height:1.5}
+.planos-corporate .planos-assinar-prata{background:#475569}
+.planos-corporate .planos-assinar-ouro{background:#102F86}
+.planos-corporate .planos-assinar-diamante{background:#0B1F4D}
+.planos-corporate .planos-assinar:hover:not(:disabled){filter:brightness(1.08)}
+.planos-corporate .planos-assinar:disabled{opacity:.65;cursor:not-allowed}
+.planos-corporate .planos-assinar:focus-visible{outline:var(--ds-focus-width) solid var(--ds-color-focus);outline-offset:var(--ds-focus-offset)}
+@media(max-width:767px){.planos-corporate .planos-contratacao-grade{grid-template-columns:minmax(0,1fr)}}
