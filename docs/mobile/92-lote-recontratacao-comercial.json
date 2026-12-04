@@ -1,0 +1,49 @@
+{
+  "data": "04-12-2026",
+  "projeto": "ponto-app-1c55a",
+  "autorizaDeploy": false,
+  "finalidade": "Recontrata??o segura de vencidas e bloqueio de callbacks substitu?dos",
+  "entradas": [
+    "consultarAssinatura",
+    "autorizarInicioCompraPlayTeste",
+    "verificarCompraPlayTeste",
+    "processarCompraPlayTeste",
+    "autorizarInicioCompraPlayComercial",
+    "processarCompraPlayComercial",
+    "receberRtdnPlay",
+    "retomarRtdnPlay",
+    "reconhecerEntregaPlay"
+  ],
+  "hashes": {
+    "functions/index.js": "edcda7bef806b5a2b996da09218d739ac4b9843ce75ddfaafc98a13b1da19afe",
+    "functions/assinaturas.cjs": "2c318ac12fae90414b963fa537f1499c3a08f1fd0369159d01aa2a4e98dba675",
+    "functions/assinaturas-play.cjs": "66d3cb16b7655115ea89ed1840ab87f3f8ba344c6e6edba07cc4c696dece62e3",
+    "functions/assinaturas-play-config.json": "6c6707d62138ec9312738be35d2006803586b8308a45fc21179a7ff1b0a80836",
+    "functions/assinaturas-play-politica.cjs": "a8edd7923ca8eee2fc21344ea7fbfcd87739f3eeab56f2af20c94d1eca216912",
+    "functions/assinaturas-play-inicio.cjs": "ff40c3610787f203337e8b3e821a8926104f8296bae4883c2ac18af7f9958778",
+    "functions/assinaturas-play-verificacao.cjs": "4c1de751171baf20b1fc49b1aa84fb30813dd2a5e07567d3775c94b6a8d76854",
+    "functions/assinaturas-play-entrega.cjs": "d99839970d2300d6241c9397331bbc9c88a4cf608cd264b626b61a4c5d79b13c",
+    "functions/assinaturas-play-reconciliacao.cjs": "2d90db5f299565750cc63bfbf2c3da3eb9147397ba92359143cb0464cf67a52a",
+    "functions/assinaturas-dominio.cjs": "ee174ed4e8c0c9d624b0fc38ac5bc6bf0445acfe513528a41375d88824006844",
+    "functions/assinaturas-planos.json": "143e58b4ba963dcdb4de11c734011f113af7965c7ef767ba89455bf342e9ff32",
+    "functions/assinaturas-play-recontratacao.cjs": "fbcfe97b572e0d126943aee87de10bf187aac46771d9cd99b7d0c7e63190d8bb"
+  },
+  "gatesPublicos": "permanecer fechados",
+  "novoAabNecessario": true,
+  "aab12Preservar": true,
+  "camposPrivadosAdicionais": [
+    "homologacaoComercialPrivadaAtiva",
+    "homologacaoComercialPrivadaUid"
+  ],
+  "restricoes": [
+    "uma fixture/conta explícita",
+    "janela com prazo válido",
+    "nenhuma compra real aceita na sessão fictícia",
+    "não apagar compra/direito anterior"
+  ],
+  "alteracoesIdentidade": {
+    "autorizarInicioCompraPlayTeste": "assinaturas-play@ponto-app-1c55a.iam.gserviceaccount.com",
+    "autorizarInicioCompraPlayComercial": "assinaturas-play@ponto-app-1c55a.iam.gserviceaccount.com"
+  },
+  "motivoIdentidade": "Consulta da assinatura anterior à Developer API antes de autorizar novo checkout; sem novos papéis/chaves"
+}

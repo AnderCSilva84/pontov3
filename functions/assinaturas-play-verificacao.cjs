@@ -46,7 +46,9 @@ async function verificarCompraPlay(raiz, request, { cliente = criarClientePlay()
   });
   const resposta = await cliente.consultar(dados.token);
   const consultadoEm = relogio();
-  const prova = interpretarCompraPlay(resposta, { uid, grupoId, agora: consultadoEm });
+  const reciboExistente = (await raiz.doc(`assinaturasCompras/google_play_${hash(dados.token)}`).get()).data();
+  const anteriorDireito = await require('./assinaturas-play-recontratacao.cjs').conferirAnterior(raiz,grupoId,uid,`google_play_${hash(dados.token)}`,teste,cliente,consultadoEm);
+  const prova = interpretarCompraPlay(resposta, { uid, grupoId, agora: consultadoEm, tokenAnteriorPermitido:anteriorDireito?.token || reciboExistente?.tokenAnteriorPermitido || null });
   if (prova.teste !== teste) throw new HttpsError('failed-precondition', 'A compra não corresponde ao circuito autorizado.');
   const reciboRef = raiz.doc(`assinaturasCompras/google_play_${hash(dados.token)}`);
   const tentativaRef = reciboRef.collection('validacoes').doc(novoId());

@@ -67,6 +67,36 @@ test('comercial: transações reais em Firestore local isolado', {skip:!process.
     await receberRtdnPlay(db,evento,f.opcoes);await receberRtdnPlay(db,evento,f.opcoes);assert.equal(f.posts(),1);
     await reconciliarCompraPlayTeste(db,f.compraId,f.opcoes);assert.equal((await f.direito()).plano,'prata');
   });
+
+  await t.test('recontratação vencida preserva histórico, entrega uma vez e ignora callbacks antigos',async()=>{
+    const f=await fixture();await processarCompraPlayComercial(db,f.request,f.opcoes);
+    const antigo=await f.direito(),novoToken='novo_'+randomUUID(),novoId='google_play_'+hash(novoToken);
+    f.avancar(700000);
+    const consultaAntiga=f.opcoes.cliente.consultar,antiga=await consultaAntiga();antiga.subscriptionState='SUBSCRIPTION_STATE_EXPIRED';
+    const nova=structuredClone(antiga);nova.subscriptionState='SUBSCRIPTION_STATE_ACTIVE';nova.startTime=new Date(f.agora()-1000).toISOString();nova.lineItems[0].expiryTime=new Date(f.agora()+3600000).toISOString();nova.linkedPurchaseToken=f.token;
+    let reconhecida=false;
+    f.opcoes.cliente.consultar=async token=>token===f.token?antiga:{...nova,acknowledgementState:reconhecida?'ACKNOWLEDGEMENT_STATE_ACKNOWLEDGED':'ACKNOWLEDGEMENT_STATE_PENDING'};
+    f.opcoes.cliente.reconhecer=async token=>{assert.equal(token,novoToken);assert.equal((await db.doc('assinaturasEntregas/'+novoId).get()).data()?.confirmada,true);reconhecida=true;};
+    assert.equal((await autorizarInicioCompraPlayComercial(db,{auth:{uid:f.uid},data:{produtoId:'ta_no_ponto_prata'}},f.agora(),f.opcoes)).autorizada,true);
+    const request={auth:{uid:f.uid},data:{token:novoToken}};
+    assert.equal((await processarCompraPlayComercial(db,request,f.opcoes)).direitosConcedidos,true);
+    assert.equal((await f.direito()).compraId,novoId);assert.equal((await db.doc('assinaturasGrupos/'+f.grupoId+'/historico/'+f.compraId).get()).data().compraId,antigo.compraId);
+    assert.equal((await db.doc('assinaturasCompras/'+f.compraId).get()).data().substituidaPor,novoId);
+    assert.equal((await processarCompraPlayComercial(db,request,f.opcoes)).repetida,true);
+    const antes=await f.direito();await reconciliarCompraPlayTeste(db,f.compraId,f.opcoes);assert.deepEqual(await f.direito(),antes);
+    assert.equal((await db.collection('assinaturasEntregas').where('grupoId','==',f.grupoId).get()).size,2);
+  });
+  await t.test('recontratação não confia só no vencimento local: renovada/pendente/conta alheia não substitui',async()=>{
+    for(const caso of ['renovada','pendente','conta','concorrente']){
+      const f=await fixture();await processarCompraPlayComercial(db,f.request,f.opcoes);f.avancar(700000);
+      const antes=await f.direito(),old=await f.opcoes.cliente.consultar();old.subscriptionState=caso==='renovada'?'SUBSCRIPTION_STATE_ACTIVE':'SUBSCRIPTION_STATE_EXPIRED';if(caso==='renovada')old.lineItems[0].expiryTime=new Date(f.agora()+100000).toISOString();
+      const novo={...structuredClone(old),subscriptionState:caso==='pendente'?'SUBSCRIPTION_STATE_PENDING':'SUBSCRIPTION_STATE_ACTIVE',startTime:new Date(f.agora()-1000).toISOString()};novo.lineItems[0].expiryTime=new Date(f.agora()+3600000).toISOString();if(caso==='conta')novo.externalAccountIdentifiers.obfuscatedExternalAccountId=contaPlay('outra',f.grupoId);
+      const nt='n_'+randomUUID();f.opcoes.cliente.consultar=async token=>token===f.token?old:novo;
+      if(caso==='concorrente')await db.doc('assinaturasGrupos/'+f.grupoId).update({validoAte:f.agora()+3600000});
+      await assert.rejects(processarCompraPlayComercial(db,{auth:{uid:f.uid},data:{token:nt}},f.opcoes));
+      assert.equal((await f.direito()).compraId,antes.compraId);assert.equal((await db.collection('assinaturasEntregas').where('grupoId','==',f.grupoId).get()).size,1);
+    }
+  });
   await t.test('script administrativo abre/fecha somente fixture e preserva direito criado durante teste',async()=>{
     const f=await fixture();await db.doc(`grupos/${f.grupoId}`).update({assinaturasAtivas:false});
     await db.doc('assinaturasConfiguracao/google_play').delete();

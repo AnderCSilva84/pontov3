@@ -23,6 +23,7 @@ function contextoRefs(raiz, r, reciboRef) {
 }
 function conferirContexto(docs, r, agora) {
   const [c, recibo, grupo, vinculo, perfil, exclusao] = docs.map(s => s.data());
+  if (recibo?.substituidaPor) throw new HttpsError('failed-precondition', 'Compra j? substitu?da.');
   if (recibo?.token !== r.token || recibo.uid !== r.uid || recibo.grupoId !== r.grupoId || recibo.teste !== r.teste
     || recibo.versao !== 1 || recibo.provedor !== 'google_play' || recibo.pacote !== config.pacote
     || grupo?.ativo !== true || grupo.titularUid !== r.uid || vinculo?.ativo !== true || vinculo.grupoId !== r.grupoId
@@ -42,6 +43,7 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
   const ref = raiz.doc(`assinaturasCompras/${compraId}`), r = (await ref.get()).data();
   if (!r) return { estado: 'aguardando_vinculo' };
   conferirRecibo(r, compraId);
+  if(r.substituidaPor)return {estado:"concluida",compraSubstituida:true};
   const refs = contextoRefs(raiz, r, ref), rodada = novoId();
   const adquirido = await raiz.runTransaction(async tx => {
     const docs = await tx.getAll(...refs);
@@ -52,7 +54,7 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
   });
   if (!adquirido) return { estado: 'ocupada' };
   const interpretar = dados => {
-    const prova = interpretarCompraPlay(dados, { uid: r.uid, grupoId: r.grupoId, agora: relogio() });
+    const prova = interpretarCompraPlay(dados, { uid: r.uid, grupoId: r.grupoId, agora: relogio(), tokenAnteriorPermitido:r.tokenAnteriorPermitido || null });
     if (prova.teste !== r.teste) throw new HttpsError('failed-precondition', 'A compra não corresponde ao circuito autorizado.');
     return prova;
   };
@@ -65,7 +67,7 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
         throw new HttpsError('aborted', 'A reconciliação foi substituída.');
       }
       const atual = docs.at(-1).data();
-      const mesmoDireito = atual?.provedor === 'google_play' && atual.compraId === compraId && atual.verificado === true;
+      const mesmoDireito = atual?.teste === r.teste && atual?.provedor === 'google_play' && atual.compraId === compraId && atual.verificado === true;
       // Atualiza somente direito já entregue desta mesma compra. Nunca cria/ativa grupo nem troca canal/plano.
       const atualizarDireito = politicaPlay(c, r.grupoId, r.teste).direitos && grupo.assinaturasAtivas === true && mesmoDireito
         && atual.plano === prova.plano && (!prova.vigente || prova.reconhecida);

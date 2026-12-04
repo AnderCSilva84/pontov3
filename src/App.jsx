@@ -23,7 +23,7 @@ import {App as AppNativo} from '@capacitor/app';
 // O projeto FCM dedicado usa dados emulados; somente o destino demo exclui a ponte.
 const androidPush = () => ambiente.destino !== 'emuladores' && androidPushDisponivel();
 
-const NoBolsoConnection=lazy(()=>import('./pages/NoBolsoConnection'));
+const NoBolsoConnection=import.meta.env.VITE_AP1303_EDICAO === 'android-sem-cuidados' ? null : lazy(()=>import('./pages/NoBolsoConnection'));
 const CadastroGrupo=lazy(()=>import('./pages/CadastroGrupo'));
 const Conta=lazy(()=>import('./pages/Conta'));
 const Planos=lazy(()=>import('./pages/Planos'));
@@ -90,7 +90,7 @@ function AppConteudo({ user }) {
   if (user === undefined) return <CarregandoGatinho />;
   if (rotaAtual === '/historico-contabil') return user === undefined ? <CarregandoGatinho /> : user && role === ROLE_ADMIN ? <HistoricoContabil key={`${user.uid}:${user.grupoId}`} user={user} onNavigate={navegarPara} /> : <PaginaNaoEncontrada onNavigate={navegarPara} />;
   if (rotaAtual === '/meus-comprovantes' && user?.grupoId && (role === 'funcionario' || user.funcionarioId)) return <MeusComprovantes user={user} onNavigate={navegarPara} />;
-  if (rotaAtual === "/integracoes/no-bolso") return <NoBolsoConnection user={user} onNavigate={navegarPara} />;
+  if (import.meta.env.VITE_AP1303_EDICAO !== "android-sem-cuidados" && rotaAtual === "/integracoes/no-bolso") return <NoBolsoConnection user={user} onNavigate={navegarPara} />;
 
   if (user && role !== ROLE_ADMIN && rotaEfetiva === "/admin/financeiro") {
     return <Admin user={user} onNavigate={navegarPara} rotaAtual="/admin" />;

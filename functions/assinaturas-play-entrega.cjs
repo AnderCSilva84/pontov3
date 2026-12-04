@@ -14,9 +14,11 @@ async function entregarCompraPlay(raiz, compraId, { cliente = criarClientePlay()
   if (!r || r.versao !== 1 || r.teste !== teste || r.provedor !== 'google_play' || r.pacote !== config.pacote
     || !/^[\w-]{1,128}$/.test(r.grupoId || '') || typeof r.uid !== 'string' || !r.uid || r.uid.includes('/')
     || typeof r.token !== 'string' || compraId !== `google_play_${hash(r.token)}`) falha('failed-precondition', 'Compra não vinculada.');
+  if(r.substituidaPor) return {direitosConcedidos:false,repetida:true,teste,compraSubstituida:true};
   const direitoRef = raiz.doc(`assinaturasGrupos/${r.grupoId}`), entregaRef = raiz.doc(`assinaturasEntregas/${compraId}`);
   const refs = [raiz.doc('assinaturasConfiguracao/google_play'), ref, raiz.doc(`grupos/${r.grupoId}`),
     raiz.doc(`vinculosUsuarios/${r.uid}`), raiz.doc(`grupos/${r.grupoId}/users/${r.uid}`), raiz.doc(`contaSolicitacoes/${r.uid}`), direitoRef, entregaRef];
+  const anterior = await require('./assinaturas-play-recontratacao.cjs').conferirAnterior(raiz,r.grupoId,r.uid,compraId,teste,cliente,relogio());
   function conferir(docs) {
     const [c, recibo, grupo, vinculo, perfil, exclusao, direito, entrega] = docs.map(s => s.data());
     if (r.homologacaoComercialPrivada === true && !homologacaoComercialPrivada(c, r.grupoId, r.uid, relogio())) falha('failed-precondition', 'Janela comercial privada encerrada.');
@@ -27,14 +29,16 @@ async function entregarCompraPlay(raiz, compraId, { cliente = criarClientePlay()
       || perfil?.role !== 'admin' || perfil.ativo === false || exclusao?.etapa != null
       || recibo?.uid !== r.uid || recibo.grupoId !== r.grupoId || recibo.token !== r.token || recibo.teste !== teste
       || recibo.provedor !== r.provedor || recibo.pacote !== r.pacote || recibo.versao !== 1) falha('permission-denied', 'O vínculo da compra mudou.');
-    // Troca de compra/canal exige reconciliação própria, mesmo após expiração.
-    if (direito && (direito.compraId !== compraId || direito.provedor !== 'google_play' || direito.verificado !== true
+    // Sucessão exige prova recente da loja; callbacks antigos nunca recuperam o vínculo.
+    const substituindo = !!anterior && direito?.compraId === anterior.compraId;
+    if (substituindo && !require('node:util').isDeepStrictEqual(direito,anterior.direito)) falha('aborted','Assinatura anterior mudou. Consulte novamente.');
+    if (direito && !substituindo && (direito.compraId !== compraId || direito.provedor !== 'google_play' || direito.verificado !== true
       || direito.teste !== teste)) falha('failed-precondition', 'Há outro vínculo comercial a revisar.');
     if (entrega && (entrega.versao !== 1 || entrega.confirmada !== true || entrega.teste !== teste || entrega.uid !== r.uid
       || entrega.grupoId !== r.grupoId || entrega.compraId !== compraId || !direito || entrega.planoBase !== config.planoBase
       || !Object.hasOwn(config.produtos,entrega.produtoId) || direito.plano !== config.produtos[entrega.produtoId])) falha('failed-precondition', 'Entrega inconsistente.');
-    if (direito && !entrega) falha('failed-precondition', 'Direito anterior sem entrega comprovada.');
-    return { recibo, entrega, direito };
+    if (direito && !substituindo && !entrega) falha('failed-precondition', 'Direito anterior sem entrega comprovada.');
+    return { recibo, entrega, direito, substituindo };
   }
   const rodada = novoId();
   const iniciar = await raiz.runTransaction(async tx => {
@@ -46,18 +50,23 @@ async function entregarCompraPlay(raiz, compraId, { cliente = criarClientePlay()
   });
   if (iniciar !== true) return iniciar;
   try {
-    const prova = interpretarCompraPlay(await cliente.consultar(r.token), { uid: r.uid, grupoId: r.grupoId, agora: relogio() });
+    const prova = interpretarCompraPlay(await cliente.consultar(r.token), { uid: r.uid, grupoId: r.grupoId, agora: relogio(), tokenAnteriorPermitido:anterior?.token || r.tokenAnteriorPermitido || null });
     if (prova.teste !== teste || !prova.vigente || !['ativo','cancelamento_agendado'].includes(prova.estado)) falha('failed-precondition', 'A compra ainda não está ativa.');
     await raiz.runTransaction(async tx => {
-      const { recibo } = conferir(await tx.getAll(...refs));
+      const { recibo, substituindo, direito } = conferir(await tx.getAll(...refs));
       if (recibo.reconciliacaoLease?.rodada !== rodada || recibo.reconciliacaoLease.ate <= relogio()
         || prova.validoAte <= relogio()) falha('aborted', 'Entrega precisa ser consultada novamente.');
-      tx.create(direitoRef, { versao: 1, verificado: true, teste, provedor: 'google_play', compraId,
+      if (substituindo) {
+        tx.create(direitoRef.collection('historico').doc(anterior.compraId),{...direito,substituidaEm:relogio(),substituidaPor:compraId});
+        tx.update(raiz.doc(`assinaturasCompras/${anterior.compraId}`),{substituidaPor:compraId,substituidaEm:relogio()});
+      }
+      const novoDireito = { versao: 1, verificado: true, teste, provedor: 'google_play', compraId,
         plano: prova.plano, estado: prova.estado, inicioEm: prova.inicioEm, validoAte: prova.validoAte,
-        renovacaoAutomatica: prova.renovacaoAutomatica, entregueEm: relogio() });
+        renovacaoAutomatica: prova.renovacaoAutomatica, entregueEm: relogio() };
+      if(substituindo)tx.set(direitoRef,novoDireito);else tx.create(direitoRef,novoDireito);
       tx.create(entregaRef, { versao: 1, confirmada: true, teste, compraId, uid: r.uid, grupoId: r.grupoId,
         produtoId: prova.produtoId, planoBase: prova.planoBase, criadoEm: relogio() });
-      tx.update(ref, { reconciliacaoLease: null });
+      tx.update(ref, { reconciliacaoLease: null, ...(anterior?{tokenAnteriorPermitido:anterior.token}: {}) });
     });
     return { direitosConcedidos: true, repetida: false, teste };
   } catch (e) {

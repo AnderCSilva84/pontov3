@@ -16,7 +16,7 @@ function fixture({ entregue = false } = {}) {
   };
   if (entregue) {
     dados['assinaturasEntregas/' + compraId] = { versao: 1, confirmada: true, teste: true, compraId, uid: 'ana', grupoId: 'grupo_a', produtoId: 'ta_no_ponto_ouro', planoBase: 'mensal' };
-    dados['assinaturasGrupos/grupo_a'] = { versao: 1, verificado: true, provedor: 'google_play', plano: 'ouro', estado: 'ativo', compraId,
+    dados['assinaturasGrupos/grupo_a'] = { versao: 1, verificado: true, teste: true, provedor: 'google_play', plano: 'ouro', estado: 'ativo', compraId,
       inicioEm: agora - 10000, validoAte: agora + 100000 };
   }
   const snap = p => ({ exists: !!dados[p], data: () => structuredClone(dados[p]), ref: ref(p) });

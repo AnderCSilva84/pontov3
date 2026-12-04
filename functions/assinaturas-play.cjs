@@ -28,7 +28,7 @@ const estados = {
 };
 
 // Entrada exclusiva da resposta autenticada da Developer API. Não usar payload do cliente/RTDN.
-function interpretarCompraPlay(resposta, { uid, grupoId, agora = Date.now() }) {
+function interpretarCompraPlay(resposta, { uid, grupoId, agora = Date.now(), tokenAnteriorPermitido = null }) {
   if (!uid || !grupoId || !Number.isSafeInteger(agora) || agora <= 0) throw new Error('Contexto inválido.');
   const d = resposta;
   const rejeitar = () => { throw new HttpsError('failed-precondition', 'A compra exige conferência antes de conceder acesso.'); };
@@ -39,7 +39,7 @@ function interpretarCompraPlay(resposta, { uid, grupoId, agora = Date.now() }) {
     throw new HttpsError('permission-denied', 'A compra não corresponde à conta e ao grupo atuais.');
   }
   // Trocas/restaurações com tokens vinculados precisam reconciliar a cadeia inteira antes de liberar direitos.
-  if (d.linkedPurchaseToken || d.outOfAppPurchaseContext || !Array.isArray(d.lineItems) || d.lineItems.length !== 1) rejeitar();
+  if ((d.linkedPurchaseToken && d.linkedPurchaseToken !== tokenAnteriorPermitido) || d.outOfAppPurchaseContext || !Array.isArray(d.lineItems) || d.lineItems.length !== 1) rejeitar();
   const item = d.lineItems[0], estado = estados[d.subscriptionState];
   if (!item || !Object.hasOwn(config.produtos, item.productId) || item.offerDetails?.basePlanId !== config.planoBase
     || item.offerDetails?.offerId || !item.autoRenewingPlan || typeof item.autoRenewingPlan.autoRenewEnabled !== 'boolean'
