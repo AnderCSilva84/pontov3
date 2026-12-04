@@ -17,7 +17,18 @@ async function conferirAnterior(raiz,grupoId,uid,novoId,teste,cliente,agora) {
   if(!r || r.uid!==uid || r.grupoId!==grupoId || r.teste!==teste || r.pacote!==config.pacote
     || r.provedor!=='google_play' || typeof r.token!=='string' || `google_play_${hash(r.token)}`!==direito.compraId
     || e?.confirmada!==true || e.compraId!==direito.compraId || e.uid!==uid || e.grupoId!==grupoId || e.teste!==teste)falhar();
-  const prova=interpretarCompraPlay(await cliente.consultar(r.token),{uid,grupoId,agora,tokenAnteriorPermitido:r.tokenAnteriorPermitido || null});
+  let resposta,prova;
+  try { resposta=await cliente.consultar(r.token); }
+  catch(erro){
+    console.warn('play_recontratacao_diagnostico',{etapa:'consulta_play',codigo:['not-found','failed-precondition','unavailable'].includes(erro?.code)?erro.code:'outro'});
+    throw erro;
+  }
+  try { prova=interpretarCompraPlay(resposta,{uid,grupoId,agora,tokenAnteriorPermitido:r.tokenAnteriorPermitido || null}); }
+  catch(erro){
+    const item=resposta?.lineItems?.[0];
+    console.warn('play_recontratacao_diagnostico',{etapa:'interpretacao',expirada:resposta?.subscriptionState==='SUBSCRIPTION_STATE_EXPIRED',renovacaoPresente:!!item?.autoRenewingPlan,tipoRenovacao:typeof item?.autoRenewingPlan?.autoRenewEnabled,tokenVinculado:!!resposta?.linkedPurchaseToken,itens:Array.isArray(resposta?.lineItems)?resposta.lineItems.length:0,codigo:erro?.code==='permission-denied'?'permission-denied':'failed-precondition'});
+    throw erro;
+  }
   if(prova.teste!==teste || prova.estado!=='expirado' || prova.validoAte===null || prova.validoAte>agora)falhar();
   return {direito,token:r.token,compraId:direito.compraId,prova};
 }
