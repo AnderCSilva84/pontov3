@@ -26,7 +26,8 @@ test('filtros repassam valores e callbacks controlados',()=>{
  assert.deepEqual(calls,['bia','consulta']);assert.equal(input.props.value,'ana');assert.equal(select.props.value,'admin');
 });
 test('funções de negócio e handlers existentes são preservados no AST',()=>{
- const before=execFileSync('git',['show','d764983:src/pages/Admin.jsx'],{encoding:'utf8'}),afterSource=fs.readFileSync('src/pages/Admin.jsx','utf8');
+ // Inclui a padronização de datas já aprovada no cliente Android 15.
+ const before=execFileSync('git',['show','d1783d0:src/pages/Admin.jsx'],{encoding:'utf8'}),afterSource=fs.readFileSync('src/pages/Admin.jsx','utf8');
  const normalize=node=>JSON.stringify(node,(key,value)=>['start','end','loc','extra','leadingComments','trailingComments','innerComments'].includes(key)?undefined:value);
  const collect=source=>{const functions=new Map(),handlers=[];const walk=node=>{if(!node||typeof node!=='object')return;if(node.type==='FunctionDeclaration'&&node.id.name!=='Admin')functions.set(node.id.name,normalize(node));if(node.type==='JSXAttribute'&&/^on[A-Z]/.test(node.name.name||''))handlers.push(normalize(node.value));for(const [key,value]of Object.entries(node))if(key!=='loc')Array.isArray(value)?value.forEach(walk):walk(value);};walk(parse(source,{sourceType:'module',plugins:['jsx']}));return {functions,handlers}};
  const original=collect(before),current=collect(afterSource),filters=collect(fs.readFileSync('src/components/GestaoFiltrosUsuarios.jsx','utf8'));

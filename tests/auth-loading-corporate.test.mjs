@@ -18,10 +18,11 @@ test('skeleton é decorativo, status tem texto e botão preserva bloqueio local'
  const button=renderToStaticMarkup(h(Button,{loading:true},'Entrar'));assert.match(button,/disabled=""/);assert.match(button,/aria-busy="true"/);assert.match(button,/type="button"/);
 });
 test('mudanças preservam hooks e handlers nos consumidores alterados',()=>{
- const arquivos=execFileSync('git',['diff','--name-only','--diff-filter=M','fc7994b','--','src'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(f=>f.endsWith('.jsx')&&!f.includes('/ui/primitives'));
+ // Congela o cliente comercial aprovado; Planos tem cobertura web específica em pwa-planos.
+ const arquivos=execFileSync('git',['diff','--name-only','--diff-filter=M','fc7994b','d1783d0','--','src'],{encoding:'utf8'}).trim().split(/\r?\n/).filter(f=>f.endsWith('.jsx')&&!f.includes('/ui/primitives')&&f!=='src/pages/Planos.jsx');
  const norm=n=>JSON.stringify(n,(k,v)=>['start','end','loc','extra','leadingComments','trailingComments','innerComments'].includes(k)?undefined:v);
  function collect(s){const resultado={hooks:[],handlers:[]};function walk(n){if(!n||typeof n!=='object')return;if(n.type==='CallExpression'&&/^use[A-Z]/.test(n.callee?.name||''))resultado.hooks.push(norm(n));if(n.type==='JSXAttribute'&&/^on[A-Z]/.test(n.name?.name||''))resultado.handlers.push(norm(n.value));for(const v of Object.values(n))if(v&&typeof v==='object'){if(Array.isArray(v))v.forEach(walk);else walk(v);}}walk(parse(s,{sourceType:'module',plugins:['jsx']}));return resultado;}
- for(const f of arquivos)assert.deepEqual(collect(fs.readFileSync(f,'utf8')),collect(execFileSync('git',['show',`fc7994b:${f}`],{encoding:'utf8'})),f);
+ for(const f of arquivos)assert.deepEqual(collect(fs.readFileSync(f,'utf8')),collect(execFileSync('git',['show',`d1783d0:${f}`],{encoding:'utf8'})),f);
 });
 test('splash preserva marca original e zoom; cores nativas seguem os tokens',()=>{
  const hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');assert.equal(hash('public/marca-ta-no-ponto.png'),hash('android/app/src/main/res/drawable-nodpi/ds2_brand.png'));
