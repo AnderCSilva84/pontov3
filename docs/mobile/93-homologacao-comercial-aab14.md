@@ -13,3 +13,13 @@ Solicitação adicional do titular: atualizar “Seu plano” automaticamente ap
 Validação local: 17 testes direcionados aprovados; lint dos arquivos alterados aprovado; build Vite aprovado em 9,70 s. Mudanças locais posteriores ao AAB 14; não estão instaladas no aparelho. Nenhum novo AAB, deploy, push, merge ou abertura comercial pública.
 
 Recontratação da primeira fixture continua pendente de execução física. Segunda assinatura usa a mesma conta Google e deve encerrar sua validade antes de outra contratação, sem apagar histórico. Extensão da janela e cancelamento exclusivamente da assinatura fictícia solicitados ao titular; não presumir autorização ou conclusão. Fechamento automático original preparado para 14:11:59 (Fortaleza).
+
+## Continuidade — janela estendida e diagnóstico autorizado
+
+Titular autorizou e confirmou cancelamento do Prata fictício; validade registrada terminou às 14:12:34. Autorizada extensão da janela até 14:41:59. Janela da segunda fixture encerrada e restaurada antes de habilitar exclusivamente a primeira. Baseline anterior preservada localmente: uma compra, nenhum snapshot histórico. Senha somente da primeira fixture redefinida sob autorização, UID preservado, guardada via DPAPI fora do repositório e entregue apenas pela área de transferência.
+
+Tentativas de recontratação retornaram HTTP 400, antes de reserva/checkout. Janela, vínculo e entrega anterior válidos. A causa na resposta da Play ainda não foi comprovada: credencial local não permite consulta direta nem delegação à identidade Play; isso não comprova falha dessa identidade no servidor.
+
+Implantação específica autorizada pelo titular: somente `autorizarInicioCompraPlayComercial`, lote `94-lote-diagnostico-recontratacao.json`. Diagnóstico de falha registra apenas etapa, código conhecido, booleanos e tipos, sem tokens/identidades/resposta bruta. Não altera elegibilidade ou direitos. 19 testes direcionados e lint aprovados. Pós-deploy confirmou Function ACTIVE, demais 64 Functions intactas, gates idênticos ao snapshot e acesso anônimo rejeitado com 401. Não houve geração de novo AAB ou abertura de cobranças públicas.
+
+VersionCode 15 confirmado disponível pelo titular; assets comerciais de `d1783d0` preparados, build mobile 9,66 s e validador comercial aprovados. AAB 15 ainda não gerado: aguarda conclusão funcional da recontratação.

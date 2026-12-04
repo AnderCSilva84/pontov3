@@ -1,0 +1,26 @@
+{
+  "data": "04-12-2026",
+  "projeto": "ponto-app-1c55a",
+  "autorizaDeploy": false,
+  "entradas": [
+    "autorizarInicioCompraPlayComercial"
+  ],
+  "finalidade": "Diagnostico temporario sanitizado da recusa da assinatura vencida; sem alterar elegibilidade ou direitos",
+  "hashes": {
+    "functions/index.js": "52efa0da69a7ef9db247a706f7511140248500e7f2e75962f2bf092352c0c608",
+    "functions/assinaturas.cjs": "76676664988a9ff721e775fdce479d07be4ee451cc3e0a8461a8ad2d42d46f6c",
+    "functions/assinaturas-play.cjs": "737c572988328670660431ef75bedf6b4bbcfc86c98371b07c3b23af39abe268",
+    "functions/assinaturas-play-config.json": "c320b53e28bbb044678b0c22284db3f3e398ba53c9f840f4a98ee892ed55b797",
+    "functions/assinaturas-play-politica.cjs": "a8edd7923ca8eee2fc21344ea7fbfcd87739f3eeab56f2af20c94d1eca216912",
+    "functions/assinaturas-play-inicio.cjs": "e0ef2fcb316e9faab4229b6df7907dd3c118f180886135ba46d4f71b74364762",
+    "functions/assinaturas-play-verificacao.cjs": "d67e9ef17277df9d34cd7ffb60b58b5d37c1b76444766a062c27cd905ea006d4",
+    "functions/assinaturas-play-entrega.cjs": "cdba0b280c1b61576c58cea4544ea9fa4c1f24c9385b7e4003159a9917647490",
+    "functions/assinaturas-play-reconciliacao.cjs": "e91a7062af0e3da099208bcf07015c609e19e4828c5cdcf5a3dca80e07648e3f",
+    "functions/assinaturas-dominio.cjs": "4345b264326468571d04b0812abcd02472b3e9e0032a3ea57b0d11adb00df2a7",
+    "functions/assinaturas-planos.json": "5d9ca278406bb135a538c23e434ad74f30aa3580902fe5e8311b323503362f52",
+    "functions/assinaturas-play-recontratacao.cjs": "d2e6fd9b3c99850229da666efdbc3da4f22f4a959ff72209d729d73d9787fcbe"
+  },
+  "gatesPublicos": "permanecer fechados",
+  "preservarOutrasFunctions": 64,
+  "logs": "somente etapa, codigo conhecido, booleanos e tipos; sem tokens, IDs, emails, respostas ou mensagens brutas"
+}
