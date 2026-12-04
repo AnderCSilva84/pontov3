@@ -21,7 +21,7 @@ export function criarControlePushAndroid({ponte,chamar,contexto,armazenamento}) 
   const k=chave(),v=geracao;if(!k)throw new Error('Entre no aplicativo.');
   pendente=(async()=>{
    let estado=await ponte.estado();validar(k,v);
-   if(!estado.configurado)throw new Error('Este APK demo ainda não tem Firebase de teste para entrega FCM. O uso do aplicativo continua disponível.');
+   if(!estado.configurado)throw new Error('Avisos indisponíveis nesta instalação.');
    if(!pedir&&!preferencia())return;
    if(!estado.permitido&&pedir&&estado.permissao==='prompt')estado=await ponte.permissao();validar(k,v);
    if(!estado.permitido)throw new Error('Avisos recusados ou bloqueados. Permita nas configurações do Android.');
