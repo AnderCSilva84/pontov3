@@ -42,7 +42,10 @@ test('AST preserva handlers, efeitos, cálculos e operações da base',()=>{
  const norm=node=>JSON.stringify(node,(key,value)=>['start','end','loc','extra','leadingComments','trailingComments','innerComments'].includes(key)?undefined:value);
  function collect(source){const funcs=new Map(),handlers=[],calls=[],calculos=[];const walk=node=>{if(!node||typeof node!=='object')return;if(node.type==='FunctionDeclaration'&&!['Ponto','PontoAcompanhamento','PontoOperacoes','formatarDataBr'].includes(node.id.name))funcs.set(node.id.name,norm(node));if(node.type==='JSXAttribute'&&/^on[A-Z]/.test(node.name.name||''))handlers.push(norm(node.value));if(node.type==='CallExpression'&&['useEffect','useResumoPonto','usePontoOperacoes','onSnapshot','query','where','collection','doc','getProximaAcao','criarOperacaoPonto','carregarDiaPorData','obterPosicaoAtual','setDoc','updateDoc'].includes(node.callee?.name))calls.push(norm(node));if(node.type==='VariableDeclarator'&&['proximaAcao','tentativaBloqueando','horasTrabalhadasMin','metaMin','progressoPct','podeRegistrar'].includes(node.id?.name))calculos.push(norm(node));for(const [k,v]of Object.entries(node))if(k!=='loc')Array.isArray(v)?v.forEach(walk):walk(v);};walk(parse(source,{sourceType:'module',plugins:['jsx']}));return {funcs,handlers,calls,calculos};}
  for(const file of ['src/pages/Ponto.jsx','src/components/PontoAcompanhamento.jsx','src/components/PontoOperacoes.jsx']){
-  const before=collect(execFileSync('git',['show',`1b848b0:${file}`],{encoding:'utf8'})),now=collect(fs.readFileSync(file,'utf8'));
+  // Apenas os metadados de foto foram adicionados à projeção existente.
+  // A cadeia snapshot -> avatar -> consulta tem regressão específica própria.
+  const semMetadadosFoto=fs.readFileSync(file,'utf8').replace(/,\s*fotoPerfilUid: d\.id, temFotoPerfil: perfil\.temFotoPerfil, fotoPerfilVersao: perfil\.fotoPerfilVersao,\s*/,'');
+  const before=collect(execFileSync('git',['show',`1b848b0:${file}`],{encoding:'utf8'})),now=collect(semMetadadosFoto);
   for(const [name,body]of before.funcs)assert.equal(now.funcs.get(name),body,name);
   assert.deepEqual(now.handlers,before.handlers,`${file}: handlers`);assert.deepEqual(now.calls,before.calls,`${file}: consultas/efeitos`);assert.deepEqual(now.calculos,before.calculos,`${file}: cálculos`);
  }

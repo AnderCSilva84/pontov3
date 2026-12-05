@@ -1,0 +1,68 @@
+﻿{
+    "aceiteTitular":  {
+                          "producao":  "10/10",
+                          "data":  "2026-12-04",
+                          "visual":  "7/7",
+                          "origem":  "Declaracao do titular na missao08"
+                      },
+    "consultaNetlifyUtc":  "2026-12-05T01:03:54.7115715Z",
+    "site":  "ponto1303",
+    "siteId":  "cf66ee21-9935-4013-8043-1471c62694e7",
+    "dominio":  "https://ponto.acstech.dev.br",
+    "publicadoVigente":  {
+                             "id":  "6b1362061de28ca622496e46",
+                             "state":  "ready",
+                             "created_at":  "2026-12-05T00:59:50.072Z",
+                             "published_at":  "2026-12-05T00:59:50.660Z",
+                             "title":  null,
+                             "commit_ref":  null,
+                             "deploy_ssl_url":  "https://6b1362061de28ca622496e46--ponto1303.netlify.app"
+                         },
+    "publicacaoDS2":  {
+                          "id":  "6b135cc9cb115be006ff1c0e",
+                          "state":  "ready",
+                          "created_at":  "2026-12-05T00:37:29.132Z",
+                          "published_at":  "2026-12-05T00:37:37.205Z",
+                          "title":  null,
+                          "commit_ref":  null,
+                          "deploy_ssl_url":  "https://6b135cc9cb115be006ff1c0e--ponto1303.netlify.app"
+                      },
+    "artefatos":  [
+                      {
+                          "deploy":  "6b135cc9cb115be006ff1c0e",
+                          "commit":  "9b1268a",
+                          "zip":  "output/pwa06/PWA-DS2-9b1268a-producao.zip",
+                          "zipSha256":  "9a988b2a0b36d63117358614c90747e50cdc93b4bafc61a2253e1485d20e2448",
+                          "arquivosZip":  87,
+                          "arquivosDeploy":  87,
+                          "divergencias":  [
+
+                                           ],
+                          "ausentes":  [
+
+                                       ],
+                          "correspondenciaIntegral":  true
+                      },
+                      {
+                          "deploy":  "6b1362061de28ca622496e46",
+                          "commit":  "1122164",
+                          "zip":  "output/pwa07/PWA-DS2-1122164-producao.zip",
+                          "zipSha256":  "a1144311bedc5026a3be86d97dca36c76999da65f4e685b673b0e886d32aa285",
+                          "arquivosZip":  87,
+                          "arquivosDeploy":  87,
+                          "divergencias":  [
+
+                                           ],
+                          "ausentes":  [
+
+                                       ],
+                          "correspondenciaIntegral":  true
+                      }
+                  ],
+    "fotoComplemento":  {
+                            "publicacaoComprovada":  false,
+                            "commit":  "ae10bd8"
+                        },
+    "androidStandby":  "8ca4166",
+    "alteracoesRemotas":  false
+}
