@@ -1,0 +1,50 @@
+/* Refinamentos compartilhados PWA/Capacitor. Mantém tokens, rotas e variantes DS2. */
+:root .page-shell .btn {
+ width:fit-content;justify-self:start;align-self:start;display:inline-flex;align-items:center;justify-content:center;
+ gap:8px;min-height:44px;max-width:100%;padding:10px 16px;word-break:normal;overflow-wrap:normal;
+}
+:root .page-shell .btn .ui-icon {width:20px;height:20px;flex:none}
+:root .page-shell .ds-button {width:fit-content;justify-self:start;align-self:flex-start;word-break:normal;overflow-wrap:normal;min-height:44px}
+:root .page-shell :is(.alimentacao-cabecalho,.lembretes-toolbar)>.ds-button {width:fit-content;align-self:flex-start}
+:root .page-shell :is(.compras-acoes-atualizar,.compras-acoes-principais,.lembrete-acoes,.prato-acoes,.folha-acoes,.aviso-acoes-principais)>.btn {flex:0 1 auto;min-width:0}
+:root .gestao-piloto .admin-atalhos {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+:root .gestao-piloto .admin-atalhos>.btn {width:100%;height:100%;min-height:88px;flex-direction:column;gap:8px;text-align:center;padding:12px;align-self:stretch;justify-self:stretch}
+:root .gestao-piloto .admin-atalhos .ui-icon {width:24px;height:24px;color:inherit}
+:root .gestao-piloto .admin-atalhos span {word-break:normal;overflow-wrap:normal}
+:root .gestao-piloto .gestao-categoria:not([open]) {width:fit-content;max-width:100%;justify-self:start;align-self:start}
+:root .gestao-piloto .gestao-categoria>summary {width:fit-content;max-width:100%;min-height:44px;display:flex;align-items:center;gap:12px;padding:8px 12px;background:var(--ds-color-primary-soft);border-radius:var(--ds-radius-action)}
+:root .gestao-piloto .usuarios-expandir {display:flex;justify-content:space-between;align-items:center;gap:12px}
+:root .gestao-piloto .usuarios-expandir>.btn {flex:none}
+:root .compras-corporate .compras-lista-cartao {min-height:100px;gap:10px;padding:16px;text-align:left}
+:root .compras-corporate .compras-lista-cartao>.compras-lista-simbolo {flex:0 0 32px;width:32px;height:32px;align-self:start}
+:root .compras-corporate .compras-lista-simbolo .ui-icon {width:20px;height:20px}
+:root .compras-corporate .compras-lista-cartao strong {overflow-wrap:normal;word-break:normal;hyphens:auto}
+:root .compras-corporate .compras-lista-metadados {display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.75rem;color:var(--ds-text-secondary)}
+:root .compras-corporate .compras-etiqueta {display:inline-flex;align-items:center;min-height:26px;line-height:1.3;padding:4px 8px;margin:0;border-radius:var(--ds-radius-pill);vertical-align:middle;overflow-wrap:normal;word-break:normal}
+:root .compras-corporate .compras-etiqueta-autor {display:block;width:fit-content;margin-top:8px;padding:0;min-height:0;border:0;border-radius:0;background:transparent;font-size:.75rem;font-weight:400;color:var(--ds-text-secondary)}
+:root .compras-corporate .compras-lista-situacao {background:var(--ds-surface-subtle);color:var(--ds-text-secondary)}
+:root .lembretes-corporate .lembrete-card h2 {overflow-wrap:normal;word-break:normal}
+:root .lembretes-corporate .lembrete-pessoa {font-size:.875rem;color:var(--ds-text-secondary)}
+:root .lembretes-corporate .lembrete-destinatarios {font-size:.8125rem;color:var(--ds-text-secondary)}
+:root .lembretes-corporate .lembrete-autoria {display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:.75rem;color:var(--ds-text-secondary)}
+:root .lembretes-corporate .lembrete-acoes>.compras-link {min-height:44px;padding:8px 12px;border:1px solid var(--ds-color-danger);border-radius:var(--ds-radius-action);color:var(--ds-color-danger);background:var(--ds-color-danger-soft)}
+:root .lembretes-corporate .lembrete-atual>.btn {width:auto}
+:root .avisos-shell .aviso-cabecalho {display:flex;flex-wrap:wrap;align-items:start;gap:8px}
+:root .avisos-shell .aviso-cabecalho h2 {flex:1 1 160px;word-break:normal;overflow-wrap:normal}
+:root .avisos-shell .aviso-etiqueta {min-height:26px;display:inline-flex;align-items:center;padding:4px 8px;line-height:1.3;word-break:normal}
+:root .avisos-shell .aviso-autoria {margin-top:6px;font-size:.75rem;color:var(--ds-text-secondary)}
+:root .avisos-shell .aviso-autoria .sessao-avatar {width:24px;height:24px;flex-basis:24px}
+:root .avisos-shell .aviso-destinatario {margin-top:8px;font-size:.875rem}
+@media(min-width:768px){
+ :root .compras-corporate .compras-listas-grade {grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root .lembretes-corporate .lembretes-cadastros-grade {grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root .gestao-piloto .tarefas-itens {grid-template-columns:repeat(2,minmax(0,1fr))}
+ :root .gestao-piloto .gestao-user-card {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:430px){
+ :root .gestao-piloto .admin-atalhos {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ :root .gestao-piloto .admin-atalhos>.btn {font-size:.8125rem}
+ :root .gestao-piloto .admin-atalhos>.btn:last-child {grid-column:1/-1;flex-direction:row;min-height:48px}
+ :root .avisos-shell .aviso-linha {padding:12px;gap:8px}
+ :root .avisos-shell .aviso-estado-icone {width:28px;height:28px;border-radius:8px}
+}

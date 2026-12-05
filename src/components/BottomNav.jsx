@@ -1,5 +1,5 @@
 import modulos from '../../functions/permissoes-modulos.cjs';
-import {useContext} from 'react';
+import {useContext,useEffect,useId,useRef,useState} from 'react';
 import {AvisosNovosContext} from '../context/AvisosNovosContext';
 import { Icon,BrandMark,SessionIdentity } from './ui';
 import {cuidadosDisponiveis} from '../utils/edicaoBuild';
@@ -7,6 +7,20 @@ import { normalizeRole, ROLE_ADMIN, ROLE_FUNCIONARIO, canConsultSystem } from ".
 
 export default function BottomNav({ activePath, onNavigate, user }) {
   const {novos}=useContext(AvisosNovosContext);
+  const [maisAberto,setMaisAberto]=useState(false);
+  const painelId=useId(),navRef=useRef(null),maisRef=useRef(null),painelRef=useRef(null);
+  useEffect(()=>{
+    if(!maisAberto)return;
+    painelRef.current?.querySelector('.nav-more-itens button')?.focus();
+    const fecharFora=e=>{if(!navRef.current?.contains(e.target))setMaisAberto(false);};
+    const escapar=e=>{if(e.key==='Escape'){setMaisAberto(false);maisRef.current?.focus();}};
+    const largura=window.matchMedia('(min-width:768px)');
+    const adaptar=()=>{if(largura.matches)setMaisAberto(false);};
+    largura.addEventListener('change',adaptar);
+    document.addEventListener('pointerdown',fecharFora);
+    document.addEventListener('keydown',escapar);
+    return()=>{document.removeEventListener('pointerdown',fecharFora);document.removeEventListener('keydown',escapar);largura.removeEventListener('change',adaptar);};
+  },[maisAberto]);
   const themeClass =
     activePath === "/lista-compras"
       ? "theme-compras"
@@ -73,22 +87,27 @@ export default function BottomNav({ activePath, onNavigate, user }) {
       ? tabs
       : tabs.filter((tab) => tab.path !== "/ponto" && (tab.path !== '/admin' || !user || canConsultSystem(user)));
 
+  const autorizadas=tabsVisiveis.filter(tab=>{const m={'/ponto':'ponto','/tarefas':'tarefas','/lista-compras':'compras','/alimentacao':'alimentacao','/avisos':'avisos','/lembretes':'cuidados'}[tab.path];return !user||!m||modulos.permiteModulo(user,m);});
+  const principais=['/ponto','/lista-compras','/tarefas','/avisos'].flatMap(path=>autorizadas.filter(tab=>tab.path===path));
+  const adicionais=autorizadas.filter(tab=>!principais.includes(tab));
+  const ativa=tab=>activePath===tab.path||tab.path==='/lista-compras'&&activePath?.startsWith('/lista-compras/')||tab.path==='/admin'&&activePath?.startsWith('/admin/');
+  const adicionalAtiva=adicionais.find(ativa);
+  const renderTab=(tab,prefixo)=> <button key={prefixo+tab.path} type="button"
+    className={`nav-item ${tab.path==='/avisos'&&novos>0?'nav-avisos-novos':''} ${ativa(tab)?'active':''}`}
+    aria-label={tab.path==='/avisos'&&novos>0?`Lembretes, ${novos} novos`:undefined}
+    aria-current={ativa(tab)?'page':undefined}
+    onClick={()=>{setMaisAberto(false);if(prefixo==='mais')maisRef.current?.focus();onNavigate?.(tab.path);}}>
+    <span className="nav-icon"><Icon name={{'/ponto':'clock','/alimentacao':'meal','/lista-compras':'cart','/tarefas':'tasks','/avisos':'bell','/lembretes':'care','/admin':'chart','/meus-comprovantes':'file'}[tab.path]}/></span>
+    <span className="nav-label">{tab.label}</span>{tab.path==='/avisos'&&novos>0&&<span className="nav-avisos-badge" role="status">{novos>99?'99+':novos}<span className="sr-only"> novos lembretes</span></span>}
+  </button>;
   return (
-    <nav className={`bottom-nav ${themeClass}`} aria-label="Navegação principal">
+    <nav ref={navRef} className={`bottom-nav ${themeClass}`} aria-label="Navegação principal">
       <div className="sidebar-identidade"><BrandMark/><SessionIdentity user={user} sidebar/></div>
-      {tabsVisiveis.filter(tab => { const m = {'/ponto':'ponto','/tarefas':'tarefas','/lista-compras':'compras','/alimentacao':'alimentacao','/avisos':'avisos','/lembretes':'cuidados'}[tab.path]; return !user || !m || modulos.permiteModulo(user, m); }).map((tab) => (
-        <button
-          key={tab.path}
-          type="button"
-          className={`nav-item ${tab.path==='/avisos'&&novos>0?'nav-avisos-novos':''} ${(activePath === tab.path || tab.path === "/lista-compras" && activePath?.startsWith("/lista-compras/") || tab.path === "/admin" && activePath?.startsWith("/admin/")) ? "active" : ""}`}
-          aria-label={tab.path==='/avisos'&&novos>0?`Lembretes, ${novos} novos`:undefined}
-          aria-current={(activePath === tab.path || tab.path === "/lista-compras" && activePath?.startsWith("/lista-compras/") || tab.path === "/admin" && activePath?.startsWith("/admin/")) ? "page" : undefined}
-          onClick={() => onNavigate && onNavigate(tab.path)}
-        >
-          <span className="nav-icon">{<Icon name={{"/ponto":"clock","/alimentacao":"meal","/lista-compras":"cart","/tarefas":"tasks","/avisos":"bell","/lembretes":"care","/admin":"chart","/meus-comprovantes":"tasks"}[tab.path]} />}</span>
-          <span className="nav-label">{tab.label}</span>{tab.path==='/avisos'&&novos>0&&<span className="nav-avisos-badge" role="status">{novos>99?'99+':novos}<span className="sr-only"> novos lembretes</span></span>}
-        </button>
-      ))}
+      <div className="nav-wide">{autorizadas.map(tab=>renderTab(tab,'wide'))}</div>
+      <div className="nav-compact">{principais.map(tab=>renderTab(tab,'compact'))}
+        {adicionais.length>0&&<button ref={maisRef} type="button" className={`nav-item nav-mais ${adicionalAtiva?'active':''}`} aria-expanded={maisAberto} aria-controls={painelId} aria-label={adicionalAtiva?`Mais, módulo ativo: ${adicionalAtiva.label}`:'Mais módulos'} onClick={()=>setMaisAberto(v=>!v)}><span className="nav-icon"><Icon name="more"/></span><span className="nav-label">Mais</span></button>}
+      </div>
+      {maisAberto&&<div ref={painelRef} id={painelId} className="nav-more-panel" role="region" aria-label="Mais módulos"><div className="nav-more-topo"><strong>Mais módulos</strong><button type="button" className="nav-more-fechar" onClick={()=>{setMaisAberto(false);maisRef.current?.focus();}}>Fechar</button></div><div className="nav-more-itens">{adicionais.map(tab=>renderTab(tab,'mais'))}</div></div>}
     </nav>
   );
 }

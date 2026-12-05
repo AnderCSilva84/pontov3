@@ -11,7 +11,8 @@ export default function AvisoLinha({lembrete:l,visao,agora,ocupado,executar,onAn
   <article className="aviso-corpo" aria-label={l.titulo}>
    <header className="aviso-cabecalho"><h2>{l.titulo}</h2><span className="aviso-etiqueta">{s.rotulo}</span></header>
    <p className="aviso-data">{Number.isFinite(s.horarioMs)?dataHoraExibicao(new Date(s.horarioMs),{timeZone:'America/Fortaleza',dateStyle:'short',timeStyle:'short'}):'Sem horário pendente'}</p>
-   <div className="interacoes-pessoas"><PessoaInteracao uid={l.criadaPor} nome={l.criadaPorNome} rotulo="Criado por"/><PessoaInteracao uid={l.usuarioId} nome={l.usuarioNome} rotulo="Atribuído a"/></div>
+   <div className="aviso-destinatario"><PessoaInteracao uid={l.usuarioId} nome={l.usuarioNome} rotulo="Atribuído a"/></div>
+   <div className="aviso-autoria"><PessoaInteracao uid={l.criadaPor} nome={l.criadaPorNome} rotulo="Criado por"/></div>
    {l.observacao&&<p className="aviso-descricao">{l.observacao}</p>}
    {s.estado==='concluido'&&l.proximoDisparoEmMs&&<p className="aviso-proximo">Próximo aviso: {dataHoraExibicao(new Date(l.proximoDisparoEmMs),{timeZone:'America/Fortaleza',dateStyle:'short',timeStyle:'short'})}</p>}
    {conclusao&&<section className="aviso-feedback" aria-label="Feedback da conclusão"><PessoaInteracao uid={conclusao.concluidaPor} nome={conclusao.concluidaPorNome||l.usuarioNome} rotulo="Concluído por"/>{conclusao.concluidaEmMs&&<small>{dataHoraExibicao(new Date(conclusao.concluidaEmMs),{timeZone:'America/Fortaleza',dateStyle:'short',timeStyle:'short'})}</small>}{conclusao.feedback&&<p>{conclusao.feedback}</p>}</section>}
