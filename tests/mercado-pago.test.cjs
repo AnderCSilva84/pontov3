@@ -22,7 +22,7 @@ test('COM01: gates fechados, produção e segredos ausentes falham sem expor val
   for (const c of [{ ...config, ambiente: 'producao' }, { ...config, vendedorId: 'outro' }, { ...config, applicationId: '909885982963145' }]) assert.throws(() => exigirLocal(c, env));
   for (const e of [{ ...env, GCLOUD_PROJECT: 'ponto-app-1c55a' }, { ...env, FIRESTORE_EMULATOR_HOST: 'externo:443' }, {}]) assert.throws(() => exigirLocal(config, e));
   assert.throws(() => lerSegredos({}), /ausentes/);
-  assert.throws(() => criarAdaptador({ config, env }), /simulado/);
+  assert.throws(() => criarAdaptador({ config, env }), /Access Token/);
 });
 test('COM01: contrato usa catálogo servidor, mensal BRL e nenhum POST', async () => {
   const chamadas = [];

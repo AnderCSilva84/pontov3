@@ -13,26 +13,31 @@ async function reservarContratacao(db, request, opcoes = {}) {
   const banco = await bancoDoUsuario(db, uid), grupoId = banco.grupoId;
   if (!grupoId) throw new HttpsError('failed-precondition', 'Grupo necessário.');
   const ref = reservaRef(db, grupoId), agora = opcoes.agora || Date.now();
+  const chave = hash(`${uid}:${d.idempotencia}`), operacaoId = `mp_operacao_${hash(`${grupoId}:${chave}`)}`;
+  const operacaoRef = db.doc(`assinaturasEventos/${operacaoId}`);
   return db.runTransaction(async tx => {
     const docs = await tx.getAll(db.doc(`grupos/${grupoId}`), db.doc(`vinculosUsuarios/${uid}`),
       banco.doc(`users/${uid}`), db.doc(`contaSolicitacoes/${uid}`), db.doc(`assinaturasGrupos/${grupoId}`), ref,
-      db.doc(`assinaturasEventos/inicio_play_${hash(grupoId)}`), db.doc('assinaturasConfiguracao/mercado_pago'));
-    const [g, v, p, e, assinatura, reserva, play, gate] = docs.map(s => s.data());
+      db.doc(`assinaturasEventos/inicio_play_${hash(grupoId)}`), db.doc('assinaturasConfiguracao/mercado_pago'), operacaoRef);
+    const [g, v, p, e, assinatura, reserva, play, gate, historico] = docs.map(s => s.data());
     if (g?.ativo !== true || g.titularUid !== uid || v?.ativo !== true || v.grupoId !== grupoId
       || p?.role !== 'admin' || p.ativo === false || e?.etapa != null) throw new HttpsError('permission-denied', 'Titular ativo necessário.');
     if (g.assinaturasAtivas !== true || gate?.testeLocalAtivo !== true) throw new HttpsError('failed-precondition', 'Mercado Pago desabilitado.');
-    const chave = hash(`${uid}:${d.idempotencia}`);
-    if (reserva?.chave === chave) {
-      if (reserva.plano !== d.plano || reserva.provedor !== 'mercado_pago') throw new HttpsError('already-exists', 'Chave já utilizada.');
-      return { reservaId: ref.id, valorCentavos: reserva.valorCentavos, estado: reserva.estado };
+    if (historico) {
+      if (historico.plano !== d.plano || historico.uid !== uid) throw new HttpsError('already-exists', 'Chave já utilizada.');
+      return { reservaId: ref.id, operacaoId, valorCentavos: historico.valorCentavos, estado: historico.estado };
     }
-    // Conservador: documento anterior ou autorização Play legada exige reconciliação.
-    if (assinatura || play) throw new HttpsError('failed-precondition', 'Assinatura anterior aguarda reconciliação.');
+    const encerrada = assinatura?.provedor === 'mercado_pago' && assinatura.estado === 'expirado'
+      && reserva?.estado === 'liberada_confirmada' && reserva.assinaturaEncerradaHash === hash(JSON.stringify(assinatura))
+      && assinatura.validoAte <= agora;
+    if ((assinatura && !encerrada) || play) throw new HttpsError('failed-precondition', 'Assinatura anterior aguarda reconciliação.');
     exigirReservaLivre(reserva);
     const registro = { versao: 1, provedor: 'mercado_pago', grupoId, uid, chave, plano: d.plano,
-      valorCentavos, moeda: 'BRL', estado: 'reservada', criadoEm: agora };
+      valorCentavos, moeda: 'BRL', estado: 'reservada', criadoEm: agora, expiraEm: agora + 900000,
+      operacaoId, referencia: operacaoId, externoIniciado: false, ambiente: 'teste', recontratacaoConfirmada: !!encerrada };
     tx.set(ref, registro);
-    return { reservaId: ref.id, valorCentavos, estado: registro.estado };
+    tx.create(operacaoRef, registro);
+    return { reservaId: ref.id, operacaoId, valorCentavos, estado: registro.estado };
   });
 }
 module.exports = { reservarContratacao };
