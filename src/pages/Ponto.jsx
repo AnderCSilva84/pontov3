@@ -295,7 +295,10 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
       const porId = new Map();
       snapshot.docs.forEach(d => {
         const perfil = d.data();
-        if (normalizeRole(perfil.role) === 'funcionario' && perfil.ativo !== false && perfil.funcionarioId) porId.set(perfil.funcionarioId, { id: perfil.funcionarioId, nome: perfil.nome || 'Funcionária' });
+        if (normalizeRole(perfil.role) === 'funcionario' && perfil.ativo !== false && perfil.funcionarioId) porId.set(perfil.funcionarioId, {
+          id: perfil.funcionarioId, nome: perfil.nome || 'Funcionária',
+          fotoPerfilUid: d.id, temFotoPerfil: perfil.temFotoPerfil, fotoPerfilVersao: perfil.fotoPerfilVersao,
+        });
       });
       const opcoes = [...porId.values()];
       setFuncionariosPonto(opcoes);

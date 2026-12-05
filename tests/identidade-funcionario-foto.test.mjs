@@ -11,7 +11,20 @@ test('acompanhamento encaminha UID da conta e versão para a consulta autorizada
  const s=await createServer({configFile:false,plugins:[{name:'avatar-observavel',enforce:'pre',resolveId(id){if(id==='./AvatarPerfil')return '\0avatar';},load(id){if(id==='\0avatar')return 'export default function Avatar(){return null}';}},react()],optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false},appType:'custom',cacheDir:'output/.vite-avatar-hotfix'});
  try{
   const {default:Identidade}=await s.ssrLoadModule('/src/components/IdentidadeFuncionario.jsx');
-  const funcionario={id:'cadastro-diferente',nome:'Pessoa Fictícia',fotoPerfilUid:'conta-ficticia',temFotoPerfil:true,fotoPerfilVersao:2,fotoUrl:'https://example.test/antiga.jpg'};
+  // Executa a projeção real do snapshot usada pelo Ponto. O ID do cadastro
+  // é diferente do UID Auth, como pode ocorrer nos vínculos existentes.
+  const fonte=readFileSync('src/pages/Ponto.jsx','utf8');
+  const inicio=fonte.indexOf('const porId = new Map();'),fim=fonte.indexOf('setFuncionariosPonto(opcoes);',inicio);
+  assert.ok(inicio>=0&&fim>inicio);
+  const doc=(id,perfil)=>({id,data:()=>perfil});
+  const cLista={normalizeRole:r=>r,snapshot:{docs:[
+    doc('conta-ficticia',{funcionarioId:'cadastro-diferente',nome:'Pessoa Fictícia',role:'funcionario',ativo:true,temFotoPerfil:true,fotoPerfilVersao:2}),
+    doc('inativa',{funcionarioId:'outra',role:'funcionario',ativo:false,temFotoPerfil:true}),
+    doc('admin',{funcionarioId:'admin',role:'admin',ativo:true}),
+  ]}};
+  vm.createContext(cLista);vm.runInContext(fonte.slice(inicio,fim)+';globalThis.lista=opcoes;',cLista);
+  assert.equal(cLista.lista.length,1);
+  const funcionario=cLista.lista[0];assert.equal(funcionario.id,'cadastro-diferente');
   const props=Identidade({funcionario}).props.children[0].props.usuario;
   assert.equal(props.uid,'conta-ficticia');assert.equal(props.fotoPerfilVersao,2);assert.equal(props.temFotoPerfil,true);assert.ok(!Object.hasOwn(props,'fotoInteracao'));
   assert.match(renderToStaticMarkup(h(Identidade,{funcionario})),/Pessoa Fictícia/);
