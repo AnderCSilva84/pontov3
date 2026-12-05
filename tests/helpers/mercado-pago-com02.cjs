@@ -7,7 +7,7 @@ const { receberNotificacao } = require('../../functions/assinaturas-mp-webhook.c
 const config = { ...configuracaoPadrao, habilitado: true, criacaoTeste: true, alteracaoTeste: true, notificacoesTeste: true };
 const env = () => ({ ...process.env, FUNCTIONS_EMULATOR: 'true' });
 const idNumero = () => BigInt(`0x${randomBytes(6).toString('hex')}`).toString();
-async function fixture(db, { plano = 'prata' } = {}) {
+async function fixture(db, { plano = 'prata', criarReserva = true } = {}) {
   const uid = randomUUID(), grupoId = `g_${uid}`, relogio = { agora: Date.parse('2026-12-05T12:00:00Z') };
   await db.doc(`grupos/${grupoId}`).set({ titularUid: uid, ativo: true, assinaturasAtivas: true });
   await db.doc(`vinculosUsuarios/${uid}`).set({ grupoId, ativo: true });
@@ -49,7 +49,7 @@ async function fixture(db, { plano = 'prata' } = {}) {
     return structuredClone(recursos[req.caminho]);
   } });
   const request = { auth: { uid }, data: { plano, idempotencia: randomUUID() } };
-  const reserva = await reservarContratacao(db, request, opcoes());
+  const reserva = criarReserva ? await reservarContratacao(db, request, opcoes()) : null;
   async function criar() { return criarCheckout(db, reserva.operacaoId, { email: 'comprador@example.invalid', retorno: 'https://example.invalid/retorno' }, opcoes()); }
   async function evento(topico, recursoId) {
     const segredo = randomUUID(), ts = String(Math.floor(relogio.agora / 1000)), requestId = randomUUID();

@@ -6,7 +6,7 @@ import {createElement as h} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {shellFixturePlugin} from '../docs/design-system/shell-preview.config.mjs';
 
-test('web com contratação liberada no servidor exibe benefícios, sem carregar Billing ou oferecer compra',async()=>{
+test('gate Play não abre checkout web: exibe benefícios sem carregar Billing ou oferecer compra',async()=>{
   let pontes=0;
   const plugin={name:'plano-web-confirmado',enforce:'pre',resolveId(id){
     if(id.endsWith('/services/playBilling'))return '\0billing-proibido';
@@ -24,7 +24,7 @@ test('web com contratação liberada no servidor exibe benefícios, sem carregar
   try{
     const {default:Planos}=await s.ssrLoadModule('/src/pages/Planos.jsx');
     const html=renderToStaticMarkup(h(Planos,{user:{uid:'ficticio',grupoId:'fixture'},onNavigate:()=>{}}));
-    for(const texto of ['Contratação indisponível no navegador','Ouro confirmado pelo servidor','Prata','Diamante','14,90','29,90','49,90','Seu plano'])assert.ok(html.includes(texto),texto);
+    for(const texto of ['Contratação web indisponível','Ouro confirmado pelo servidor','Prata','Diamante','14,90','29,90','49,90','Seu plano'])assert.ok(html.includes(texto),texto);
     assert.doesNotMatch(html,/Assinar plano|Restaurar compras|Contratação pela Google Play/);
     assert.equal(pontes,0);
   }finally{await s.close();}
