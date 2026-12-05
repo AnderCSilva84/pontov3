@@ -2,6 +2,14 @@
 
 05/12/2026 · Fortaleza. Continuação local da branch `comercial/pwa-assinaturas`, base publicada informada `1122164`, COM01 `1284353`, COM02 `058b36b`.
 
+## Aceite oficial do titular
+
+Em 05/12/2026, o titular homologou oficialmente a COM03: **todos os nove critérios de homologação visual foram aprovados, sem necessidade de ajustes**. Aceite referente à implementação local `7ae2c63` e à prévia apresentada. Os nove critérios não foram enumerados novamente nesta comunicação; registra-se a aprovação integral conforme declaração expressa do titular.
+
+Esta rodada é exclusivamente documental. Não foram repetidos testes visuais, builds ou implementações já aprovadas. A homologação visual não representa homologação externa Mercado Pago nem autorização de comunicação, criação de assinatura, cobrança, abertura de gates, push ou deploy. Gates externos permanecem fechados; aguarda-se autorização específica para comunicação com o Mercado Pago.
+
+O resultado da investigação restrita das variáveis herdadas consta no [relatório do incidente](COM03-incidente-ambiente.md), sem valores secretos. As correções de execução segura e seu teste foram preparados na rodada anterior e permanecem como alterações locais fora deste commit documental.
+
 ## Entregue
 
 Tela de Planos DS2 existente recebe botões web nos mesmos cards, confirmação do preço mensal por grupo e redirecionamento validado ao checkout hospedado. Cards, benefícios e tokens foram reaproveitados; nenhuma revisão global do Design System. Preços servidor: Prata R$14,90, Ouro R$29,90, Diamante R$49,90.
@@ -28,11 +36,9 @@ Para iniciar novamente, em dois terminais locais:
 
 ```powershell
 Set-Location 'C:\Users\ander\projetos\app-ponto-3\.worktrees\comercial-pwa-assinaturas'
-firebase.cmd emulators:start --project demo-com01 --config firebase.comercial-emulator.json --only firestore
+node scripts/comercial-local-seguro.mjs emuladores
 # Segundo terminal:
-$env:GCLOUD_PROJECT='demo-com01'
-$env:FIRESTORE_EMULATOR_HOST='127.0.0.1:8893'
-node scripts/com03-preview.mjs
+node scripts/comercial-local-seguro.mjs previa
 ```
 
 Se o emulador demo já estiver ativo, iniciar só o segundo comando. Encerrar processos com Ctrl+C. Nenhuma exportação/produção é necessária.
@@ -75,4 +81,4 @@ Incidente local corrigido: CLI Firebase registrou variáveis herdadas em diagnó
 
 ## Próximo passo e autorizações
 
-Titular homologa visualmente a prévia e configura o token em terminal privado. Depois autoriza separadamente a primeira consulta de identidade fictícia. Criação de assinatura, túnel HTTPS, Webhooks externos, deploy, gates comerciais e cobrança continuam sem autorização. Nenhuma homologação sandbox externa foi concluída. Sem push/merge, dados de produção, alteração do PWA publicado, APK/AAB ou AAB15.
+Homologação visual concluída pelo titular. Aguardar a resolução das chaves expostas e autorização específica antes de configurar credencial ou comunicar com Mercado Pago. Criação de assinatura, túnel HTTPS, Webhooks externos, deploy, gates comerciais e cobrança continuam sem autorização. Nenhuma homologação sandbox externa foi concluída. Sem push/merge, dados de produção, alteração do PWA publicado, APK/AAB ou AAB15.
