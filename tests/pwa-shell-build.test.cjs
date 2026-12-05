@@ -1,6 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const pasta='output/pwa-free-9';
-test('build PWA: primeira abertura offline inclui App, Firebase e estilo do aplicativo',{skip:!fs.existsSync(pasta+'/app-shell-manifest.js')},()=>{
+const pasta=process.env.PWA_BUILD_DIR||'dist';
+test('build PWA: primeira abertura offline inclui App, Firebase e estilo do aplicativo',()=>{
+ assert.ok(fs.existsSync(pasta+'/app-shell-manifest.js'),'Execute o build web antes deste teste');
  const self={};vm.runInNewContext(fs.readFileSync(pasta+'/app-shell-manifest.js','utf8'),{self});
  const assets=fs.readdirSync(pasta+'/assets');
  for(const padrao of [/^App-.*\.js$/,/^firebase-.*\.js$/,/^App-.*\.css$/]){

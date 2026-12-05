@@ -25,6 +25,7 @@ test('página mantém restrição financeira por perfil e estados iniciais segur
  const html=render('admin');assert.match(html,/Áreas do escritório/);assert.match(html,/Carregando folha/);assert.match(html,/Aguardando dados válidos/);
 });
 test('AST preserva handlers, disabled, funções de pagamento, efeitos e cálculos',()=>{
+ // Compara com o PWA publicado que já inclui os dois hotfixes da #30.
  const norm=node=>JSON.stringify(node,(key,value)=>['start','end','loc','extra','leadingComments','trailingComments','innerComments'].includes(key)?undefined:value);
  function collect(source){const funcs=new Map(),handlers=[],calls=[],disabled=[],calculos=[];const walk=node=>{if(!node||typeof node!=='object')return;if(node.type==='FunctionDeclaration'&&node.id.name!=='Financeiro')funcs.set(node.id.name,norm(node));if(node.type==='JSXAttribute'&&/^on[A-Z]/.test(node.name.name||''))handlers.push(norm(node.value));if(node.type==='JSXAttribute'&&node.name.name==='disabled')disabled.push(norm(node.value));if(node.type==='CallExpression'&&['useEffect','useMemo','onSnapshot','getDoc','observarLancamentosFinanceiros','salvarFolhaPagamento','calcularFolha','calcularEspecial','calcularBancoHorasMes','adiantamentosDaCompetencia','transportesDaCompetencia','agruparComprovantes','criarLancamentoFinanceiro','excluirLancamentoFinanceiro'].includes(node.callee?.name))calls.push(norm(node));if(node.type==='VariableDeclarator'&&['totais','recibos','folhaBloqueada','funcionario','folhasDaEmpregada','docsDaEmpregada','comprovantesPorMes','admin'].includes(node.id?.name))calculos.push(norm(node));for(const [k,v]of Object.entries(node))if(k!=='loc')Array.isArray(v)?v.forEach(walk):walk(v);};walk(parse(source,{sourceType:'module',plugins:['jsx']}));return {funcs,handlers,calls,disabled,calculos};}
  // #30: normalizar somente os quatro deltas aprovados e exercitados nos
@@ -34,7 +35,7 @@ test('AST preserva handlers, disabled, funções de pagamento, efeitos e cálcul
   .replace('setPagamento({ ...pagamento, dataPagamento: e.target.value })','setPagamento(atualizarDataPagamento(pagamento,e.target.value))')
   .replace('setPagamento({ ...pagamento, competenciaMes: e.target.value })','setPagamento(atualizarCompetenciaPagamento(pagamento,e.target.value))')
   .replace('primeiraCompetencia:mesAtual(), intervaloMeses:1 }); setEspecial','primeiraCompetencia:pagamento.competenciaMes, intervaloMeses:1 }); setEspecial');
- const file='src/pages/Financeiro.jsx',before=collect(contratoHotfix(execFileSync('git',['show',`115b94b:${file}`],{encoding:'utf8'}))),now=collect(fs.readFileSync(file,'utf8'));
+ const file='src/pages/Financeiro.jsx',before=collect(contratoHotfix(execFileSync('git',['show',`45e840a:${file}`],{encoding:'utf8'}))),now=collect(fs.readFileSync(file,'utf8'));
  for(const [name,body]of before.funcs)assert.equal(now.funcs.get(name),body,name);
  for(const key of ['handlers','disabled','calls','calculos'])assert.deepEqual(now[key].sort(),before[key].sort(),key);
 });

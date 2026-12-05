@@ -22,8 +22,8 @@ test('resumo conta somente planos/refeições/pessoas já recebidos',()=>{
 });
 test('admin mantém criação, funcionário não recebe novo controle e visitante mantém entrada',()=>{
  const render=user=>renderToStaticMarkup(h(Alimentacao,{user,onNavigate:()=>{}}));
- assert.match(render({uid:'u1',role:'admin'}),/Nova programação alimentar/);
- assert.ok(!render({uid:'u2',role:'funcionario'}).includes('Nova programação alimentar'));
+ assert.match(render({uid:'u1',role:'admin'}),/Nova programação/);
+ assert.ok(!render({uid:'u2',role:'funcionario'}).includes('Nova programação'));
  assert.match(render(null),/Entre na sua conta/);
 });
 test('formulário real preserva seleção, período, nomes de campos e limite ocupado',()=>{

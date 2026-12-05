@@ -5,11 +5,13 @@ import vm from 'node:vm';
 import { Buffer } from 'node:buffer';
 import { jsPDF } from 'jspdf';
 import { autoTable } from 'jspdf-autotable';
+import {dataExibicao,competenciaExibicao} from '../src/utils/datasExibicao.js';
+import {rubricasAdiantamentosRecibo} from '../src/utils/adiantamentosFolha.js';
 
 // Exercita o gerador real; apenas o carregamento da imagem fica indisponível no Node.
 const fonte = readFileSync('src/utils/exportarReciboFinanceiro.js', 'utf8')
   .replace(/^import .*;\r?\n/gm, '').replace(/export function /g, 'function ');
-const contexto = vm.createContext({ jsPDF, autoTable, logoUrl: '' });
+const contexto = vm.createContext({ jsPDF, autoTable, logoUrl: '', dataExibicao, competenciaExibicao, rubricasAdiantamentosRecibo });
 vm.runInContext(fonte + ';globalThis.gerar=gerarReciboFinanceiro;', contexto);
 const base = { valor: 120, valorLiquido: 120, descontos: 0, dataPagamento: '2026-11-16', competenciaMes: '2026-11' };
 for (const [nome, dados] of [

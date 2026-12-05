@@ -1,4 +1,6 @@
-import { Capacitor, registerPlugin } from '@capacitor/core';
+import { registerPlugin } from '@capacitor/core';
+import { playBillingDisponivel } from './playBillingPlataforma';
+export { playBillingDisponivel } from './playBillingPlataforma';
 import { auth, functions } from './firebase';
 import { httpsCallable } from 'firebase/functions';
 import { obterGrupoAtual } from './dadosGrupo';
@@ -6,7 +8,6 @@ import { criarSessaoPlayBilling } from '../utils/playBilling';
 import { criarFluxoCompraTeste } from '../utils/playCompraTeste';
 
 const ponte = registerPlugin('PlayBilling');
-export const playBillingDisponivel = () => Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
 export function abrirSessaoPlayBilling(opcoes = {}) {
   return criarSessaoPlayBilling({
     ...opcoes,

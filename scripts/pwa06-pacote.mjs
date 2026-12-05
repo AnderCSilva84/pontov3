@@ -1,0 +1,46 @@
+// Geração local somente; nunca publica ou inicializa Firebase.
+import assert from 'node:assert/strict';
+import {build,loadEnv} from 'vite';
+import {resolverAmbiente} from '../src/utils/ambiente.js';
+import {readFileSync,writeFileSync,readdirSync,statSync,mkdirSync} from 'node:fs';
+import {resolve,relative,sep} from 'node:path';
+import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
+import {runInNewContext} from 'node:vm';
+import {zipSync,unzipSync} from 'fflate';
+import {build as esbuild} from 'esbuild';
+const commit='9b1268a9962cc8bf6880110a5e5b38df6a299c40';
+assert.equal(execFileSync('git',['diff',commit,'--','src','public','vite.config.js','netlify.toml'],{encoding:'utf8'}).trim(),'','Cliente aprovado deve permanecer congelado');
+const env=loadEnv('production',process.cwd(),'VITE_');
+for(const [k,v]of Object.entries(process.env))if(k.startsWith('VITE_'))env[k]=v;
+const a=resolverAmbiente(env,'production');
+assert.equal(a.destino,'producao');assert.equal(a.emuladores,false);assert.equal(a.config.projectId,'ponto-app-1c55a');
+assert.ok(!env.VITE_EMULATOR_HOST&&!env.VITE_TEST_FIREBASE_EMULADORES);
+for(const k of ['apiKey','authDomain','projectId','appId','messagingSenderId'])assert.ok(a.config[k],k);
+const base=resolve('output/pwa06'),pasta=resolve(base,'producao-9b1268a');mkdirSync(base,{recursive:true});
+await build({mode:'production',build:{outDir:pasta,emptyOutDir:true}});
+writeFileSync(resolve(pasta,'_redirects'),'/* /index.html 200\n');
+const arquivos={},zip={};
+const hash=b=>createHash('sha256').update(b).digest('hex');
+function listar(dir){for(const n of readdirSync(dir)){const p=resolve(dir,n);if(statSync(p).isDirectory())listar(p);else{const nome=relative(pasta,p).split(sep).join('/'),b=readFileSync(p);arquivos[nome]={sha256:hash(b),bytes:b.length};zip[nome]=new Uint8Array(b);}}}listar(pasta);
+for(const p of ['index.html','manifest.json','firebase-messaging-sw.js','app-shell-manifest.js','_headers','_redirects','privacidade/index.html','suporte/index.html','excluir-conta/index.html'])assert.ok(arquivos[p],p);
+const self={};runInNewContext(readFileSync(resolve(pasta,'app-shell-manifest.js'),'utf8'),{self});for(const p of self.AP1303_SHELL.assets)assert.ok(arquivos[p.slice(1)],p);
+const manifest=JSON.parse(readFileSync(resolve(pasta,'manifest.json'),'utf8'));for(const icon of manifest.icons)assert.ok(arquivos[icon.src.slice(1)]);
+assert.ok(Object.keys(arquivos).some(n=>/^assets\/Lembretes-.*\.js$/.test(n)),'Cuidados');
+assert.ok(Object.keys(arquivos).some(n=>/^assets\/Avisos-.*\.js$/.test(n)),'Lembretes');
+assert.ok(!arquivos['mobile-build.json']&&!arquivos['edicao-build.json']);
+const cliente=Object.keys(zip).filter(n=>n.endsWith('.js')).map(n=>Buffer.from(zip[n]).toString('utf8')).join('\n');
+assert.ok(cliente.includes('ponto-app-1c55a'));
+// O resolver compartilhado contém literais de teste inativos. Verifica o destino
+// efetivamente resolvido pelo módulo de produção, sem inicializar rede/SDK real.
+const audit=await esbuild({entryPoints:['src/services/firebase.js'],bundle:true,write:false,format:'iife',globalName:'configAudit',platform:'browser',define:{'import.meta.env':JSON.stringify({...env,MODE:'production'})},plugins:[{name:'sdk-sem-rede',setup(b){b.onResolve({filter:/^firebase\//},args=>({path:args.path,namespace:'sdk-audit'}));b.onLoad({filter:/.*/,namespace:'sdk-audit'},()=>({contents:`export const initializeApp=c=>({config:c});export const getAuth=a=>a,getFirestore=a=>a,getFunctions=a=>a;export function connectAuthEmulator(){throw Error('Emulador ativo')}export const connectFirestoreEmulator=connectAuthEmulator,connectFunctionsEmulator=connectAuthEmulator;`,loader:'js'}));}}]});
+const contexto={};runInNewContext(audit.outputFiles[0].text,contexto);assert.equal(contexto.configAudit.ambiente.destino,'producao');assert.equal(contexto.configAudit.ambiente.emuladores,false);assert.equal(contexto.configAudit.firebaseConfig.projectId,'ponto-app-1c55a');
+const nomeZip='PWA-DS2-9b1268a-producao.zip',bytes=zipSync(zip,{level:6});writeFileSync(resolve(base,nomeZip),bytes);
+const extraido=unzipSync(bytes);assert.deepEqual(Object.keys(extraido).sort(),Object.keys(zip).sort());for(const [n,b]of Object.entries(extraido))assert.equal(hash(b),arquivos[n].sha256,n);
+const anterior=resolve('../hotfix-issue30/output/issue30/PWA-hotfix-30-45e840a.zip');
+assert.equal(hash(readFileSync(anterior)),'67929cab82ba85805c2f2876b10f61c29cce7b33255fc93de6dd3557260b66fa');
+const antigo=JSON.parse(readFileSync('../hotfix-issue30/output/issue30/manifesto-complemento.json','utf8').replace(/^\uFEFF/,''));
+for(const [n,b]of Object.entries(unzipSync(readFileSync(anterior))))assert.equal(hash(b),antigo.arquivos[n],n);
+const registro={fonteCliente:commit,preparadoEm:new Date().toISOString(),publicado:false,projectId:a.config.projectId,emuladores:false,edicao:'web completa',shell:self.AP1303_SHELL.versao,zip:nomeZip,zipSha256:hash(bytes),zipBytes:bytes.length,quantidadeArquivos:Object.keys(arquivos).length,arquivos,rollback:{deploy:'6b11d66af28d559d29dc2698',fonte:'45e840a',zip:anterior,sha256:hash(readFileSync(anterior))}};
+writeFileSync(resolve(base,'manifesto-producao.json'),JSON.stringify(registro,null,2));
+console.log(JSON.stringify({...registro,arquivos:undefined},null,2));
