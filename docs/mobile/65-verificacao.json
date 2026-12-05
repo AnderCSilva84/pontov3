@@ -1,0 +1,37 @@
+{
+  "data": "2026-11-20",
+  "android9": "atualização aguardada pelo titular; sem novo aceite físico",
+  "pwa": {
+    "arquivosHTTPConferidosAntesDaCorrecao": 80,
+    "loginFicticio": true,
+    "sessaoPreservadaNaRecarga": true,
+    "gestao": true,
+    "escritorioFreeBloqueado": true,
+    "cacheAnterior": "65e5c7ccc93fbc58cc72",
+    "cacheCorrigido": "aa9806b985aa25807abc",
+    "bootstrapNoPrecache": true,
+    "testeBuild": {
+      "aprovados": 1,
+      "falhas": 0,
+      "ignorados": 0
+    },
+    "aberturaOfflineShellEmOrigemLimpa": true,
+    "origemEnsaio": "http://localhost:5184",
+    "previewSemCors": true,
+    "ensaioAutenticadoOffline": false,
+    "redeRestaurada": true,
+    "publicado": false,
+    "configuracaoBuildSha256": "ac36eee4926d960fc3c0fe959e6bec8a6ae2cce83c700276673604db50672a5c"
+  },
+  "play": {
+    "acessoProducaoConcedido": true,
+    "producaoAtiva": false,
+    "textosFreeSalvosComoRascunho": true,
+    "iconeAtualSalvoComoRascunho": true,
+    "fichaPublicadaNestaRodada": false,
+    "capturasAtuaisPendentes": true,
+    "credenciaisRevisaoConferidas": false
+  },
+  "novoAab": false,
+  "functionsOuRulesAlteradas": false
+}

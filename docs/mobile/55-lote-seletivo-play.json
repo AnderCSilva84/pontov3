@@ -1,0 +1,225 @@
+{
+  "data": "2026-11-18",
+  "headRevisado": "240ef00a743236773369dddbc2ba797fabfa07bc",
+  "basePublicada": "681ac8a78724e88f307d6bde8cf546b0d06f24b6",
+  "projeto": "ponto-app-1c55a",
+  "regiao": "us-central1",
+  "somenteRevisao": true,
+  "autorizaDeploy": false,
+  "loteQa": [
+    "autorizarInicioCompraPlayTeste",
+    "consultarAssinatura"
+  ],
+  "rulesNoLoteQa": false,
+  "comandoFuturoNaoExecutado": "firebase deploy --project ponto-app-1c55a --only functions:autorizarInicioCompraPlayTeste,functions:consultarAssinatura",
+  "foraDoLotePreservar": [
+    "RTDN",
+    "reconhecimento",
+    "agendamentos",
+    "cargos/empregador",
+    "firestore.rules",
+    "frontend público",
+    "grupos/gates"
+  ],
+  "gates": {
+    "homologacaoAtiva": false,
+    "inicioCompraTesteAtivo": false,
+    "entregaTesteAtiva": false,
+    "direitosHomologados": false,
+    "reconhecimentoTesteAtivo": false
+  },
+  "quantidadeGruposPermitidos": 0,
+  "grupos": [
+    {
+      "nome": "free27",
+      "comercialAtivo": true,
+      "plano": "free",
+      "uso": {
+        "funcionarios": 3,
+        "listas": 1,
+        "tarefas": 0,
+        "lembretes": 0
+      },
+      "limites": {
+        "funcionarios": 2,
+        "listas": 3,
+        "tarefas": 20,
+        "lembretes": 10
+      },
+      "excedentes": {
+        "funcionarios": 1,
+        "listas": 0,
+        "tarefas": 0,
+        "lembretes": 0
+      },
+      "jornadasAbertas": 0,
+      "membrosAtivos": 4,
+      "bloqueios": [],
+      "alertas": [
+        "acima_das_cotas_preservar_dados",
+        "compartilhamento_sera_restrito",
+        "titular_deve_confirmar_selecao_do_ponto",
+        "revisar_cadastro_e_locais_do_ponto"
+      ],
+      "titularAtivo": true,
+      "perfilAdminAtivo": true,
+      "vinculoCorreto": true,
+      "exclusaoEmCurso": false,
+      "direitoExiste": false,
+      "comprasExistem": false,
+      "entregasExistem": false,
+      "grupoPermitido": false
+    },
+    {
+      "nome": "demoPlayAnterior",
+      "comercialAtivo": false,
+      "plano": "free",
+      "uso": {
+        "funcionarios": 1,
+        "listas": 2,
+        "tarefas": 9,
+        "lembretes": 1
+      },
+      "limites": {
+        "funcionarios": 2,
+        "listas": 3,
+        "tarefas": 20,
+        "lembretes": 10
+      },
+      "excedentes": {
+        "funcionarios": 0,
+        "listas": 0,
+        "tarefas": 0,
+        "lembretes": 0
+      },
+      "jornadasAbertas": 0,
+      "membrosAtivos": 2,
+      "bloqueios": [],
+      "alertas": [
+        "compartilhamento_sera_restrito",
+        "titular_deve_confirmar_selecao_do_ponto",
+        "revisar_cadastro_e_locais_do_ponto"
+      ],
+      "titularAtivo": true,
+      "perfilAdminAtivo": true,
+      "vinculoCorreto": true,
+      "exclusaoEmCurso": false,
+      "direitoExiste": false,
+      "comprasExistem": false,
+      "entregasExistem": false,
+      "grupoPermitido": false
+    }
+  ],
+  "regras": {
+    "ruleset": "projects/ponto-app-1c55a/rulesets/61c9fc1a-7710-4892-a938-23be3aafbf99",
+    "updateTime": "2026-11-16T01:46:50.383032Z",
+    "hashNormalizado": "5721712a8fbad3239baa7b0a11865f67c4efaba25b8059db4659cde72c6ff97d",
+    "igualBasePublicada": true,
+    "igualLocal": false
+  },
+  "functions": {
+    "consultarAssinatura": {
+      "estado": "ACTIVE",
+      "runtime": "nodejs24",
+      "updateTime": "2026-11-16T01:42:44.650394281Z",
+      "identidade": "809643426461-compute@developer.gserviceaccount.com"
+    },
+    "autorizarInicioCompraPlayTeste": {
+      "estado": "NOT_FOUND"
+    }
+  },
+  "limites": {
+    "gatesRevisadosEm": "2026-11-18T13:39:59.777Z",
+    "grupoParaHabilitarDefinido": false,
+    "deployExecutado": false,
+    "novoAabGerado": false,
+    "maiorCodigoPlayReconfirmado": false,
+    "bancoPlayReverificado": false
+  },
+  "fontesRevisadas": [
+    {
+      "path": "android/app/build.gradle",
+      "sha256": "6a0361149e7afe28e17cc24993a0012734f725702047b187d1838f6d04af238d"
+    },
+    {
+      "path": "android/play-qa.example.json",
+      "sha256": "efa2d2f6eba91c5682410586ece1fdccdb6ddccdb0e806a8c95c8b32d9153058"
+    },
+    {
+      "path": "android/release-signing.gradle",
+      "sha256": "bc1c343009d17a814801c932d24e288fa70c3b83ec33752bc9da84e339ca2247"
+    },
+    {
+      "path": "firestore.rules",
+      "sha256": "1bf41acc2e7b71c739891788234155ad8149c353d385e171568eabe2a97df7e0"
+    },
+    {
+      "path": "functions/adiantamentos.cjs",
+      "sha256": "e480655d900c93983adaa9f078ac59097cf52e9d30bc8afa1b5aae1e93ba1d9f"
+    },
+    {
+      "path": "functions/assinaturas-play-inicio.cjs",
+      "sha256": "a0207fc258e0365148e51daa48f3745291e3025e6f84acf00c4345ba5e9c46c6"
+    },
+    {
+      "path": "functions/assinaturas.cjs",
+      "sha256": "11ff0ede70bc6b0dfa83975656762ef064a16f9af434fc3030f10eb96cb27afa"
+    },
+    {
+      "path": "functions/empregador.cjs",
+      "sha256": "1f8ffd415328289c1d3b0e1729026bc020a0108b424c27c65676e410f548be6c"
+    },
+    {
+      "path": "functions/escritorio-operacoes.cjs",
+      "sha256": "df011783f51e9e9cf54ddb12bd0463a5d9a337273f8dc9bc5cd127e5b9d04032"
+    },
+    {
+      "path": "functions/folha-pagamento.cjs",
+      "sha256": "7aeff2c95836062ec64c39b25859095d2c15b3df97bd16fa748b7c6480fc27c5"
+    },
+    {
+      "path": "functions/index.js",
+      "sha256": "464561270c6a5f11ba6e908cf5482c10b743d39ce064021f88ce2d8deb944a66"
+    },
+    {
+      "path": "functions/pagamentos-especiais.cjs",
+      "sha256": "7e9484eb326afc320083cb8887c3b701c7dbe1efa63cd333a20183c261180327"
+    },
+    {
+      "path": "scripts/android-play-qa-fontes.mjs",
+      "sha256": "9cdd2d39367f158d332fb6e61aa7f1b9d8d6a6d7025bb0a8614e0fcc38e4d418"
+    },
+    {
+      "path": "scripts/android-play-qa-validacao.mjs",
+      "sha256": "54bf2d0828f060ad1ae2c4c40c062a21ec09579dc9038edca62fcbbff16c1b67"
+    },
+    {
+      "path": "scripts/android-release-preparar.mjs",
+      "sha256": "8122593aeb2401968674c0721319779f2c06bffd70cf5b930a0708f4ca7bd178"
+    },
+    {
+      "path": "scripts/android-release-validacao.mjs",
+      "sha256": "ccc700d3640dd3123009c0d377dc806e883a134c7080903c7cc9ed6244081e16"
+    },
+    {
+      "path": "src/components/HomologacaoPlay.jsx",
+      "sha256": "adecfb67c53452bb48eeffae68ac9323b801600a0ba54cd3e71c256edea50776"
+    },
+    {
+      "path": "src/pages/Planos.jsx",
+      "sha256": "ff5f160678314a795d29a1ce04895f0122b4e2778897387d2d628b359d697467"
+    },
+    {
+      "path": "src/services/playBilling.js",
+      "sha256": "5d6f1488858d183ca4a1d59f3b6401700c086ce341bf655e9ad4c243cc540e85"
+    },
+    {
+      "path": "src/utils/playBilling.js",
+      "sha256": "ac727b0f1b00d6aed0a19c034ea627810c5834e5cb3e25c38bccbd6a6c6b6b05"
+    },
+    {
+      "path": "src/utils/playCompraTeste.js",
+      "sha256": "71697aa1ad745d5063267e2b30487e14eb8f1283373c96882a3b9898ebe393bb"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+/* Apenas ramos de entrada sem login; nenhuma regra de autenticação alterada. */
+.entrada-corporate {background:linear-gradient(135deg,var(--ds-color-primary-soft),var(--ds-surface-page) 55%);}
+.entrada-corporate .page-shell {max-width:760px;gap:16px;}
+.entrada-corporate :is(.login-card,.page-shell > section.card) {padding:24px;border:1px solid var(--ds-border-subtle);border-top:4px solid var(--ds-color-primary);border-radius:var(--ds-radius-card);box-shadow:var(--ds-shadow-card);background:var(--ds-surface-panel);}
+.entrada-corporate .login-card {width:min(100%,460px);}
+.entrada-corporate .login-marca-app {max-width:180px;max-height:90px;object-fit:contain;}
+.entrada-corporate .login-card h1 {font-size:var(--ds-font-size-title);line-height:var(--ds-line-height-heading);letter-spacing:-.025em;color:var(--ds-color-primary-deep);margin:16px 0 8px;}
+.entrada-corporate :is(.login-subtitle,.text-muted) {font-size:.875rem;color:var(--ds-text-secondary);line-height:1.6;}
+.entrada-corporate :is(.login-form,.admin-login-form,.compras-form) {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;}
+.entrada-corporate :is(.field,.field-group) {display:grid;gap:6px;margin:0;min-width:0;font-size:.875rem;}
+.entrada-corporate :is(.field > span,.field-group > label) {color:var(--ds-text-primary);font-weight:600;}
+.entrada-corporate :is(input:not([type=checkbox]),select) {width:100%;min-width:0;min-height:48px;padding:12px;border:1px solid var(--ds-border-control);border-radius:var(--ds-radius-input);background:var(--ds-surface-panel);color:var(--ds-text-primary);font:inherit;box-sizing:border-box;}
+.entrada-corporate .senha-controle {display:flex;gap:8px;min-width:0;align-items:stretch;}
+.entrada-corporate .senha-controle > input {flex:1;min-width:0;}
+.entrada-corporate .senha-controle > button {flex:0 0 auto;width:auto;min-height:44px;}
+.entrada-corporate :is(.btn-entrar,button[type=submit],.compras-form > .btn-primary) {min-height:50px;font-size:1rem;font-weight:700;}
+.entrada-corporate :is(.mensagem.erro,.login-erro,p[role=alert]) {padding:12px;border:1px solid var(--ds-color-danger);border-radius:var(--ds-radius-input);background:var(--ds-color-danger-soft);color:var(--ds-color-danger);font-size:.875rem;line-height:1.5;}
+.entrada-corporate section > p[role=status] {padding:12px;border-radius:var(--ds-radius-input);background:var(--ds-color-primary-soft);color:var(--ds-color-primary);}
+.entrada-corporate :is(.login-acoes,.login-acoes .btn) {gap:8px;min-height:44px;}
+.entrada-corporate :is(button,input,a,summary):focus-visible {outline:var(--ds-focus-width) solid var(--ds-color-focus);outline-offset:var(--ds-focus-offset);}
+@media(max-width:560px){.entrada-corporate :is(.login-card,.page-shell > section.card){padding:18px}.entrada-corporate .login-card h1{font-size:1.5rem}.entrada-corporate .login-acoes{display:grid;grid-template-columns:minmax(0,1fr)}}

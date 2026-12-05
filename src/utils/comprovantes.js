@@ -1,3 +1,5 @@
+import {competenciaExibicao} from './datasExibicao.js';
+import { Capacitor } from '@capacitor/core';
 const mesValido = (valor) => typeof valor === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(valor);
 
 function mesDoCadastro(item) {
@@ -28,9 +30,7 @@ export function agruparComprovantes(recibos, documentos) {
 
 export function nomeMesComprovante(mes) {
   if (!mesValido(mes)) return "Sem mês informado";
-  const [ano, numeroMes] = mes.split("-").map(Number);
-  const nome = new Date(ano, numeroMes - 1, 15).toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
-  return nome[0].toUpperCase() + nome.slice(1);
+  return competenciaExibicao(mes);
 }
 
 export function urlComprovante(valor) {
@@ -45,6 +45,7 @@ export function destinosCompartilhamento(titulo, url) {
 }
 
 export async function compartilharPdfNativo(arquivo, navegador = navigator) {
+  if (Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android') { const { entregarPdf } = await import('../services/pdfArquivos'); return entregarPdf(arquivo, 'compartilhar'); }
   if (!arquivo || !navegador.share || !navegador.canShare?.({ files: [arquivo] })) return false;
   await navegador.share({ files: [arquivo], title: arquivo.name });
   return true;

@@ -1,0 +1,57 @@
+﻿[
+    {
+        "arquivo":  "01-dashboard.png",
+        "bytes":  175029,
+        "sha256":  "0D1B65C1B258FEDEE2D637BD16245828357BB6F98B10594E0C41A75E48482005"
+    },
+    {
+        "arquivo":  "02-registro-ponto.png",
+        "bytes":  209480,
+        "sha256":  "40A0C763BF41364AA0764E222B5A9882163E1E7E65978F8338125D1EE8082DC0"
+    },
+    {
+        "arquivo":  "03-navegacao.png",
+        "bytes":  241050,
+        "sha256":  "9B45AC3F2FCDB99B0B84636CD7C698184426B5FDF35ACA15BEAAC8345F2ED8E9"
+    },
+    {
+        "arquivo":  "04-administrativo.png",
+        "bytes":  145467,
+        "sha256":  "721135F697EBFA9BBA48A3304D0B9472DEC39795132877AA88D41339937707A8"
+    },
+    {
+        "arquivo":  "05-funcionarios.png",
+        "bytes":  138971,
+        "sha256":  "0957CC3FA75940EBA06E63F8B937A5503C64FDC3BF945FCDD521580F6E2075A2"
+    },
+    {
+        "arquivo":  "06-formularios-cadastros.png",
+        "bytes":  244576,
+        "sha256":  "0B1162EF21105F8D7BD23DC6BC3098D2B771C071D4558096FD6CC24D7377BAEF"
+    },
+    {
+        "arquivo":  "07-relatorios.png",
+        "bytes":  203993,
+        "sha256":  "E121DD79E2053CB8C704930CEE346023170CF44785C241571BD7E2002F840627"
+    },
+    {
+        "arquivo":  "08-financeiro.png",
+        "bytes":  187279,
+        "sha256":  "9C5309AB2DD2D37D01ED9C1F607138F160E85866FB1537165F2C850543D83AB0"
+    },
+    {
+        "arquivo":  "09-compras.png",
+        "bytes":  193595,
+        "sha256":  "960DB0434C46290558AAEE087C75D20CF548D323600804525B440D1464E11FEF"
+    },
+    {
+        "arquivo":  "10-tarefas.png",
+        "bytes":  171483,
+        "sha256":  "4198F0482C75E3E664B7B8F28DF38581B532EA67BE1E46F07CFE4351EF954B01"
+    },
+    {
+        "arquivo":  "11-outras-telas.png",
+        "bytes":  201968,
+        "sha256":  "B5E5D2EAA101AEDB1056C037CF34A216BEEC4EBDCF077EE705C008BBD14D7DED"
+    }
+]

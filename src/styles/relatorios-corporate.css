@@ -1,0 +1,65 @@
+/* #24: somente relatórios existentes; consultas, cálculos e exportações intactos. */
+.relatorios-ponto {padding:20px;border:1px solid var(--ds-border-subtle);border-top:4px solid var(--ds-color-primary);border-radius:var(--ds-radius-card);background:linear-gradient(150deg,var(--ds-color-primary-soft),var(--ds-surface-page) 30%);gap:16px;}
+.relatorios-ponto > .section-header {margin:0;align-items:center;gap:12px;flex-wrap:wrap;}
+.relatorios-ponto > .section-header h2 {display:flex;align-items:center;gap:10px;font-size:var(--ds-font-size-section);margin:0;}
+.relatorios-ponto > .section-header h2 .ui-icon {color:var(--ds-color-primary);}
+.relatorios-ponto .filtros-card {padding:16px;background:var(--ds-surface-panel);border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-action);box-shadow:none;gap:12px;}
+.relatorios-ponto .relatorio-contexto {margin:0;font-size:.8125rem;color:var(--ds-text-secondary);line-height:1.5;}
+:is(.relatorios-ponto,.relatorios-contabil) .relatorios-indicadores {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+:is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador {display:grid;gap:8px;text-align:left;min-width:0;padding:16px;margin:0;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);background:var(--ds-surface-panel);box-shadow:var(--ds-shadow-card);}
+:is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador > .ui-icon {box-sizing:content-box;width:22px;height:22px;padding:10px;background:var(--ds-color-primary-soft);color:var(--ds-color-primary);border-radius:12px;}
+:is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador > div {display:grid;gap:6px;min-width:0;}
+:is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador span {font-size:var(--ds-font-size-small);color:var(--ds-text-secondary);font-weight:600;}
+:is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador strong {font-size:clamp(1.5rem,2.4vw,2rem);line-height:1.25;letter-spacing:-.025em;color:var(--ds-color-primary);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;}
+:is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador small {font-size:.75rem;color:var(--ds-text-secondary);}
+:is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador.success > .ui-icon {background:var(--ds-color-success-soft);color:var(--ds-text-success);}
+:is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador.success strong {color:var(--ds-text-success);}
+.relatorios-ponto .relatorio-indicador.saldo.positivo {background:var(--ds-color-success-soft);border-color:var(--ds-text-success);}
+.relatorios-ponto .relatorio-indicador.saldo.negativo {background:var(--ds-color-danger-soft);border-color:var(--ds-color-danger);}
+.relatorios-ponto .relatorio-indicador.saldo.negativo strong {color:var(--ds-color-danger);}
+.relatorios-ponto .relatorio-indicador.saldo.positivo strong {color:var(--ds-text-success);}
+:is(.relatorios-ponto,.relatorios-contabil) .relatorio-exportar {display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;justify-self:start;width:auto;}
+.relatorios-ponto .ultima-acao {padding:16px;border:1px solid var(--ds-border-subtle);border-left:4px solid var(--ds-color-primary);background:var(--ds-surface-panel);border-radius:var(--ds-radius-action);box-shadow:none;display:grid;gap:6px;}
+.relatorios-ponto .ultima-acao strong {font-size:var(--ds-font-size-section);color:var(--ds-color-primary);}
+.relatorios-ponto .filtros-data {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-action);background:var(--ds-surface-panel);}
+.relatorios-ponto .detalhes-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;}
+.relatorios-ponto .detalhe-card {padding:16px;background:var(--ds-surface-panel);border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);box-shadow:var(--ds-shadow-card);}
+.relatorios-ponto .detalhe-card p {display:flex;justify-content:space-between;gap:12px;margin:0;padding:8px 0;border-bottom:1px solid var(--ds-border-subtle);font-size:var(--ds-font-size-small);}
+.relatorios-ponto .detalhe-card p:first-child {font-weight:700;color:var(--ds-color-primary);font-size:1rem;}
+.relatorios-ponto .detalhe-total {display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:12px;padding:12px;border-radius:var(--ds-radius-input);background:var(--ds-surface-subtle);font-weight:700;font-size:.875rem;}
+.relatorios-ponto .detalhe-actions {display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.relatorios-ponto .cadastro-proximos-passos {padding:12px;background:var(--ds-surface-panel);border-radius:var(--ds-radius-action);border:1px solid var(--ds-border-subtle);}
+.relatorios-contabil .page-shell {display:flex;flex-direction:column;gap:14px;}
+.relatorios-contabil .page-shell > * {margin-block:0;min-width:0;}
+.relatorios-contabil .relatorio-filtros {display:flex;flex-wrap:wrap;align-items:end;gap:12px;padding:20px;border:1px solid var(--ds-border-subtle);border-top:4px solid var(--ds-color-primary);background:linear-gradient(130deg,var(--ds-color-primary-soft),var(--ds-surface-panel));border-radius:var(--ds-radius-card);}
+.relatorios-contabil .relatorio-intro {flex:0 0 100%;display:flex;align-items:start;gap:12px;}
+.relatorios-contabil .relatorio-intro > .ui-icon {box-sizing:content-box;flex-shrink:0;width:24px;height:24px;padding:12px;border-radius:12px;background:var(--ds-surface-panel);color:var(--ds-color-primary);}
+.relatorios-contabil .relatorio-intro h2 {font-size:var(--ds-font-size-section);margin:0 0 6px;}
+.relatorios-contabil .relatorio-intro p {margin:0;font-size:.875rem;color:var(--ds-text-secondary);line-height:1.5;}
+.relatorios-contabil .relatorio-filtros .field {flex:1 1 200px;margin:0;min-width:0;}
+.relatorios-contabil .relatorio-listas-grade {display:grid;gap:14px;align-items:start;}
+.relatorios-contabil .historico-registros {padding:16px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);box-shadow:var(--ds-shadow-card);margin:0;min-width:0;}
+.relatorios-contabil .historico-registros > h2 {font-size:var(--ds-font-size-section);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.relatorios-contabil .historico-registros h2 > span {font-size:.875rem;color:var(--ds-color-primary);background:var(--ds-color-primary-soft);border-radius:var(--ds-radius-pill);padding:4px 10px;}
+.relatorios-contabil .historico-registros article {padding:12px;margin:10px 0;border:1px solid var(--ds-border-subtle);border-left:3px solid var(--ds-color-primary);border-radius:var(--ds-radius-input);background:var(--ds-surface-page);overflow-wrap:anywhere;}
+.relatorios-contabil .historico-registros h3 {font-size:.9375rem;line-height:1.5;margin:0;}
+.relatorios-contabil .historico-registros article p {font-size:.875rem;line-height:1.6;margin:8px 0 0;}
+.relatorios-contabil .historico-vazio {padding:16px;background:var(--ds-surface-subtle);border-radius:var(--ds-radius-input);color:var(--ds-text-secondary);font-size:.875rem;}
+:is(.relatorios-ponto,.relatorios-contabil) :is(input,select) {min-height:44px;border:1px solid var(--ds-border-control);border-radius:var(--ds-radius-input);max-width:100%;min-width:0;box-sizing:border-box;}
+:is(.relatorios-ponto,.relatorios-contabil) :is(button,a,input,select):focus-visible {outline:var(--ds-focus-width) solid var(--ds-color-focus);outline-offset:var(--ds-focus-offset);}
+@media(min-width:1100px) {
+ .relatorios-ponto .detalhes-grid,.relatorios-contabil .relatorio-listas-grade {grid-template-columns:repeat(2,minmax(0,1fr));}
+}
+@media(max-width:767px) {
+ .relatorios-ponto {padding:14px;}
+ :is(.relatorios-ponto,.relatorios-contabil) .relatorios-indicadores {grid-template-columns:minmax(0,1fr);gap:8px;}
+ :is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador {padding:12px;gap:6px;}
+ .relatorios-ponto .relatorio-indicador {grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px;}
+ .relatorios-ponto .relatorio-indicador > .ui-icon {grid-row:span 2;}
+ .relatorios-contabil .relatorio-indicador {display:flex;align-items:center;gap:12px;}
+ .relatorios-contabil .relatorio-indicador small {display:none;}
+ :is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador strong {font-size:1.5rem;}
+ :is(.relatorios-ponto,.relatorios-contabil) .relatorio-exportar {width:100%;}
+ .relatorios-ponto .filtros-data {grid-template-columns:minmax(0,1fr);}
+ .relatorios-contabil .relatorio-filtros {padding:16px;}
+}

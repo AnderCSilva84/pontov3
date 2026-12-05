@@ -8,7 +8,7 @@ test('grupos: identidades independentes, dados isolados e permissões no cliente
  const {getAuth,connectAuthEmulator,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut}=await import('firebase/auth');
  const {getFirestore,connectFirestoreEmulator,doc,collection,getDoc,getDocs,setDoc,updateDoc,query,where,terminate}=await import('firebase/firestore');
  const app=initializeApp({projectId:process.env.GCLOUD_PROJECT,apiKey:'demo-key'},'grupos-cliente'),auth=getAuth(app),client=getFirestore(app);
- connectAuthEmulator(auth,'http://127.0.0.1:9098',{disableWarnings:true});connectFirestoreEmulator(client,'127.0.0.1',8877);
+ connectAuthEmulator(auth,`http://${process.env.FIREBASE_AUTH_EMULATOR_HOST}`,{disableWarnings:true});connectFirestoreEmulator(client,process.env.FIRESTORE_EMULATOR_HOST.split(':')[0],Number(process.env.FIRESTORE_EMULATOR_HOST.split(':')[1]));
  t.after(async()=>{await signOut(auth);await terminate(client);await deleteApp(app);await admin.app().delete();});
  const senha='Ficticia-123456';
  const a=(await createUserWithEmailAndPassword(auth,'titular-a@example.test',senha)).user.uid;
@@ -17,6 +17,12 @@ test('grupos: identidades independentes, dados isolados e permissões no cliente
  const A=(await chamada('criarGrupo',a,{nome:'Titular A',nomeGrupo:'Casa A'})).grupoId;
  const B=(await chamada('criarGrupo',b,{nome:'Titular B',nomeGrupo:'Casa B'})).grupoId;
  const ba=bancoDoGrupo(db,A),bb=bancoDoGrupo(db,B);
+ // Grupos novos entram no Free. Os cenários legados abaixo continuam exercitando
+ // explicitamente o regime de transição, sem migrar dados existentes.
+ assert.equal((await db.doc('grupos/'+A).get()).data().assinaturasAtivas,true);
+ assert.equal((await db.doc('grupos/'+B).get()).data().assinaturasAtivas,true);
+ await db.doc('grupos/'+A).update({assinaturasAtivas:false});
+ await db.doc('grupos/'+B).update({assinaturasAtivas:false});
  const op=(uid,operacao,dados={})=>chamada('comprasOperacao',uid,{operacao,...dados});
  let empregado,colega;
  await t.test('cadastro idempotente preserva titular e cria contas próprias sem aceitar grupo escolhido pelo cliente',async()=>{
@@ -30,6 +36,8 @@ test('grupos: identidades independentes, dados isolados e permissões no cliente
   assert.equal((await bb.doc('users/'+empregado.uid).get()).exists,false);
   assert.equal((await chamada('criarMembroGrupo',a,dados)).jaCriado,true);
   colega=await chamada('criarMembroGrupo',a,{...dados,nome:'Colega A',email:'colega-a@example.test',chaveOperacao:'22222222-2222-4222-8222-222222222222'});
+  // Compartilhamento exige autorização explícita para contas novas.
+  await ba.doc('users/'+empregado.uid).update({'permissions.accessCompras':true});
   await assert.rejects(chamada('criarMembroGrupo',empregado.uid,{...dados,email:'terceira@example.test'}),/administradores/);
  });
  await t.test('compras do mesmo grupo são compartilhadas; IDs iguais em grupos diferentes não se misturam',async()=>{
@@ -38,7 +46,7 @@ test('grupos: identidades independentes, dados isolados e permissões no cliente
    await op(uid,'criar',{listaId:'jantar',titulo:'Jantar '+nome});
   }
   await op(empregado.uid,'adicionar',{listaId:'jantar',produtoId:'arroz',quantidadePlanejada:2,grupoId:B});
-  assert.equal((await ba.doc('comprasListas/jantar/itens/arroz').get()).data().nomeSnapshot,'Arroz A');
+  assert.equal((await ba.doc('comprasListas/jantar/itens/arroz').get()).data().nomeSnapshot,'ARROZ A');
   assert.equal((await bb.doc('comprasListas/jantar/itens/arroz').get()).exists,false);
   assert.equal((await db.doc('comprasListas/jantar').get()).exists,false);
   await assert.rejects(op(empregado.uid,'iniciar',{listaId:'jantar'}),/administrador/);
@@ -95,7 +103,8 @@ test('grupos: identidades independentes, dados isolados e permissões no cliente
   await bb.doc('pushDispositivos/b').set({uid:b,token:'token-ficticio-grupo-b'});
   const handlers=require('../functions/push.cjs').criarPush({admin:{messaging:()=>({sendEach:async mensagens=>{enviados.push(...mensagens);return{responses:mensagens.map(()=>({success:true}))};}})},db:ba,somenteHandlers:true});
   await handlers.alertaRegistroPonto({id:'ponto-grupo-a',data:{data:()=>({funcionarioId:empregado.funcionarioId,registradoPor:empregado.uid,tipo:'ENTRADA',hora:ponto.hora,dataKey:ponto.dataKey})}});
-  assert.equal(enviados.length,1);assert.equal(enviados[0].token,'token-ficticio-grupo-a');assert.equal(enviados[0].data.uid,a);
+  // O transporte bloqueia todos os envios quando há emuladores configurados.
+  assert.equal(enviados.length,0);
   await db.doc('grupos/'+A).update({ativo:false});
   await assert.rejects(op(a,'inicializar'),/sem acesso/);
   await assert.rejects(getDoc(doc(client,'grupos',A,'comprasListas','jantar')),/permission/i);

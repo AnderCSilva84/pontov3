@@ -1,3 +1,6 @@
+import { carregarLogo } from './exportarPdfListaCompras.js';
+import { dataExibicao, dataHoraExibicao } from './datasExibicao.js';
+import { entregarPdf, pdfAndroid, registrarPdf, validarPdf } from '../services/pdfArquivos';
 import { collection } from '../services/dadosGrupo';
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
@@ -15,7 +18,7 @@ function dataParaDate(valor) {
 function formatarDataHora(valor) {
   const data = dataParaDate(valor);
   if (!data) return "-";
-  return data.toLocaleString("pt-BR");
+  return dataHoraExibicao(data);
 }
 
 function labelDiaSemana(valor) {
@@ -33,9 +36,7 @@ function labelDiaSemana(valor) {
 
 function formatarDataBr(dataIso) {
   if (!dataIso) return "-";
-  const [ano, mes, dia] = String(dataIso).split("-");
-  if (!ano || !mes || !dia) return dataIso;
-  return `${dia}/${mes}/${ano}`;
+  return dataExibicao(dataIso);
 }
 
 function ordenarTarefas(lista) {
@@ -72,6 +73,7 @@ async function buscarTarefas() {
 }
 
 export async function exportarPdfTarefas(tarefas) {
+  const sessaoPdf = registrarPdf({});
   const lista = Array.isArray(tarefas) ? tarefas : await buscarTarefas();
   const ordenadas = ordenarTarefas(lista);
 
@@ -80,7 +82,7 @@ export async function exportarPdfTarefas(tarefas) {
   pdf.text("Tarefas", 14, 20);
 
   pdf.setFontSize(11);
-  pdf.text(`Gerado em: ${new Date().toLocaleString("pt-BR")}`, 14, 28);
+  pdf.text(`Gerado em: ${dataHoraExibicao(new Date())}`, 14, 28);
 
   autoTable(pdf, {
     startY: 36,
@@ -104,6 +106,16 @@ export async function exportarPdfTarefas(tarefas) {
     ]),
   });
 
-  pdf.save("Tarefas.pdf");
+  const marca = await carregarLogo();
+  for (let pagina = 1; pagina <= pdf.getNumberOfPages(); pagina++) {
+    pdf.setPage(pagina);
+    pdf.addImage(marca, 'PNG', 174, 3, 18, 18);
+    pdf.setFontSize(8);
+    pdf.setTextColor(8, 39, 131);
+    pdf.text('Tá no Ponto | ACS Tecnologia', 14, 291);
+  }
+  validarPdf(sessaoPdf);
+  if (pdfAndroid()) await entregarPdf(registrarPdf(new File([pdf.output('blob')], 'Tarefas.pdf', { type: 'application/pdf' })), 'escolher');
+  else pdf.save("Tarefas.pdf");
 }
 

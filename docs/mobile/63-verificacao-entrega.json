@@ -1,0 +1,38 @@
+{
+  "projeto": "ponto-app-1c55a",
+  "fonte": "1624c01",
+  "verificadoEm": "2026-11-20T12:40:20.459Z",
+  "functionsAtualizadas": 37,
+  "callablesSemAuthRecusadas": 28,
+  "foraDoLotePreservadas": 26,
+  "ruleset": "projects/ponto-app-1c55a/rulesets/29fcb833-d5fe-4175-949e-a015a4634ad3",
+  "sha256Rules": "63f9c8d6a624357fd4be4e165449ddec708be9de2401309106c776d4bee95ec6",
+  "rulesIguais": true,
+  "testes": {
+    "aprovados": 8,
+    "falhas": 0,
+    "ignorados": 0
+  },
+  "android": {
+    "versionCode": 9,
+    "versionName": "1.0.0",
+    "sha256": "c61a3931e0f3ab91241caeb7689e002979a71d61fb00db66a4556fa9961e69a7",
+    "payloadsAssinados": 609,
+    "billing": false,
+    "uploadInterno": true,
+    "publicacaoInternaConfirmada": true,
+    "instalacaoValidada": false,
+    "statusPlay": "Dispon?vel para testadores internos",
+    "publicacaoConfirmadaEm": "2026-11-20T12:59:11.611Z"
+  },
+  "gatesPagosAtivos": 0,
+  "gruposCompraPermitidos": 0,
+  "migracaoGlobal": false,
+  "producaoPublicada": false,
+  "projectsAtualizados": [
+    7,
+    9,
+    11,
+    16
+  ]
+}

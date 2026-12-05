@@ -1,0 +1,1192 @@
+{
+  "date": "2026-12-02",
+  "base": "ae9ca8b/#19",
+  "head": "87fcb6a",
+  "method": "Artefatos compilados já existentes, sem rebuild; fonte normalizada LF. Simulação em memória remove repetições textuais com mesmos seletor/contexto/declarações, sem provar equivalência de cascata ou que rotas carregam o mesmo arquivo. Não é CSS não utilizado comprovado.",
+  "chunks": [
+    {
+      "name": "App.css",
+      "beforeBytes": 30007,
+      "afterBytes": 48067,
+      "beforeGzip": 6983,
+      "afterGzip": 9686,
+      "beforeFiles": [
+        "output/ds2-build/assets/App-DNGWintB.css"
+      ],
+      "afterFiles": [
+        "assets/App-Dj13kQ19.css"
+      ],
+      "deltaBytes": 18060,
+      "deltaGzip": 2703
+    },
+    {
+      "name": "Financeiro.css",
+      "beforeBytes": 3150,
+      "afterBytes": 12603,
+      "beforeGzip": 977,
+      "afterGzip": 2412,
+      "beforeFiles": [
+        "output/ds2-build/assets/Financeiro-HytAi-HX.css"
+      ],
+      "afterFiles": [
+        "assets/Financeiro-6INjbT5U.css"
+      ],
+      "deltaBytes": 9453,
+      "deltaGzip": 1435
+    },
+    {
+      "name": "Alimentacao.css",
+      "beforeBytes": 5736,
+      "afterBytes": 14770,
+      "beforeGzip": 1465,
+      "afterGzip": 2702,
+      "beforeFiles": [
+        "output/ds2-build/assets/Alimentacao-CZyzXoJ-.css"
+      ],
+      "afterFiles": [
+        "assets/Alimentacao-CZFvMFDB.css"
+      ],
+      "deltaBytes": 9034,
+      "deltaGzip": 1237
+    },
+    {
+      "name": "relatorios-corporate.css",
+      "beforeBytes": 0,
+      "afterBytes": 8305,
+      "beforeGzip": 0,
+      "afterGzip": 1556,
+      "beforeFiles": [],
+      "afterFiles": [
+        "assets/relatorios-corporate-BfBoUYnc.css"
+      ],
+      "deltaBytes": 8305,
+      "deltaGzip": 1556
+    },
+    {
+      "name": "ListaCompras.css",
+      "beforeBytes": 20543,
+      "afterBytes": 28108,
+      "beforeGzip": 4924,
+      "afterGzip": 5966,
+      "beforeFiles": [
+        "output/ds2-build/assets/ListaCompras-BfaS8htY.css"
+      ],
+      "afterFiles": [
+        "assets/ListaCompras-nWJ5yir9.css"
+      ],
+      "deltaBytes": 7565,
+      "deltaGzip": 1042
+    },
+    {
+      "name": "Tarefas.css",
+      "beforeBytes": 0,
+      "afterBytes": 7377,
+      "beforeGzip": 0,
+      "afterGzip": 1518,
+      "beforeFiles": [],
+      "afterFiles": [
+        "assets/Tarefas-BxGDCobe.css"
+      ],
+      "deltaBytes": 7377,
+      "deltaGzip": 1518
+    },
+    {
+      "name": "Lembretes.css",
+      "beforeBytes": 0,
+      "afterBytes": 7094,
+      "beforeGzip": 0,
+      "afterGzip": 1522,
+      "beforeFiles": [],
+      "afterFiles": [
+        "assets/Lembretes-b1q48xQ5.css"
+      ],
+      "deltaBytes": 7094,
+      "deltaGzip": 1522
+    },
+    {
+      "name": "index.css",
+      "beforeBytes": 42401,
+      "afterBytes": 46053,
+      "beforeGzip": 9246,
+      "afterGzip": 9898,
+      "beforeFiles": [
+        "output/ds2-build/assets/index-IHsd2PBu.css"
+      ],
+      "afterFiles": [
+        "assets/index-BJpoT2ML.css"
+      ],
+      "deltaBytes": 3652,
+      "deltaGzip": 652
+    },
+    {
+      "name": "Planos.css",
+      "beforeBytes": 3619,
+      "afterBytes": 6511,
+      "beforeGzip": 1160,
+      "afterGzip": 1694,
+      "beforeFiles": [
+        "output/ds2-build/assets/Planos-DhXH7H3I.css"
+      ],
+      "afterFiles": [
+        "assets/Planos-5kfA7LsK.css"
+      ],
+      "deltaBytes": 2892,
+      "deltaGzip": 534
+    },
+    {
+      "name": "admin.css",
+      "beforeBytes": 11742,
+      "afterBytes": 13418,
+      "beforeGzip": 2725,
+      "afterGzip": 3043,
+      "beforeFiles": [
+        "output/ds2-build/assets/admin-BIQFoNlk.css"
+      ],
+      "afterFiles": [
+        "assets/admin-8GJFN68d.css"
+      ],
+      "deltaBytes": 1676,
+      "deltaGzip": 318
+    },
+    {
+      "name": "Admin.css",
+      "beforeBytes": 627,
+      "afterBytes": 627,
+      "beforeGzip": 329,
+      "afterGzip": 329,
+      "beforeFiles": [
+        "output/ds2-build/assets/Admin-CHjDfnWm.css"
+      ],
+      "afterFiles": [
+        "assets/Admin-CHjDfnWm.css"
+      ],
+      "deltaBytes": 0,
+      "deltaGzip": 0
+    },
+    {
+      "name": "Avisos.css",
+      "beforeBytes": 14870,
+      "afterBytes": 14870,
+      "beforeGzip": 3435,
+      "afterGzip": 3435,
+      "beforeFiles": [
+        "output/ds2-build/assets/Avisos-Dar5Inf0.css"
+      ],
+      "afterFiles": [
+        "assets/Avisos-Dar5Inf0.css"
+      ],
+      "deltaBytes": 0,
+      "deltaGzip": 0
+    },
+    {
+      "name": "central-precos.css",
+      "beforeBytes": 869,
+      "afterBytes": 869,
+      "beforeGzip": 374,
+      "afterGzip": 374,
+      "beforeFiles": [
+        "output/ds2-build/assets/central-precos-D1YpaXWl.css"
+      ],
+      "afterFiles": [
+        "assets/central-precos-D1YpaXWl.css"
+      ],
+      "deltaBytes": 0,
+      "deltaGzip": 0
+    },
+    {
+      "name": "Conta.css",
+      "beforeBytes": 967,
+      "afterBytes": 967,
+      "beforeGzip": 421,
+      "afterGzip": 421,
+      "beforeFiles": [
+        "output/ds2-build/assets/Conta-CB38pupS.css"
+      ],
+      "afterFiles": [
+        "assets/Conta-CB38pupS.css"
+      ],
+      "deltaBytes": 0,
+      "deltaGzip": 0
+    },
+    {
+      "name": "lembretes.css",
+      "beforeBytes": 3747,
+      "afterBytes": 3747,
+      "beforeGzip": 1167,
+      "afterGzip": 1167,
+      "beforeFiles": [
+        "output/ds2-build/assets/lembretes-DH_F1Pq3.css"
+      ],
+      "afterFiles": [
+        "assets/lembretes-DH_F1Pq3.css"
+      ],
+      "deltaBytes": 0,
+      "deltaGzip": 0
+    },
+    {
+      "name": "PessoaInteracao.css",
+      "beforeBytes": 1062,
+      "afterBytes": 1062,
+      "beforeGzip": 470,
+      "afterGzip": 470,
+      "beforeFiles": [
+        "output/ds2-build/assets/PessoaInteracao-2DyPMgEP.css"
+      ],
+      "afterFiles": [
+        "assets/PessoaInteracao-2DyPMgEP.css"
+      ],
+      "deltaBytes": 0,
+      "deltaGzip": 0
+    }
+  ],
+  "sources": [
+    {
+      "file": "src/styles/financeiro-corporate.css",
+      "beforeBytes": 0,
+      "afterBytes": 9847,
+      "deltaBytes": 9847,
+      "added": true
+    },
+    {
+      "file": "src/styles/alimentacao-corporate.css",
+      "beforeBytes": 0,
+      "afterBytes": 9164,
+      "deltaBytes": 9164,
+      "added": true
+    },
+    {
+      "file": "src/styles/ponto-corporate.css",
+      "beforeBytes": 0,
+      "afterBytes": 8885,
+      "deltaBytes": 8885,
+      "added": true
+    },
+    {
+      "file": "src/styles/relatorios-corporate.css",
+      "beforeBytes": 0,
+      "afterBytes": 8614,
+      "deltaBytes": 8614,
+      "added": true
+    },
+    {
+      "file": "src/styles/compras-corporate.css",
+      "beforeBytes": 0,
+      "afterBytes": 7827,
+      "deltaBytes": 7827,
+      "added": true
+    },
+    {
+      "file": "src/styles/tarefas-corporate.css",
+      "beforeBytes": 0,
+      "afterBytes": 7520,
+      "deltaBytes": 7520,
+      "added": true
+    },
+    {
+      "file": "src/styles/lembretes-corporate.css",
+      "beforeBytes": 0,
+      "afterBytes": 7430,
+      "deltaBytes": 7430,
+      "added": true
+    },
+    {
+      "file": "src/components/ui/primitives.css",
+      "beforeBytes": 0,
+      "afterBytes": 4066,
+      "deltaBytes": 4066,
+      "added": true
+    },
+    {
+      "file": "src/styles/tokens.css",
+      "beforeBytes": 0,
+      "afterBytes": 3907,
+      "deltaBytes": 3907,
+      "added": true
+    },
+    {
+      "file": "src/styles/planos-corporate.css",
+      "beforeBytes": 0,
+      "afterBytes": 2976,
+      "deltaBytes": 2976,
+      "added": true
+    },
+    {
+      "file": "src/styles/entrada-corporate.css",
+      "beforeBytes": 0,
+      "afterBytes": 2897,
+      "deltaBytes": 2897,
+      "added": true
+    },
+    {
+      "file": "src/styles/tarefas.css",
+      "beforeBytes": 11744,
+      "afterBytes": 14249,
+      "deltaBytes": 2505,
+      "added": false
+    },
+    {
+      "file": "src/styles/admin.css",
+      "beforeBytes": 14339,
+      "afterBytes": 16095,
+      "deltaBytes": 1756,
+      "added": false
+    },
+    {
+      "file": "src/styles/nav.css",
+      "beforeBytes": 3525,
+      "afterBytes": 3949,
+      "deltaBytes": 424,
+      "added": false
+    },
+    {
+      "file": "src/styles/acabamento.css",
+      "beforeBytes": 5857,
+      "afterBytes": 6088,
+      "deltaBytes": 231,
+      "added": false
+    },
+    {
+      "file": "src/styles/redesign.css",
+      "beforeBytes": 20244,
+      "afterBytes": 20306,
+      "deltaBytes": 62,
+      "added": false
+    }
+  ],
+  "sourceDelta": 78111,
+  "exactDuplicates": [
+    {
+      "file": "assets/index-BJpoT2ML.css",
+      "line": 1,
+      "selector": "*",
+      "context": [],
+      "bytes": 24,
+      "first": {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": "*",
+        "context": [],
+        "bytes": 24
+      }
+    },
+    {
+      "file": "assets/lembretes-DH_F1Pq3.css",
+      "line": 1,
+      "selector": ".prato-receita p",
+      "context": [],
+      "bytes": 38,
+      "first": {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".prato-receita p",
+        "context": [],
+        "bytes": 38
+      }
+    }
+  ],
+  "sharedDeclarationBlocks": [
+    [
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".pratos-dia .prato-cartao>summary::-webkit-details-marker,.pratos-dia>summary::-webkit-details-marker",
+        "context": [],
+        "bytes": 115
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".prato-cartao .prato-expandir",
+        "context": [],
+        "bytes": 43
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".ponto-corporate .ponto-timeline li:last-child:before",
+        "context": [],
+        "bytes": 67
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".tarefas-expansivel>summary::-webkit-details-marker",
+        "context": [],
+        "bytes": 65
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".tarefas-dia-grupo>summary::-webkit-details-marker",
+        "context": [],
+        "bytes": 64
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".tarefas-resumo>summary::-webkit-details-marker",
+        "context": [],
+        "bytes": 61
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".bottom-nav:before,.bottom-nav:after",
+        "context": [],
+        "bytes": 50
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".sidebar-identidade",
+        "context": [],
+        "bytes": 33
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".bottom-nav .nav-item.active:after",
+        "context": [],
+        "bytes": 48
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": "details>summary::-webkit-details-marker",
+        "context": [],
+        "bytes": 53
+      },
+      {
+        "file": "assets/Avisos-Dar5Inf0.css",
+        "line": 1,
+        "selector": ".aviso-menu summary::-webkit-details-marker",
+        "context": [],
+        "bytes": 57
+      },
+      {
+        "file": "assets/index-BJpoT2ML.css",
+        "line": 1,
+        "selector": ".calendario-dia small,.calendario-dia .calendario-turno",
+        "context": [],
+        "bytes": 69
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".associacao-feedback:empty",
+        "context": [],
+        "bytes": 40
+      }
+    ],
+    [
+      {
+        "file": "assets/Alimentacao-CZFvMFDB.css",
+        "line": 1,
+        "selector": ".alimentacao-corporate .alimentacao-indicador-meal",
+        "context": [],
+        "bytes": 120
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".ds-feedback-success",
+        "context": [],
+        "bytes": 90
+      },
+      {
+        "file": "assets/Lembretes-b1q48xQ5.css",
+        "line": 1,
+        "selector": ".lembretes-corporate .lembretes-indicador.success>.ui-icon",
+        "context": [],
+        "bytes": 128
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".compras-corporate .compras-indicador-comprados",
+        "context": [],
+        "bytes": 117
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".compras-corporate .compras-estado-comprado",
+        "context": [],
+        "bytes": 113
+      },
+      {
+        "file": "assets/relatorios-corporate-BfBoUYnc.css",
+        "line": 1,
+        "selector": ":is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador.success>.ui-icon",
+        "context": [],
+        "bytes": 151
+      },
+      {
+        "file": "assets/Tarefas-BxGDCobe.css",
+        "line": 1,
+        "selector": ".tarefas-corporate .tarefas-indicador-concluidas",
+        "context": [],
+        "bytes": 118
+      },
+      {
+        "file": "assets/Tarefas-BxGDCobe.css",
+        "line": 1,
+        "selector": ".tarefas-corporate .tarefas-criacao-avulsa .tarefas-criacao-icone",
+        "context": [],
+        "bytes": 135
+      }
+    ],
+    [
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".ds-button:focus-visible,.ds-input:focus-visible,.ds-accordion>summary:focus-visible",
+        "context": [],
+        "bytes": 181
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".entrada-corporate :is(button,input,a,summary):focus-visible",
+        "context": [],
+        "bytes": 157
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".ponto-corporate :is(button,summary,input,select):focus-visible",
+        "context": [],
+        "bytes": 160
+      },
+      {
+        "file": "assets/Financeiro-6INjbT5U.css",
+        "line": 1,
+        "selector": ".financeiro-corporate :is(button,a,input,select,summary):focus-visible",
+        "context": [],
+        "bytes": 167
+      },
+      {
+        "file": "assets/Lembretes-b1q48xQ5.css",
+        "line": 1,
+        "selector": ".lembretes-corporate :is(button,input,select,textarea,summary):focus-visible",
+        "context": [],
+        "bytes": 173
+      },
+      {
+        "file": "assets/Planos-5kfA7LsK.css",
+        "line": 1,
+        "selector": ".planos-corporate :is(button,summary):focus-visible",
+        "context": [],
+        "bytes": 148
+      },
+      {
+        "file": "assets/relatorios-corporate-BfBoUYnc.css",
+        "line": 1,
+        "selector": ":is(.relatorios-ponto,.relatorios-contabil) :is(button,a,input,select):focus-visible",
+        "context": [],
+        "bytes": 181
+      }
+    ],
+    [
+      {
+        "file": "assets/Alimentacao-CZFvMFDB.css",
+        "line": 1,
+        "selector": ".alimentacao-corporate .alimentacao-plano,.alimentacao-corporate .alimentacao-form>fieldset",
+        "context": [
+          "@media (max-width:640px)"
+        ],
+        "bytes": 105
+      },
+      {
+        "file": "assets/Alimentacao-CZFvMFDB.css",
+        "line": 1,
+        "selector": ".alimentacao-corporate .alimentacao-indicador",
+        "context": [
+          "@media (max-width:640px)"
+        ],
+        "bytes": 59
+      },
+      {
+        "file": "assets/Alimentacao-CZFvMFDB.css",
+        "line": 1,
+        "selector": ".alimentacao-corporate .alimentacao-lista>li",
+        "context": [
+          "@media (max-width:640px)"
+        ],
+        "bytes": 58
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".compras-corporate .compras-indicador",
+        "context": [
+          "@media (max-width:640px)"
+        ],
+        "bytes": 51
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".compras-corporate .compras-produto",
+        "context": [
+          "@media (max-width:640px)"
+        ],
+        "bytes": 49
+      },
+      {
+        "file": "assets/Tarefas-BxGDCobe.css",
+        "line": 1,
+        "selector": ".tarefas-corporate .tarefas-workspace-tools",
+        "context": [
+          "@media (max-width:640px)"
+        ],
+        "bytes": 57
+      }
+    ],
+    [
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".ds-feedback-warning",
+        "context": [],
+        "bytes": 91
+      },
+      {
+        "file": "assets/Financeiro-6INjbT5U.css",
+        "line": 1,
+        "selector": ".financeiro-corporate .folha-total-parcelas",
+        "context": [],
+        "bytes": 114
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".compras-corporate .compras-indicador-pendentes",
+        "context": [],
+        "bytes": 118
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".compras-corporate .compras-estado-pendente,.compras-corporate .compras-produto.comprado_sem_preco .compras-estado-comprado",
+        "context": [],
+        "bytes": 194
+      },
+      {
+        "file": "assets/Tarefas-BxGDCobe.css",
+        "line": 1,
+        "selector": ".tarefas-corporate .tarefas-indicador-pendentes",
+        "context": [],
+        "bytes": 118
+      }
+    ],
+    [
+      {
+        "file": "assets/Alimentacao-CZFvMFDB.css",
+        "line": 1,
+        "selector": ".alimentacao-corporate .alimentacao-indicador-users",
+        "context": [],
+        "bytes": 119
+      },
+      {
+        "file": "assets/Lembretes-b1q48xQ5.css",
+        "line": 1,
+        "selector": ".lembretes-corporate .lembretes-indicador.neutral>.ui-icon",
+        "context": [],
+        "bytes": 126
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".compras-corporate .compras-etiqueta-autor",
+        "context": [],
+        "bytes": 110
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".compras-corporate .compras-produto.nao_comprado .compras-estado-pendente",
+        "context": [],
+        "bytes": 141
+      }
+    ],
+    [
+      {
+        "file": "assets/Alimentacao-CZFvMFDB.css",
+        "line": 1,
+        "selector": ".alimentacao-corporate .alimentacao-opcoes-tabela th",
+        "context": [],
+        "bytes": 128
+      },
+      {
+        "file": "assets/Alimentacao-CZFvMFDB.css",
+        "line": 1,
+        "selector": ".alimentacao-corporate .lembrete-dias>label:has(input:checked)",
+        "context": [],
+        "bytes": 138
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".tarefas-corporate :is(.tarefas-expansivel,.tarefas-dia-grupo)>summary b",
+        "context": [],
+        "bytes": 148
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".compras-corporate .compras-etiqueta-tipo",
+        "context": [],
+        "bytes": 117
+      }
+    ],
+    [
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".ponto-corporate .ponto-timeline .registrado strong",
+        "context": [],
+        "bytes": 81
+      },
+      {
+        "file": "assets/Financeiro-6INjbT5U.css",
+        "line": 1,
+        "selector": ".financeiro-corporate .financeiro-indicador.success strong",
+        "context": [],
+        "bytes": 88
+      },
+      {
+        "file": "assets/relatorios-corporate-BfBoUYnc.css",
+        "line": 1,
+        "selector": ":is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador.success strong",
+        "context": [],
+        "bytes": 109
+      },
+      {
+        "file": "assets/relatorios-corporate-BfBoUYnc.css",
+        "line": 1,
+        "selector": ".relatorios-ponto .relatorio-indicador.saldo.positivo strong",
+        "context": [],
+        "bytes": 90
+      }
+    ],
+    [
+      {
+        "file": "assets/Financeiro-6INjbT5U.css",
+        "line": 1,
+        "selector": ".financeiro-corporate .financeiro-indicadores",
+        "context": [],
+        "bytes": 114
+      },
+      {
+        "file": "assets/Financeiro-6INjbT5U.css",
+        "line": 1,
+        "selector": ".financeiro-corporate .pagamento-atalhos",
+        "context": [],
+        "bytes": 109
+      },
+      {
+        "file": "assets/Lembretes-b1q48xQ5.css",
+        "line": 1,
+        "selector": ".lembretes-corporate .lembretes-indicadores",
+        "context": [],
+        "bytes": 112
+      },
+      {
+        "file": "assets/relatorios-corporate-BfBoUYnc.css",
+        "line": 1,
+        "selector": ":is(.relatorios-ponto,.relatorios-contabil) .relatorios-indicadores",
+        "context": [],
+        "bytes": 136
+      }
+    ],
+    [
+      {
+        "file": "assets/admin-8GJFN68d.css",
+        "line": 1,
+        "selector": ".gestao-piloto .gestao-filtros,.gestao-piloto .gestao-user-card",
+        "context": [
+          "@media (max-width:640px)"
+        ],
+        "bytes": 100
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".tarefas-corporate .tarefas-form-semanal",
+        "context": [
+          "@media (max-width:640px)"
+        ],
+        "bytes": 77
+      },
+      {
+        "file": "assets/Tarefas-BxGDCobe.css",
+        "line": 1,
+        "selector": ".tarefas-corporate .tarefas-agenda-filtros",
+        "context": [
+          "@media (max-width:640px)"
+        ],
+        "bytes": 79
+      }
+    ],
+    [
+      {
+        "file": "assets/Alimentacao-CZFvMFDB.css",
+        "line": 1,
+        "selector": ".alimentacao-corporate .alimentacao-indicadores",
+        "context": [],
+        "bytes": 138
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".compras-corporate .compras-indicadores",
+        "context": [],
+        "bytes": 130
+      },
+      {
+        "file": "assets/Tarefas-BxGDCobe.css",
+        "line": 1,
+        "selector": ".tarefas-corporate .tarefas-indicadores",
+        "context": [],
+        "bytes": 130
+      }
+    ],
+    [
+      {
+        "file": "assets/Alimentacao-CZFvMFDB.css",
+        "line": 1,
+        "selector": ".alimentacao-corporate .alimentacao-form .prato-acoes",
+        "context": [],
+        "bytes": 90
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".tarefas-item-acoes",
+        "context": [],
+        "bytes": 56
+      },
+      {
+        "file": "assets/index-BJpoT2ML.css",
+        "line": 1,
+        "selector": ".filtro-cuidados",
+        "context": [],
+        "bytes": 53
+      }
+    ],
+    [
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".pratos-dia>summary",
+        "context": [],
+        "bytes": 92
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": ".pratos-dia .prato-cartao>summary",
+        "context": [],
+        "bytes": 106
+      },
+      {
+        "file": "assets/App-Dj13kQ19.css",
+        "line": 1,
+        "selector": "details>summary",
+        "context": [],
+        "bytes": 88
+      }
+    ],
+    [
+      {
+        "file": "assets/Financeiro-6INjbT5U.css",
+        "line": 1,
+        "selector": ".financeiro-corporate .financeiro-form.card,.financeiro-corporate .folha-valores>.card",
+        "context": [],
+        "bytes": 157
+      },
+      {
+        "file": "assets/Financeiro-6INjbT5U.css",
+        "line": 1,
+        "selector": ".financeiro-corporate .folha-review",
+        "context": [],
+        "bytes": 106
+      },
+      {
+        "file": "assets/Planos-5kfA7LsK.css",
+        "line": 1,
+        "selector": ".planos-corporate .planos-condicoes",
+        "context": [],
+        "bytes": 106
+      }
+    ],
+    [
+      {
+        "file": "assets/Financeiro-6INjbT5U.css",
+        "line": 1,
+        "selector": ".financeiro-corporate .financeiro-lista,.financeiro-corporate .folha-valores",
+        "context": [
+          "@media (min-width:1100px)"
+        ],
+        "bytes": 123
+      },
+      {
+        "file": "assets/ListaCompras-nWJ5yir9.css",
+        "line": 1,
+        "selector": ".compras-corporate .compras-listas-grade,.compras-corporate .compras-papel,.compras-corporate .compras-catalogo-grade",
+        "context": [
+          "@media (min-width:1100px)"
+        ],
+        "bytes": 164
+      },
+      {
+        "file": "assets/relatorios-corporate-BfBoUYnc.css",
+        "line": 1,
+        "selector": ".relatorios-ponto .detalhes-grid,.relatorios-contabil .relatorio-listas-grade",
+        "context": [
+          "@media (min-width:1100px)"
+        ],
+        "bytes": 124
+      }
+    ]
+  ],
+  "groupingModels": [
+    {
+      "selectors": [
+        ".alimentacao-corporate .alimentacao-indicador-meal",
+        ".ds-feedback-success",
+        ".lembretes-corporate .lembretes-indicador.success>.ui-icon",
+        ".compras-corporate .compras-indicador-comprados",
+        ".compras-corporate .compras-estado-comprado",
+        ":is(.relatorios-ponto,.relatorios-contabil) .relatorio-indicador.success>.ui-icon",
+        ".tarefas-corporate .tarefas-indicador-concluidas",
+        ".tarefas-corporate .tarefas-criacao-avulsa .tarefas-criacao-icone"
+      ],
+      "files": [
+        "assets/Alimentacao-CZFvMFDB.css",
+        "assets/App-Dj13kQ19.css",
+        "assets/Lembretes-b1q48xQ5.css",
+        "assets/ListaCompras-nWJ5yir9.css",
+        "assets/relatorios-corporate-BfBoUYnc.css",
+        "assets/Tarefas-BxGDCobe.css"
+      ],
+      "context": [],
+      "occurrences": 8,
+      "currentBytes": 972,
+      "combinedBytes": 489,
+      "modelSavingBytes": 483,
+      "note": "Modelo textual, não implementado; agrupar entre chunks/contextos pode mudar carregamento/cascata. Não somar com deduplicação."
+    },
+    {
+      "selectors": [
+        ".ds-feedback-warning",
+        ".financeiro-corporate .folha-total-parcelas",
+        ".compras-corporate .compras-indicador-pendentes",
+        ".compras-corporate .compras-estado-pendente,.compras-corporate .compras-produto.comprado_sem_preco .compras-estado-comprado",
+        ".tarefas-corporate .tarefas-indicador-pendentes"
+      ],
+      "files": [
+        "assets/App-Dj13kQ19.css",
+        "assets/Financeiro-6INjbT5U.css",
+        "assets/ListaCompras-nWJ5yir9.css",
+        "assets/Tarefas-BxGDCobe.css"
+      ],
+      "context": [],
+      "occurrences": 5,
+      "currentBytes": 635,
+      "combinedBytes": 355,
+      "modelSavingBytes": 280,
+      "note": "Modelo textual, não implementado; agrupar entre chunks/contextos pode mudar carregamento/cascata. Não somar com deduplicação."
+    },
+    {
+      "selectors": [
+        ".ds-button:focus-visible,.ds-input:focus-visible,.ds-accordion>summary:focus-visible",
+        ".entrada-corporate :is(button,input,a,summary):focus-visible",
+        ".ponto-corporate :is(button,summary,input,select):focus-visible",
+        ".financeiro-corporate :is(button,a,input,select,summary):focus-visible",
+        ".lembretes-corporate :is(button,input,select,textarea,summary):focus-visible",
+        ".planos-corporate :is(button,summary):focus-visible",
+        ":is(.relatorios-ponto,.relatorios-contabil) :is(button,a,input,select):focus-visible"
+      ],
+      "files": [
+        "assets/App-Dj13kQ19.css",
+        "assets/Financeiro-6INjbT5U.css",
+        "assets/Lembretes-b1q48xQ5.css",
+        "assets/Planos-5kfA7LsK.css",
+        "assets/relatorios-corporate-BfBoUYnc.css"
+      ],
+      "context": [],
+      "occurrences": 7,
+      "currentBytes": 1167,
+      "combinedBytes": 591,
+      "modelSavingBytes": 576,
+      "note": "Modelo textual, não implementado; agrupar entre chunks/contextos pode mudar carregamento/cascata. Não somar com deduplicação."
+    },
+    {
+      "selectors": [
+        ".acompanhamento-escala button:focus-visible",
+        ".cuidados-ator:focus-visible"
+      ],
+      "files": [
+        "assets/App-Dj13kQ19.css",
+        "assets/lembretes-DH_F1Pq3.css"
+      ],
+      "context": [],
+      "occurrences": 2,
+      "currentBytes": 163,
+      "combinedBytes": 118,
+      "modelSavingBytes": 45,
+      "note": "Modelo textual, não implementado; agrupar entre chunks/contextos pode mudar carregamento/cascata. Não somar com deduplicação."
+    },
+    {
+      "selectors": [
+        ".ponto-corporate .ponto-sincronia .ui-connection.offline",
+        ".financeiro-corporate .financeiro-indicador.warning>.ui-icon"
+      ],
+      "files": [
+        "assets/App-Dj13kQ19.css",
+        "assets/Financeiro-6INjbT5U.css"
+      ],
+      "context": [],
+      "occurrences": 2,
+      "currentBytes": 258,
+      "combinedBytes": 188,
+      "modelSavingBytes": 70,
+      "note": "Modelo textual, não implementado; agrupar entre chunks/contextos pode mudar carregamento/cascata. Não somar com deduplicação."
+    },
+    {
+      "selectors": [
+        "button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible",
+        ":root :is(button,.btn,[role=button]):focus-visible"
+      ],
+      "files": [
+        "assets/index-BJpoT2ML.css"
+      ],
+      "context": [],
+      "occurrences": 2,
+      "currentBytes": 386,
+      "combinedBytes": 280,
+      "modelSavingBytes": 106,
+      "note": "Modelo textual, não implementado; agrupar entre chunks/contextos pode mudar carregamento/cascata. Não somar com deduplicação."
+    }
+  ],
+  "simulation": [
+    {
+      "file": "assets/admin-8GJFN68d.css",
+      "beforeBytes": 13418,
+      "afterBytes": 13418,
+      "beforeGzip": 3043,
+      "afterGzip": 3043
+    },
+    {
+      "file": "assets/Admin-CHjDfnWm.css",
+      "beforeBytes": 627,
+      "afterBytes": 627,
+      "beforeGzip": 329,
+      "afterGzip": 329
+    },
+    {
+      "file": "assets/Alimentacao-CZFvMFDB.css",
+      "beforeBytes": 14770,
+      "afterBytes": 14770,
+      "beforeGzip": 2702,
+      "afterGzip": 2702
+    },
+    {
+      "file": "assets/App-Dj13kQ19.css",
+      "beforeBytes": 48067,
+      "afterBytes": 48067,
+      "beforeGzip": 9686,
+      "afterGzip": 9686
+    },
+    {
+      "file": "assets/Avisos-Dar5Inf0.css",
+      "beforeBytes": 14870,
+      "afterBytes": 14870,
+      "beforeGzip": 3435,
+      "afterGzip": 3435
+    },
+    {
+      "file": "assets/central-precos-D1YpaXWl.css",
+      "beforeBytes": 869,
+      "afterBytes": 869,
+      "beforeGzip": 374,
+      "afterGzip": 374
+    },
+    {
+      "file": "assets/Conta-CB38pupS.css",
+      "beforeBytes": 967,
+      "afterBytes": 967,
+      "beforeGzip": 421,
+      "afterGzip": 421
+    },
+    {
+      "file": "assets/Financeiro-6INjbT5U.css",
+      "beforeBytes": 12603,
+      "afterBytes": 12603,
+      "beforeGzip": 2412,
+      "afterGzip": 2412
+    },
+    {
+      "file": "assets/index-BJpoT2ML.css",
+      "beforeBytes": 46053,
+      "afterBytes": 46029,
+      "beforeGzip": 9898,
+      "afterGzip": 9885
+    },
+    {
+      "file": "assets/Lembretes-b1q48xQ5.css",
+      "beforeBytes": 7094,
+      "afterBytes": 7094,
+      "beforeGzip": 1522,
+      "afterGzip": 1522
+    },
+    {
+      "file": "assets/lembretes-DH_F1Pq3.css",
+      "beforeBytes": 3747,
+      "afterBytes": 3709,
+      "beforeGzip": 1167,
+      "afterGzip": 1147
+    },
+    {
+      "file": "assets/ListaCompras-nWJ5yir9.css",
+      "beforeBytes": 28108,
+      "afterBytes": 28108,
+      "beforeGzip": 5966,
+      "afterGzip": 5966
+    },
+    {
+      "file": "assets/PessoaInteracao-2DyPMgEP.css",
+      "beforeBytes": 1062,
+      "afterBytes": 1062,
+      "beforeGzip": 470,
+      "afterGzip": 470
+    },
+    {
+      "file": "assets/Planos-5kfA7LsK.css",
+      "beforeBytes": 6511,
+      "afterBytes": 6511,
+      "beforeGzip": 1694,
+      "afterGzip": 1694
+    },
+    {
+      "file": "assets/relatorios-corporate-BfBoUYnc.css",
+      "beforeBytes": 8305,
+      "afterBytes": 8305,
+      "beforeGzip": 1556,
+      "afterGzip": 1556
+    },
+    {
+      "file": "assets/Tarefas-BxGDCobe.css",
+      "beforeBytes": 7377,
+      "afterBytes": 7377,
+      "beforeGzip": 1518,
+      "afterGzip": 1518
+    }
+  ],
+  "upperBound": {
+    "bytes": 62,
+    "gzipBytes": 33
+  }
+}

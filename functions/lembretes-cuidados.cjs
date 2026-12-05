@@ -1,3 +1,4 @@
+const { exigirOperacaoCompartilhada } = require('./compartilhamento.cjs');
 const { HttpsError } = require('firebase-functions/v2/https');
 const { FieldValue, Timestamp } = require('firebase-admin/firestore');
 const { cuidadoraAtiva, destinatarioAtivo, dentroExpediente, proximoDisparo, dataLocal } = require('./lembretes-dominio.cjs');
@@ -12,6 +13,7 @@ async function operarCuidados(db, request) {
   if (!request.auth?.uid) erro('unauthenticated', 'Entre no app.');
   const uid = request.auth.uid, d = request.data || {};
   return db.runTransaction(async tx => {
+    await exigirOperacaoCompartilhada(tx, db, uid, { modulo: 'cuidados' });
     const perfil = (await tx.get(db.doc(`users/${uid}`))).data();
     if (!perfil || perfil.ativo === false) erro('permission-denied', 'Acesso não autorizado.');
     if (d.operacao === 'listarCuidados') {
@@ -44,7 +46,7 @@ async function selecionarPorCuidado(tx, db, uid, perfil, dados) {
   if (dados.cuidadoId && !idValido(dados.cuidadoId)) erro('permission-denied', 'Acesso não autorizado a esta pessoa ou pet.');
   const snap = dados.cuidadoId ? await tx.get(db.collection('lembretes').where('cuidadoId', '==', dados.cuidadoId).limit(101)) : await tx.get(db.collection('lembretes').limit(1001));
   if (snap.size > (dados.cuidadoId ? 100 : 1000)) erro('resource-exhausted', 'Escolha uma pessoa ou pet para reduzir a consulta.');
-  const docs = snap.docs.filter(doc => { const l = doc.data(); return podeVerLembrete(l, cuidados.get(l.cuidadoId), uid, perfil); });
+  const docs = snap.docs.filter(doc => { const l = doc.data(); return l.dominio!=='geral' && podeVerLembrete(l, cuidados.get(l.cuidadoId), uid, perfil); });
   if (dados.cuidadoId && !podeVerCuidado(cuidados.get(dados.cuidadoId), uid, perfil) && !docs.length) erro('permission-denied', 'Acesso não autorizado a esta pessoa ou pet.');
   return { docs, cuidados };
 }

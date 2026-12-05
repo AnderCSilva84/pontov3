@@ -1,3 +1,4 @@
+import {competenciaExibicao} from './datasExibicao.js';
 export function compararPrecoConsultado(registros, precoCentavos) {
   const pontos = registros.filter(r => Number.isSafeInteger(r.precoUnitarioCentavos) && r.precoUnitarioCentavos > 0);
   if (!pontos.length) return null;
@@ -23,11 +24,11 @@ export function gastosUltimosTresMeses(listas, agora=Date.now()) {
   return [2,1,0].map(atras=>{
     const data=new Date(Date.UTC(Number(partes.year),Number(partes.month)-1-atras,15,12));
     const chave=data.toISOString().slice(0,7);
-    return {chave,nome:data.toLocaleDateString('pt-BR',{month:'long',year:'numeric',timeZone:'America/Fortaleza'}),totalCentavos:totais.get(chave)||0};
+    return {chave,nome:competenciaExibicao(chave),totalCentavos:totais.get(chave)||0};
   });
 }
 export function filtrarProdutosConsulta(opcoes,busca) {
   const normalizar=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR');
   const termos=normalizar(busca).trim().split(/\s+/).filter(Boolean);
-  return opcoes.filter(([,r])=>termos.every(t=>normalizar(`${r.nomeSnapshot} ${r.marca||''} ${r.apresentacao||''} ${r.categoriaNome||''}`).includes(t)));
+  return opcoes.filter(([,r])=>termos.every(t=>normalizar(`${r.nomeSnapshot} ${r.nomesAlternativos||''} ${r.marca||''} ${r.apresentacao||''} ${r.categoriaNome||''}`).includes(t)));
 }

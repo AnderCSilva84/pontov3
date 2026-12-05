@@ -1,0 +1,7 @@
+/* CSS crítico anterior ao React. Cores espelham tokens DS2; sem bloquear gestos. */
+html,body{margin:0;background:#f7f9fc}
+.bootstrap-loading{box-sizing:border-box;min-height:100svh;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#172339;font:16px/1.5 system-ui,sans-serif;text-align:center}
+.bootstrap-loading img{object-fit:contain;border-radius:16px}.bootstrap-loading strong{color:#0b1f4d;font-size:20px}.bootstrap-loading p{margin:0;color:#52627a}
+.bootstrap-progress{width:min(240px,80%);height:4px;background:#eaf0ff;border-radius:999px;overflow:hidden}.bootstrap-progress:after{content:"";display:block;width:40%;height:100%;background:#102f86;animation:bootstrap-slide 1.8s ease-in-out infinite}
+@keyframes bootstrap-slide{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+@media(prefers-reduced-motion:reduce){.bootstrap-progress:after{animation:none;transform:none}}

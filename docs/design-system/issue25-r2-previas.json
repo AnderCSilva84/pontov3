@@ -1,0 +1,56 @@
+[
+    {
+        "tela":  "gestao",
+        "url":  "http://127.0.0.1:5200/docs/design-system/gestao-preview.html",
+        "http":  200,
+        "escopo":  "HTML somente; sem inspeção visual nem execução de login"
+    },
+    {
+        "tela":  "tarefas",
+        "url":  "http://127.0.0.1:5210/docs/design-system/tarefas-preview.html",
+        "http":  200,
+        "escopo":  "HTML somente; sem inspeção visual nem execução de login"
+    },
+    {
+        "tela":  "alimentacao",
+        "url":  "http://127.0.0.1:5220/docs/design-system/alimentacao-preview.html",
+        "http":  200,
+        "escopo":  "HTML somente; sem inspeção visual nem execução de login"
+    },
+    {
+        "tela":  "compras",
+        "url":  "http://127.0.0.1:5230/docs/design-system/compras-preview.html",
+        "http":  200,
+        "escopo":  "HTML somente; sem inspeção visual nem execução de login"
+    },
+    {
+        "tela":  "lembretes",
+        "url":  "http://127.0.0.1:5240/docs/design-system/lembretes-preview.html",
+        "http":  200,
+        "escopo":  "HTML somente; sem inspeção visual nem execução de login"
+    },
+    {
+        "tela":  "ponto",
+        "url":  "http://127.0.0.1:5250/docs/design-system/ponto-preview.html",
+        "http":  200,
+        "escopo":  "HTML somente; sem inspeção visual nem execução de login"
+    },
+    {
+        "tela":  "financeiro",
+        "url":  "http://127.0.0.1:5260/docs/design-system/financeiro-preview.html",
+        "http":  200,
+        "escopo":  "HTML somente; sem inspeção visual nem execução de login"
+    },
+    {
+        "tela":  "relatorios",
+        "url":  "http://127.0.0.1:5270/docs/design-system/relatorios-preview.html",
+        "http":  200,
+        "escopo":  "HTML somente; sem inspeção visual nem execução de login"
+    },
+    {
+        "tela":  "entrada",
+        "url":  "http://127.0.0.1:5280/docs/design-system/entrada-preview.html",
+        "http":  200,
+        "escopo":  "HTML somente; sem inspeção visual nem execução de login"
+    }
+]

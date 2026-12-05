@@ -1,0 +1,33 @@
+{
+  "projeto": "ponto-app-1c55a",
+  "verificadoEm": "2026-11-18T13:48:32.651Z",
+  "aprovado": true,
+  "totalAntes": 62,
+  "totalDepois": 63,
+  "criada": 1,
+  "atualizada": 1,
+  "foraDoLotePreservadas": 61,
+  "gatesInalterados": true,
+  "rulesInalteradas": true,
+  "gruposInventarioInalterado": 2,
+  "resultados": [
+    {
+      "nome": "autorizarInicioCompraPlayTeste",
+      "estado": "ACTIVE",
+      "updateTime": "2026-11-18T13:47:46.403762625Z",
+      "runtime": "nodejs24",
+      "identidade": "809643426461-compute@developer.gserviceaccount.com",
+      "httpSemAuth": 401,
+      "statusSemAuth": "UNAUTHENTICATED"
+    },
+    {
+      "nome": "consultarAssinatura",
+      "estado": "ACTIVE",
+      "updateTime": "2026-11-18T13:47:52.486647585Z",
+      "runtime": "nodejs24",
+      "identidade": "809643426461-compute@developer.gserviceaccount.com",
+      "httpSemAuth": 401,
+      "statusSemAuth": "UNAUTHENTICATED"
+    }
+  ]
+}

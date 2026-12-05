@@ -1,0 +1,58 @@
+/* Revisão visual #24. Escopo Tarefas; sem alterar shell, tokens ou navegação. */
+.tarefas-corporate .tarefas-workspace{display:grid;gap:var(--ds-space-5);align-items:start;min-width:0}
+.tarefas-corporate .tarefas-workspace-agenda{min-width:0}
+.tarefas-corporate .tarefas-workspace-tools{display:grid;gap:var(--ds-space-3);align-content:start;min-width:0;padding:var(--ds-space-4);background:var(--ds-surface-subtle);border-radius:var(--ds-radius-card)}
+.tarefas-corporate .tarefas-planejamento-titulo h2,.tarefas-corporate .tarefas-agenda-cabecalho h2{margin:2px 0 0}
+.tarefas-corporate .tarefas-planejamento-titulo p{margin:4px 0 0;color:var(--ds-text-secondary);font-size:var(--ds-font-size-small)}
+.tarefas-corporate .tarefas-eyebrow{font-size:.6875rem;font-weight:var(--ds-font-weight-action);letter-spacing:.09em;text-transform:uppercase;color:var(--ds-color-primary)}
+.tarefas-corporate .tarefas-indicadores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ds-space-2);margin:0}
+.tarefas-corporate .tarefas-indicador{position:relative;padding:var(--ds-space-3);border-radius:var(--ds-radius-card);color:var(--ds-color-primary-deep);background:var(--ds-color-primary-soft)}
+.tarefas-corporate .tarefas-indicador-pendentes{background:var(--ds-color-warning-soft);color:var(--ds-color-warning)}
+.tarefas-corporate .tarefas-indicador-concluidas{background:var(--ds-color-success-soft);color:var(--ds-text-success)}
+.tarefas-corporate .tarefas-indicador dt{display:grid;gap:var(--ds-space-2);font-size:.75rem;line-height:1.3;font-weight:var(--ds-font-weight-label)}
+.tarefas-corporate .tarefas-indicador-icon{display:grid;place-items:center;width:28px;height:28px}
+.tarefas-corporate .tarefas-indicador dd{position:absolute;top:8px;right:12px;margin:0;font-size:clamp(1.5rem,2.5vw,2rem);font-weight:var(--ds-font-weight-action);line-height:1.25;font-variant-numeric:tabular-nums}
+.tarefas-corporate .tarefas-agenda-filtros{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--ds-space-3);align-items:end}
+.tarefas-corporate .tarefas-agenda-filtros .ds-field{gap:4px;font-size:.75rem}
+.tarefas-corporate .tarefas-progresso-painel{padding:var(--ds-space-3) var(--ds-space-4);border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-input);background:var(--ds-surface-panel)}
+.tarefas-corporate .tarefas-progresso-legenda{display:flex;justify-content:space-between;gap:8px;font-size:var(--ds-font-size-small);color:var(--ds-text-secondary)}
+.tarefas-corporate .tarefas-progresso-legenda strong{color:var(--ds-color-primary)}
+.tarefas-corporate .tarefas-progresso-track{height:8px;margin-top:8px;background:var(--ds-surface-subtle);border-radius:var(--ds-radius-pill);overflow:hidden}
+.tarefas-corporate .tarefas-progresso-track>span{display:block;height:100%;background:var(--ds-color-primary);border-radius:inherit}
+.tarefas-corporate .tarefas-progresso-completo>span{background:var(--ds-color-success)}
+.tarefas-corporate .tarefas-progresso-painel p{margin:6px 0 0;color:var(--ds-text-secondary);font-size:.75rem}
+.tarefas-corporate .tarefas-turno-titulo{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tarefas-corporate .tarefas-turno-titulo h2{margin:0}
+.tarefas-corporate .tarefas-turno-titulo>span{font-size:.75rem;color:var(--ds-text-secondary)}
+.tarefas-corporate .tarefas-turno-lista{display:grid;gap:var(--ds-space-2)}
+.tarefas-corporate .agenda-tarefa{position:relative;display:flex;align-items:flex-start;gap:var(--ds-space-3);padding:var(--ds-space-4);border:1px solid var(--ds-border-subtle);border-left:3px solid var(--ds-color-primary);border-radius:var(--ds-radius-card);background:var(--ds-surface-panel)}
+.tarefas-corporate .agenda-tarefa:last-child{border-bottom:1px solid var(--ds-border-subtle)}
+.tarefas-corporate .agenda-tarefa-concluida{border-left-color:var(--ds-color-success)}
+.tarefas-corporate .agenda-tarefa-texto{display:grid;gap:8px;flex:1;min-width:0}
+.tarefas-corporate .agenda-tarefa-texto>strong{font-size:var(--ds-font-size-body);font-weight:var(--ds-font-weight-label);line-height:1.45}
+.tarefas-corporate .agenda-tarefa-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px}
+.tarefas-corporate .agenda-tarefa-horario{display:inline-flex;align-items:center;gap:4px;color:var(--ds-color-primary);font-size:.8125rem;font-weight:var(--ds-font-weight-action);font-variant-numeric:tabular-nums}
+.tarefas-corporate .agenda-tarefa-horario .ui-icon{width:16px;height:16px}
+.tarefas-corporate .agenda-tarefa-tipo{font-size:.6875rem;color:var(--ds-text-secondary);letter-spacing:.02em}
+.tarefas-corporate .agenda-tarefa .check-button{width:44px;height:44px;border-radius:var(--ds-radius-pill);margin-top:4px}
+.tarefas-corporate .agenda-check-vazio{width:14px;height:14px;border:1px solid currentColor;border-radius:var(--ds-radius-pill)}
+.tarefas-corporate .tarefas-criacao>summary{display:flex;align-items:center;gap:var(--ds-space-3)}
+.tarefas-corporate .tarefas-criacao-icone{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:var(--ds-radius-input);background:var(--ds-color-primary-soft);color:var(--ds-color-primary)}
+.tarefas-corporate .tarefas-criacao-avulsa .tarefas-criacao-icone{background:var(--ds-color-success-soft);color:var(--ds-text-success)}
+.tarefas-corporate .tarefas-criacao>summary strong{display:block;font-size:.875rem;line-height:1.4}
+.tarefas-corporate .tarefas-criacao>summary small{display:block;margin-top:3px;color:var(--ds-text-secondary);font-size:.75rem;font-weight:var(--ds-font-weight-body)}
+.tarefas-corporate .tarefas-criacao-abrir{margin-left:auto;color:var(--ds-color-primary);font-size:1.25rem}
+.tarefas-corporate .tarefas-criacao[open] .tarefas-criacao-abrir{transform:rotate(45deg)}
+.tarefas-corporate .tarefas-timeline-titulo{display:flex;align-items:center;gap:8px;color:var(--ds-color-primary)}
+.tarefas-corporate .tarefas-timeline-titulo h2{margin:0}
+.tarefas-corporate .tarefas-timeline-contexto{margin:6px 0 12px;color:var(--ds-text-secondary);font-size:.75rem}
+.tarefas-corporate .tarefas-timeline ol{list-style:none;margin:0;padding:0}
+.tarefas-corporate .tarefas-timeline li{position:relative;display:grid;grid-template-columns:3.5rem minmax(0,1fr);gap:12px;padding:0 0 16px 16px}
+.tarefas-corporate .tarefas-timeline li::before{content:'';position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:var(--ds-color-primary)}
+.tarefas-corporate .tarefas-timeline li:not(:last-child)::after{content:'';position:absolute;left:2px;top:15px;bottom:1px;width:1px;background:var(--ds-border-subtle)}
+.tarefas-corporate .tarefas-timeline li:last-child{padding-bottom:0}
+.tarefas-corporate .tarefas-timeline time{font-size:.8125rem;font-weight:var(--ds-font-weight-action);color:var(--ds-color-primary);font-variant-numeric:tabular-nums}
+.tarefas-corporate .tarefas-timeline li strong{display:block;font-size:.8125rem;line-height:1.4;font-weight:var(--ds-font-weight-label)}
+.tarefas-corporate .tarefas-timeline li span{display:block;margin-top:4px;color:var(--ds-text-secondary);font-size:.6875rem}
+@media(min-width:1200px){.tarefas-corporate .tarefas-workspace{grid-template-columns:minmax(0,1.55fr) minmax(18rem,.9fr)}}
+@media(max-width:640px){.tarefas-corporate .tarefas-workspace{gap:16px}.tarefas-corporate .tarefas-agenda-filtros{grid-template-columns:minmax(0,1fr)}.tarefas-corporate .tarefas-workspace-tools{padding:12px}.tarefas-corporate .agenda-tarefa{padding:12px;gap:8px}}

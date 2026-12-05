@@ -94,7 +94,7 @@ export function getUserPermissions(user) {
   }
 
   if (roleNormalizado === ROLE_FUNCIONARIO) {
-    return getDefaultPermissionsForRole(ROLE_FUNCIONARIO);
+    return { ...merged, accessAdmin: false, manageUsers: false, createTasks: false, realizarCompras: false };
   }
 
   if (roleNormalizado === ROLE_CONSULTA) {
@@ -113,6 +113,12 @@ export function canAccessPonto(user) {
 
 export function canConsultSystem(user) {
   return getUserPermissions(user).accessAdmin;
+}
+
+// Grupos não concedem leitura trabalhista global ao papel consulta.
+// O conjunto legado conserva a permissão já definida nas regras anteriores.
+export function canListEmployees(user) {
+  return canConsultSystem(user) && (!user?.grupoId || normalizeRole(user.role) === ROLE_ADMIN);
 }
 
 export function canManageUsers(user) {

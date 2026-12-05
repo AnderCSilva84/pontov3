@@ -1,0 +1,406 @@
+{
+  "date": "2026-12-01",
+  "baselineCommit": "22f1a62",
+  "method": "sRGB WCAG: luminância relativa; comparação sem arredondar. Cores sólidas de tokens, não auditoria da aplicação. Disabled excluído; marca vermelha e borda sutil não aprovados para texto/contorno de controle.",
+  "inventory": [
+    {
+      "file": "src/styles/redesign.css",
+      "declarations": [
+        {
+          "name": "--font-ui",
+          "value": "system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif"
+        },
+        {
+          "name": "--bg-page",
+          "value": "#f3f5fb"
+        },
+        {
+          "name": "--bg-page-alt",
+          "value": "#f3f5fb"
+        },
+        {
+          "name": "--bg-panel",
+          "value": "#fff"
+        },
+        {
+          "name": "--bg-panel-strong",
+          "value": "#fff"
+        },
+        {
+          "name": "--bg-soft",
+          "value": "#eef2ff"
+        },
+        {
+          "name": "--bg-soft-2",
+          "value": "#edf0f8"
+        },
+        {
+          "name": "--text-main",
+          "value": "#172339"
+        },
+        {
+          "name": "--text-muted",
+          "value": "#4c5b70"
+        },
+        {
+          "name": "--text-soft",
+          "value": "#627085"
+        },
+        {
+          "name": "--brand-blue",
+          "value": "#082783"
+        },
+        {
+          "name": "--brand-red",
+          "value": "#ff1825"
+        },
+        {
+          "name": "--accent",
+          "value": "#082783"
+        },
+        {
+          "name": "--accent-strong",
+          "value": "#061e66"
+        },
+        {
+          "name": "--accent-soft",
+          "value": "#eef2ff"
+        },
+        {
+          "name": "--sidebar",
+          "value": "#082783"
+        },
+        {
+          "name": "--success",
+          "value": "#17683b"
+        },
+        {
+          "name": "--success-soft",
+          "value": "#e4f4e9"
+        },
+        {
+          "name": "--warning",
+          "value": "#865000"
+        },
+        {
+          "name": "--danger",
+          "value": "#b42030"
+        },
+        {
+          "name": "--danger-soft",
+          "value": "#fff0f1"
+        },
+        {
+          "name": "--border",
+          "value": "#dfe5ed"
+        },
+        {
+          "name": "--border-strong",
+          "value": "#bcc9d8"
+        },
+        {
+          "name": "--shadow-soft",
+          "value": "0 2px 7px #102a4310"
+        },
+        {
+          "name": "--shadow-strong",
+          "value": "0 14px 40px #102a4329"
+        },
+        {
+          "name": "--space-1",
+          "value": "4px"
+        },
+        {
+          "name": "--space-2",
+          "value": "8px"
+        },
+        {
+          "name": "--space-3",
+          "value": "12px"
+        },
+        {
+          "name": "--space-4",
+          "value": "16px"
+        },
+        {
+          "name": "--space-6",
+          "value": "24px"
+        },
+        {
+          "name": "--space-8",
+          "value": "32px"
+        },
+        {
+          "name": "--radius-control",
+          "value": "7px"
+        },
+        {
+          "name": "--radius-card",
+          "value": "10px"
+        },
+        {
+          "name": "--control-height",
+          "value": "44px"
+        },
+        {
+          "name": "--sidebar-width",
+          "value": "220px"
+        },
+        {
+          "name": "--content-width",
+          "value": "1240px"
+        }
+      ],
+      "breakpoints": [
+        "(min-width:1024px)",
+        "(max-width:767px)",
+        "(prefers-reduced-motion:reduce)"
+      ]
+    },
+    {
+      "file": "src/styles/refino.css",
+      "declarations": [],
+      "breakpoints": [
+        "(max-width:480px)",
+        "(prefers-reduced-motion:reduce)",
+        "(max-width:560px)"
+      ]
+    },
+    {
+      "file": "src/styles/acabamento.css",
+      "declarations": [
+        {
+          "name": "--radius-control",
+          "value": "12px"
+        },
+        {
+          "name": "--radius-card",
+          "value": "20px"
+        },
+        {
+          "name": "--shadow-soft",
+          "value": "0 3px 8px #17255405, 0 12px 30px #17255409"
+        },
+        {
+          "name": "--surface-tech",
+          "value": "linear-gradient(145deg, #fff 55%, #f4f7ff 100%)"
+        },
+        {
+          "name": "--action-blue",
+          "value": "linear-gradient(135deg, #1746b0, #082783)"
+        }
+      ],
+      "breakpoints": [
+        "(hover:hover) and (pointer:fine)",
+        "(prefers-reduced-motion:reduce)",
+        "print"
+      ]
+    }
+  ],
+  "contrast": [
+    {
+      "name": "--ds-text-primary / --ds-surface-panel",
+      "foreground": "#172339",
+      "background": "#ffffff",
+      "minimum": 4.5,
+      "ratio": 15.71943453535943,
+      "pass": true
+    },
+    {
+      "name": "--ds-text-secondary / --ds-surface-panel",
+      "foreground": "#52627a",
+      "background": "#ffffff",
+      "minimum": 4.5,
+      "ratio": 6.200417335618319,
+      "pass": true
+    },
+    {
+      "name": "--ds-text-placeholder / --ds-surface-panel",
+      "foreground": "#5c697d",
+      "background": "#ffffff",
+      "minimum": 4.5,
+      "ratio": 5.567595044326816,
+      "pass": true
+    },
+    {
+      "name": "foco / --ds-surface-panel",
+      "foreground": "#2563eb",
+      "background": "#ffffff",
+      "minimum": 3,
+      "ratio": 5.168555560022562,
+      "pass": true
+    },
+    {
+      "name": "borda controle / --ds-surface-panel",
+      "foreground": "#7b8ba3",
+      "background": "#ffffff",
+      "minimum": 3,
+      "ratio": 3.462999567840195,
+      "pass": true
+    },
+    {
+      "name": "--ds-text-primary / --ds-surface-page",
+      "foreground": "#172339",
+      "background": "#f7f9fc",
+      "minimum": 4.5,
+      "ratio": 14.904089226632632,
+      "pass": true
+    },
+    {
+      "name": "--ds-text-secondary / --ds-surface-page",
+      "foreground": "#52627a",
+      "background": "#f7f9fc",
+      "minimum": 4.5,
+      "ratio": 5.8788102717399795,
+      "pass": true
+    },
+    {
+      "name": "--ds-text-placeholder / --ds-surface-page",
+      "foreground": "#5c697d",
+      "background": "#f7f9fc",
+      "minimum": 4.5,
+      "ratio": 5.278811596673452,
+      "pass": true
+    },
+    {
+      "name": "foco / --ds-surface-page",
+      "foreground": "#2563eb",
+      "background": "#f7f9fc",
+      "minimum": 3,
+      "ratio": 4.900469738024395,
+      "pass": true
+    },
+    {
+      "name": "borda controle / --ds-surface-page",
+      "foreground": "#7b8ba3",
+      "background": "#f7f9fc",
+      "minimum": 3,
+      "ratio": 3.283378574132683,
+      "pass": true
+    },
+    {
+      "name": "--ds-text-primary / --ds-color-primary-soft",
+      "foreground": "#172339",
+      "background": "#eaf0ff",
+      "minimum": 4.5,
+      "ratio": 13.778099566229335,
+      "pass": true
+    },
+    {
+      "name": "--ds-text-secondary / --ds-color-primary-soft",
+      "foreground": "#52627a",
+      "background": "#eaf0ff",
+      "minimum": 4.5,
+      "ratio": 5.434671788616614,
+      "pass": true
+    },
+    {
+      "name": "--ds-text-placeholder / --ds-color-primary-soft",
+      "foreground": "#5c697d",
+      "background": "#eaf0ff",
+      "minimum": 4.5,
+      "ratio": 4.880002438549923,
+      "pass": true
+    },
+    {
+      "name": "foco / --ds-color-primary-soft",
+      "foreground": "#2563eb",
+      "background": "#eaf0ff",
+      "minimum": 3,
+      "ratio": 4.530243944805536,
+      "pass": true
+    },
+    {
+      "name": "borda controle / --ds-color-primary-soft",
+      "foreground": "#7b8ba3",
+      "background": "#eaf0ff",
+      "minimum": 3,
+      "ratio": 3.03532246889569,
+      "pass": true
+    },
+    {
+      "name": "texto inverso / --ds-color-primary",
+      "foreground": "#ffffff",
+      "background": "#102f86",
+      "minimum": 4.5,
+      "ratio": 11.845106786446989,
+      "pass": true
+    },
+    {
+      "name": "texto inverso / --ds-color-primary-hover",
+      "foreground": "#ffffff",
+      "background": "#0b246b",
+      "minimum": 4.5,
+      "ratio": 14.199864418022262,
+      "pass": true
+    },
+    {
+      "name": "texto inverso / --ds-color-primary-deep",
+      "foreground": "#ffffff",
+      "background": "#0b1f4d",
+      "minimum": 4.5,
+      "ratio": 15.940628491951708,
+      "pass": true
+    },
+    {
+      "name": "texto inverso / --ds-color-success",
+      "foreground": "#ffffff",
+      "background": "#16805d",
+      "minimum": 4.5,
+      "ratio": 4.906718697297917,
+      "pass": true
+    },
+    {
+      "name": "texto inverso / --ds-color-success-hover",
+      "foreground": "#ffffff",
+      "background": "#116547",
+      "minimum": 4.5,
+      "ratio": 7.055757528228585,
+      "pass": true
+    },
+    {
+      "name": "estado success",
+      "foreground": "#116547",
+      "background": "#e4f4e9",
+      "minimum": 4.5,
+      "ratio": 6.187465242089771,
+      "pass": true
+    },
+    {
+      "name": "estado warning",
+      "foreground": "#865000",
+      "background": "#fff4df",
+      "minimum": 4.5,
+      "ratio": 6.092065569567033,
+      "pass": true
+    },
+    {
+      "name": "estado danger",
+      "foreground": "#b42030",
+      "background": "#fff0f1",
+      "minimum": 4.5,
+      "ratio": 5.951893565340249,
+      "pass": true
+    }
+  ],
+  "cascade": [
+    {
+      "file": "redesign.css",
+      "sameSelectors": true,
+      "importantBefore": 97,
+      "importantAfter": 97
+    },
+    {
+      "file": "refino.css",
+      "sameSelectors": true,
+      "importantBefore": 5,
+      "importantAfter": 5
+    },
+    {
+      "file": "acabamento.css",
+      "sameSelectors": true,
+      "importantBefore": 36,
+      "importantAfter": 36
+    }
+  ]
+}

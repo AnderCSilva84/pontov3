@@ -1,0 +1,155 @@
+/* Acabamento comum PWA/Android. Sem fontes, imagens ou efeitos remotos. */
+.cargo-funcionario { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.cargo-funcionario > button { justify-self: start; }
+.cargo-novo { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-soft); }
+.cargo-novo small { font-size: .8rem; color: var(--text-muted); }
+:root .data-cadastro {
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  align-self: start;
+}
+:root .data-cadastro legend { font-size: 14px; font-weight: 650; padding-inline: 5px; }
+.data-cadastro-campos { display: grid; grid-template-columns: .8fr 1fr 1.2fr; gap: 8px; min-width: 0; }
+:root .data-cadastro :is(input, select) { width: 100%; min-width: 0; padding-inline: 8px; font-size: 16px; }
+.data-cadastro small { display: block; margin-top: 8px; font-size: .75rem; color: var(--text-muted); }
+
+/* Base também cobre ações que ainda não usam .btn; componentes especializados
+   conservam suas dimensões, cores semânticas e estados próprios. */
+:where(button, .btn, [role=button]) {
+  font: inherit;
+  font-weight: 650;
+  line-height: 1.4;
+  border: 1px solid var(--ds-border-control);
+  border-radius: 12px;
+  background: linear-gradient(180deg, #fff, #f0f4fc);
+  color: var(--ds-color-primary-deep);
+  padding: 10px 14px;
+  min-height: var(--ds-control-min-height);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+:root :is(.btn, .ponto-action, .btn-entrar) {
+  border-radius: var(--radius-control) !important;
+  min-height: var(--ds-control-min-height);
+  font-weight: var(--ds-font-weight-action);
+  letter-spacing: .01em !important;
+  box-shadow: var(--ds-shadow-action) !important;
+  white-space: normal;
+}
+:root :is(.btn-primary, .ponto-action, .login-page .btn-entrar) {
+  background: var(--action-blue) !important;
+  border: 1px solid var(--ds-color-primary) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 10px #08278324, inset 0 1px 0 #ffffff26 !important;
+}
+:root :is(.btn-secondary, .btn-muted) {
+  background: var(--ds-surface-panel) !important;
+  color: var(--ds-color-primary-deep) !important;
+  border: 1px solid var(--ds-border-control) !important;
+}
+:root .btn-success {
+  background: var(--ds-action-success-bg) !important;
+  border: 1px solid var(--ds-action-success-bg) !important;
+  color: #fff !important;
+}
+:root .btn-danger {
+  background: var(--ds-color-danger-soft) !important;
+  border: 1px solid var(--ds-color-danger) !important;
+  color: var(--ds-color-danger) !important;
+}
+:root :is(button, .btn, [role=button]):focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-color-focus) !important;
+  outline-offset: var(--ds-focus-offset);
+}
+:root :is(button:disabled, [aria-disabled=true]) {
+  cursor: not-allowed;
+  opacity: var(--ds-disabled-opacity);
+  filter: none !important;
+  box-shadow: none !important;
+}
+:root :is(.icon-button, .conta-acesso, .check-button) {
+  border-radius: 12px;
+  border-color: var(--ds-border-control);
+}
+:root :is(.ui-segmented, .escritorio-tabs, .compras-subnav) {
+  padding: 5px;
+  border: 1px solid #dbe4f4;
+  border-radius: 15px;
+  gap: 5px;
+  background: var(--ds-color-primary-soft) !important;
+}
+:root :is(.ui-segmented, .escritorio-tabs, .compras-subnav) button {
+  border-radius: 10px !important;
+  min-height: var(--ds-control-min-height);
+}
+:root :is(.ui-segmented, .escritorio-tabs, .compras-subnav) button.active {
+  background: var(--action-blue) !important;
+  color: #fff !important;
+  box-shadow: 0 3px 7px #08278320 !important;
+}
+:root :is(.compras-link, .compras-voltar) {
+  border-radius: 10px;
+  min-height: var(--ds-control-min-height);
+  padding: 8px 10px;
+}
+
+/* Sombras em camadas e filete interior dão definição sem cobrir conteúdo. */
+:root :is(.page-shell, .login-page) :is(.card, .tarefas-card, .calendario-card, .tarefas-dia-grupo, .prato-cartao, .login-card) {
+  background: var(--surface-tech) !important;
+  border: 1px solid var(--ds-border-subtle) !important;
+  border-radius: var(--radius-card) !important;
+  box-shadow: inset 0 1px 0 #fff, var(--shadow-soft) !important;
+}
+:root .page-shell .card .card {
+  background: linear-gradient(145deg, #fff, #f7f9ff) !important;
+  box-shadow: inset 0 1px 0 #fff !important;
+}
+:root .page-shell .planos-cartao { border-top: 4px solid var(--plano-cor) !important; }
+:root .login-page .login-card { border-top: 5px solid var(--brand-blue) !important; }
+:root :is(.terminal-horarios > div, .ficha-revisao > section, .jornada-programada) {
+  border: 1px solid var(--ds-border-subtle);
+  background: linear-gradient(135deg, #f8faff, #edf3ff);
+  border-radius: 14px;
+}
+:root :is(.ponto-acompanhamento-resumo, .folha-totais) .card {
+  border-top: 3px solid #4975c6 !important;
+  font-variant-numeric: tabular-nums;
+}
+:root .ficha-etapas button {
+  border-radius: 13px;
+  border-color: #d4dff0;
+  background: linear-gradient(145deg, #fff, #edf3ff);
+}
+:root .ficha-etapas button[aria-current=step] {
+  background: var(--action-blue);
+  color: #fff;
+  border-color: var(--ds-color-primary);
+  box-shadow: 0 3px 10px #08278320;
+}
+:root .bottom-nav .nav-item { border-radius: 12px; }
+
+@media (hover:hover) and (pointer:fine) {
+  :root :is(button, .btn, [role=button]):not(:disabled):not([aria-disabled=true]):hover {
+    --action-blue: var(--ds-color-primary-hover);
+    --ds-action-success-bg: var(--ds-color-success-hover);
+    border-color: var(--ds-color-primary-hover);
+    box-shadow: 0 3px 10px #15366c18;
+  }
+  :root .btn:hover:not(:disabled) { filter: none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  :root :is(button, .btn, [role=button]) { transition: none; }
+}
+@media print {
+  :root .page-shell :is(.card, .tarefas-card, .calendario-card, .tarefas-dia-grupo, .prato-cartao) {
+    background: #fff !important;
+    box-shadow: none !important;
+    border-color: #ccc !important;
+  }
+}
