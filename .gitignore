@@ -11,6 +11,9 @@ node_modules
 dist
 dist-ssr
 *.local
+# Segredos do emulador Firebase e arquivos auxiliares privados.
+functions/.secret.local
+functions/.secret.*
 
 # Editor directories and files
 .vscode/*

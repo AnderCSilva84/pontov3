@@ -41,13 +41,13 @@ test('início QA Play: autorização e reserva transacional', { skip: !process.e
     await assert.rejects(iniciar(db, f.request), { code: 'failed-precondition' });
     assert.equal((await consultarAssinatura(db, { auth: f.request.auth, data: {} })).inicioCompraPlayDisponivel, false);
   });
-  await t.test('duas tentativas concorrentes só autorizam uma; reserva vence sem conceder direito', async () => {
+  await t.test('duas tentativas concorrentes só autorizam uma; timeout exige reconciliação sem conceder direito', async () => {
     const f = await fixture(), agora = 1000000;
     assert.equal((await consultarAssinatura(db, { auth: f.request.auth, data: {} })).inicioCompraPlayDisponivel, true);
     const rs = await Promise.allSettled([iniciar(db, f.request, agora), iniciar(db, f.request, agora)]);
     assert.equal(rs.filter(r => r.status === 'fulfilled').length, 1);
     assert.equal(rs.find(r => r.status === 'rejected').reason.code, 'resource-exhausted');
     assert.equal((await db.doc(`assinaturasGrupos/${f.grupoId}`).get()).exists, false);
-    assert.equal((await iniciar(db, f.request, agora + 900000)).autorizada, true);
+    await assert.rejects(iniciar(db, f.request, agora + 900000), { code: 'resource-exhausted' });
   });
 });

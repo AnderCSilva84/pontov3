@@ -3,6 +3,7 @@ const { bancoDoUsuario } = require('./grupos-contexto.cjs');
 const { politicaPlay, homologacaoComercialPrivada } = require('./assinaturas-play-politica.cjs');
 const { podeRecontratar } = require('./assinaturas-play-recontratacao.cjs');
 const { config, hash, criarClientePlay } = require('./assinaturas-play.cjs');
+const { reservaRef, exigirReservaLivre } = require('./assinaturas-reserva.cjs');
 
 // Apenas primeira compra QA. Não concede direitos, ativa grupo ou reconhece compra.
 async function autorizarInicioCompraPlay(raiz, request, agora = Date.now(), teste = true, opcoes = {}) {
@@ -22,8 +23,8 @@ async function autorizarInicioCompraPlay(raiz, request, agora = Date.now(), test
   return raiz.runTransaction(async tx => {
     const docs = await tx.getAll(raiz.doc('assinaturasConfiguracao/google_play'), raiz.doc(`grupos/${grupoId}`),
       raiz.doc(`vinculosUsuarios/${uid}`), banco.doc(`users/${uid}`), raiz.doc(`contaSolicitacoes/${uid}`),
-      raiz.doc(`assinaturasGrupos/${grupoId}`), reserva);
-    const [c, g, v, p, e, direito, anterior] = docs.map(s => s.data());
+      raiz.doc(`assinaturasGrupos/${grupoId}`), reserva, reservaRef(raiz, grupoId));
+    const [c, g, v, p, e, direito, anterior, compartilhada] = docs.map(s => s.data());
     if (g?.ativo !== true || g.titularUid !== uid || v?.ativo !== true || v.grupoId !== grupoId
       || p?.role !== 'admin' || p.ativo === false || e?.etapa != null) {
       throw new HttpsError('permission-denied', 'Somente o titular ativo pode iniciar este teste.');
@@ -37,9 +38,12 @@ async function autorizarInicioCompraPlay(raiz, request, agora = Date.now(), test
     if (direito && (!anteriorConferido || !require('node:util').isDeepStrictEqual(direito,anteriorConferido.direito))) throw new HttpsError('aborted','A assinatura mudou. Consulte novamente.');
     if (!podeRecontratar(direito, agora, testeEfetivo)) throw new HttpsError('failed-precondition', 'Consulte a assinatura existente antes de outra compra.');
     if (anterior?.ate > agora) throw new HttpsError('resource-exhausted', 'Há uma tentativa recente. Consulte as compras antes de tentar novamente.');
+    exigirReservaLivre(compartilhada);
     // Reserva entre aparelhos; inclusive cancelamento/erro mantém a pausa conservadora.
     const ate = agora + 15 * 60000;
     tx.set(reserva, { versao: 1, uid, grupoId, produtoId: d.produtoId, criadoEm: agora, ate });
+    tx.set(reservaRef(raiz, grupoId), { versao: 1, provedor: 'google_play', grupoId, uid,
+      produtoId: d.produtoId, estado: 'aguardando_reconciliacao', criadoEm: agora });
     return { autorizada: true, teste:testeEfetivo, homologacaoPrivada, produtoId: d.produtoId, validoAte: ate };
   });
 }
