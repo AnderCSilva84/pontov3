@@ -1,0 +1,8 @@
+{
+  "indexes": [{
+    "collectionGroup": "assinaturasEventos",
+    "queryScope": "COLLECTION",
+    "fields": [{ "fieldPath": "fila", "order": "ASCENDING" }, { "fieldPath": "estado", "order": "ASCENDING" }]
+  }],
+  "fieldOverrides": []
+}

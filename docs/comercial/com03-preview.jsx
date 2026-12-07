@@ -1,0 +1,14 @@
+import { createRoot } from 'react-dom/client';
+import Planos from '../../src/pages/Planos';
+import { Select, Feedback } from '../../src/components/ui';
+import '../../src/styles/index.css';
+import '../../src/styles/tokens.css';
+import '../../src/styles/redesign.css';
+import '../../src/styles/forms.css';
+import '../../src/styles/refino.css';
+import '../../src/styles/acabamento.css';
+const opcoes = ['disponivel', 'processando', 'pendente', 'ativo', 'recusado', 'carencia', 'cancelamento_agendado', 'mudanca_agendada', 'falha', 'outro_canal', 'somente_titular', 'android'];
+const nomes = ['Contratação disponível', 'Processamento', 'Pagamento pendente', 'Assinatura ativa', 'Pagamento recusado', 'Carência', 'Cancelamento', 'Troca programada', 'Falha de comunicação', 'Google Play existente', 'Membro sem titularidade', 'Android — sem checkout web'];
+const estado = new URLSearchParams(location.search).get('estado') || 'disponivel';
+const sessao = `${estado}:${new URLSearchParams(location.search).get('amostra') || '1'}`;
+createRoot(document.getElementById('root')).render(<><aside style={{ maxWidth: 1200, margin: '16px auto', padding: '0 16px' }}><Feedback>Prévia local COM03 · dados fictícios · nenhuma cobrança externa</Feedback><Select label="Cenário de homologação" value={estado} onChange={e => { const url = new URL(location.href); url.search = new URLSearchParams({ estado: e.target.value, amostra: String(Math.floor(Math.random() * 999)) }); location.assign(url); }}>{opcoes.map((id, i) => <option key={id} value={id}>{nomes[i]}</option>)}</Select></aside><Planos user={{ uid: `titular-previa:${sessao}`, grupoId: `grupo-previa:${sessao}`, role: 'admin' }} onNavigate={() => location.assign('/docs/comercial/com03-preview.html')} /></>);

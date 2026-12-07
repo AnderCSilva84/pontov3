@@ -1,0 +1,6 @@
+.planos-corporate .planos-confirmacao{width:min(480px,calc(100vw - 32px));padding:24px;border:1px solid var(--ds-border-subtle);border-radius:var(--ds-radius-card);background:var(--ds-surface-panel);color:var(--ds-text-primary)}
+.planos-confirmacao::backdrop{background:#102a4380}
+.planos-confirmacao p{font-size:.9375rem;line-height:1.6}
+.planos-checkout-acoes{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px;margin-top:20px}
+.planos-cartao>.ds-button{margin-top:auto;min-height:44px}
+@media(max-width:560px){.planos-checkout-acoes>.ds-button{flex:1 1 100%}}

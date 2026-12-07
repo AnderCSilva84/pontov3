@@ -1,0 +1,46 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { createServer } = require('node:http');
+const { randomUUID, createHmac } = require('node:crypto');
+const { criarEndpoint, caminhoWebhook } = require('../functions/assinaturas-mp-http.cjs');
+const { configuracaoPadrao } = require('../functions/assinaturas-mp-config.cjs');
+test('COM02 endpoint HTTP local: HMAC, isolamento, limites, persistência e respostas sanitizadas', async t => {
+  const dados = new Map(), logs = [], agora = Date.parse('2026-12-05T12:00:00Z'), segredo = randomUUID();
+  let indisponivel = false;
+  const db = { doc: path => ({ path }), runTransaction: async fn => {
+    if (indisponivel) throw new Error('segredo-que-nao-pode-sair');
+    return fn({ get: async ref => ({ exists: dados.has(ref.path) }), create: (ref, valor) => dados.set(ref.path, valor) });
+  } };
+  const config = { ...configuracaoPadrao, habilitado: true, notificacoesTeste: true };
+  const env = { FUNCTIONS_EMULATOR: 'true', GCLOUD_PROJECT: 'demo-com01', FIRESTORE_EMULATOR_HOST: '127.0.0.1:8893' };
+  const server = createServer(criarEndpoint({ db, segredo, opcoes: { config, env, agora }, log: e => logs.push(e) }));
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => new Promise(resolve => { server.closeAllConnections(); server.close(resolve); }));
+  const endereco = `http://127.0.0.1:${server.address().port}${caminhoWebhook}`;
+  const ts = String(agora / 1000), requestId = randomUUID(), recurso = '12345';
+  const v1 = createHmac('sha256', segredo).update(`id:${recurso};request-id:${requestId};ts:${ts};`).digest('hex');
+  const headers = { 'content-type': 'application/json', 'x-request-id': requestId, 'x-signature': `ts=${ts},v1=${v1}` };
+  const body = JSON.stringify({ type: 'payment', user_id: config.vendedorId, live_mode: true, data: { id: recurso } });
+  const enviar = (mudancas = {}, query = `?data.id=${recurso}`) => fetch(endereco + query, { method: 'POST', headers, body, ...mudancas });
+  assert.equal((await enviar()).status, 201);
+  assert.equal((await enviar()).status, 200);
+  assert.equal(dados.size, 1);
+  assert.equal([...dados.values()][0].ambiente, 'teste'); // live_mode não determina titularidade/ambiente
+  assert.equal([...dados.values()][0].provedor, 'mercado_pago');
+  assert.equal((await enviar({}, `?data.id=${recurso}&data.id=${recurso}`)).status, 400);
+  assert.equal((await enviar({ headers: { ...headers, 'x-signature': 'invalida' } })).status, 401);
+  assert.equal((await enviar({ body: '{invalido' })).status, 400);
+  assert.equal((await enviar({ body: '[]' })).status, 400);
+  assert.equal((await enviar({ body: ' '.repeat(17000) })).status, 413);
+  assert.equal((await enviar({ headers: { ...headers, 'content-type': 'text/plain' } })).status, 415);
+  assert.equal((await enviar({ body: JSON.stringify({ type: 'payment', user_id: 'outro', data: { id: recurso } }) })).status, 400);
+  assert.equal((await fetch(endereco)).status, 405);
+  indisponivel = true;
+  const erro = await enviar(); assert.equal(erro.status, 503);
+  assert.equal((await erro.text()).includes('segredo'), false);
+  config.notificacoesTeste = false;
+  assert.equal((await enviar()).status, 503);
+  assert.ok(logs.every(e => Object.keys(e).sort().join(',') === 'componente,resultado'));
+  assert.equal(JSON.stringify(logs).includes(segredo), false);
+  assert.equal(JSON.stringify([...dados.values()]).includes(segredo), false);
+});
