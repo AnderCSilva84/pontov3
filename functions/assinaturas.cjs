@@ -27,7 +27,7 @@ async function consultarAssinatura(raiz, request, agora = Date.now()) {
     const homologacaoPlayDisponivel = !privado && modo === 'ativo' && titular && perfil.data().role === 'admin' && !exclusao.data()?.etapa
       && c?.homologacaoAtiva === true && c.entregaTesteAtiva === true && c.direitosHomologados === true
       && c.reconhecimentoTesteAtivo === true && Array.isArray(c.gruposPermitidos) && c.gruposPermitidos.includes(banco.grupoId);
-    const politica = politicaPlay(c, banco.grupoId, privado);
+    const politica = politicaPlay(c, banco.grupoId, privado, grupo.data());
     const contratacaoDisponivel = modo === 'ativo' && titular && perfil.data().role === 'admin' && !exclusao.data()?.etapa
       && politica.habilitada && politica.inicio && politica.entrega && politica.direitos && politica.reconhecimento && podeRecontratar(assinatura.data(), agora, privado ? true : false);
     const restauracaoPlayDisponivel = modo === 'ativo' && titular && perfil.data().role === 'admin' && !exclusao.data()?.etapa

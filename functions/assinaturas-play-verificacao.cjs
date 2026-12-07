@@ -30,7 +30,7 @@ async function verificarCompraPlay(raiz, request, { cliente = criarClientePlay()
     const selecionado = circuitoTeste || privado;
     if (modoInicial !== null && modoInicial !== selecionado) throw new HttpsError('aborted', 'A janela mudou. Consulte novamente.');
     modoInicial = selecionado; teste = selecionado; homologacaoPrivada = privado;
-    if (!politicaPlay(habilitacao, grupoId, teste).habilitada) {
+    if (!politicaPlay(habilitacao, grupoId, teste, grupo).habilitada) {
       throw new HttpsError('failed-precondition', 'Compras não habilitadas para este grupo.');
     }
   }

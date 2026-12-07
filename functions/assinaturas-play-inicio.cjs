@@ -13,9 +13,10 @@ async function autorizarInicioCompraPlay(raiz, request, agora = Date.now(), test
   const uid = request.auth?.uid, banco = await bancoDoUsuario(raiz, uid);
   if (!banco.grupoId) throw new HttpsError('failed-precondition', 'Grupo não preparado para homologação.');
   const grupoId = banco.grupoId;
-  const cInicial = (await raiz.doc('assinaturasConfiguracao/google_play').get()).data();
+  const [configInicial,grupoInicial]=await Promise.all([raiz.doc('assinaturasConfiguracao/google_play').get(),raiz.doc(`grupos/${grupoId}`).get()]);
+  const cInicial=configInicial.data();
   const tipoInicial = teste || homologacaoComercialPrivada(cInicial,grupoId,uid,agora);
-  const politicaInicial = politicaPlay(cInicial,grupoId,tipoInicial);
+  const politicaInicial = politicaPlay(cInicial,grupoId,tipoInicial,grupoInicial.data());
   if (!politicaInicial.habilitada || !politicaInicial.inicio || !politicaInicial.entrega || !politicaInicial.direitos || !politicaInicial.reconhecimento) throw new HttpsError('failed-precondition','Início de compra desabilitado.');
   const anteriorConferido = await require('./assinaturas-play-recontratacao.cjs').conferirAnterior(raiz,grupoId,uid,'inicio',tipoInicial,opcoes.cliente || criarClientePlay(),agora);
   const reserva = raiz.doc(`assinaturasEventos/inicio_play_${hash(grupoId)}`);
@@ -30,7 +31,7 @@ async function autorizarInicioCompraPlay(raiz, request, agora = Date.now(), test
     }
     const homologacaoPrivada = !teste && homologacaoComercialPrivada(c, grupoId, uid, agora);
     const testeEfetivo = teste || homologacaoPrivada;
-    const politica = politicaPlay(c, grupoId, testeEfetivo);
+    const politica = politicaPlay(c, grupoId, testeEfetivo, g);
     if (g.assinaturasAtivas !== true || !politica.habilitada || !politica.inicio || !politica.entrega || !politica.direitos || !politica.reconhecimento) {
       throw new HttpsError('failed-precondition', 'Início de compra desabilitado.');
     }

@@ -22,7 +22,7 @@ async function entregarCompraPlay(raiz, compraId, { cliente = criarClientePlay()
   function conferir(docs) {
     const [c, recibo, grupo, vinculo, perfil, exclusao, direito, entrega] = docs.map(s => s.data());
     if (r.homologacaoComercialPrivada === true && !homologacaoComercialPrivada(c, r.grupoId, r.uid, relogio())) falha('failed-precondition', 'Janela comercial privada encerrada.');
-    const politica = politicaPlay(c, r.grupoId, teste);
+    const politica = politicaPlay(c, r.grupoId, teste, grupo);
     if (!politica.habilitada || !politica.entrega || !politica.direitos || !politica.reconhecimento
       || grupo?.ativo !== true || grupo.assinaturasAtivas !== true) falha('failed-precondition', 'Entrega não habilitada para este grupo.');
     if (grupo.titularUid !== r.uid || vinculo?.ativo !== true || vinculo.grupoId !== r.grupoId

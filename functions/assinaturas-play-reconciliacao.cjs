@@ -31,7 +31,7 @@ function conferirContexto(docs, r, agora) {
     throw new HttpsError('permission-denied', 'O vínculo da compra precisa ser revisado.');
   }
   if (r.homologacaoComercialPrivada === true && !homologacaoComercialPrivada(c, r.grupoId, r.uid, agora)) throw new HttpsError('failed-precondition', 'Janela comercial privada encerrada.');
-  if (!politicaPlay(c, r.grupoId, r.teste).habilitada) {
+  if (!politicaPlay(c, r.grupoId, r.teste, grupo).habilitada) {
     throw new HttpsError('failed-precondition', 'Reconciliação não habilitada.');
   }
   return { c, recibo, grupo };
@@ -69,7 +69,7 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
       const atual = docs.at(-1).data();
       const mesmoDireito = atual?.teste === r.teste && atual?.provedor === 'google_play' && atual.compraId === compraId && atual.verificado === true;
       // Atualiza somente direito já entregue desta mesma compra. Nunca cria/ativa grupo nem troca canal/plano.
-      const atualizarDireito = politicaPlay(c, r.grupoId, r.teste).direitos && grupo.assinaturasAtivas === true && mesmoDireito
+      const atualizarDireito = politicaPlay(c, r.grupoId, r.teste, grupo).direitos && grupo.assinaturasAtivas === true && mesmoDireito
         && atual.plano === prova.plano && (!prova.vigente || prova.reconhecida);
       if (atualizarDireito) tx.update(direitoRef, { estado: prova.estado, inicioEm: prova.inicioEm,
         validoAte: prova.validoAte, renovacaoAutomatica: prova.renovacaoAutomatica, reconciliadoEm: relogio() });
@@ -86,7 +86,7 @@ async function reconciliarCompraPlayTeste(raiz, compraId, { cliente = criarClien
         const entrega = docs.at(-2).data(), assinatura = docs.at(-1).data();
         if (recibo.reconciliacaoLease?.rodada !== rodada || recibo.reconciliacaoLease.ate <= relogio()) throw new HttpsError('aborted', 'Reconciliação substituída.');
         const direitos = resolverAssinatura(assinatura, relogio());
-        const politica = politicaPlay(c, r.grupoId, r.teste);
+        const politica = politicaPlay(c, r.grupoId, r.teste, grupo);
         const autorizada = politica.reconhecimento && politica.direitos && grupo.assinaturasAtivas === true
           && entrega?.versao === 1 && entrega.confirmada === true && entrega.teste === r.teste && entrega.compraId === compraId
           && entrega.uid === r.uid && entrega.grupoId === r.grupoId && entrega.produtoId === prova.produtoId
