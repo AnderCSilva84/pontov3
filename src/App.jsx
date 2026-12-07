@@ -9,6 +9,7 @@ import {androidPush as androidPushDisponivel} from './services/pushNativo';
 import { lazy, Suspense, useEffect, useState } from "react";
 import { observeAuth } from "./services/auth";
 import Ponto from "./pages/Ponto";
+import Home from './pages/Home';
 import NotificacoesPush from "./components/NotificacoesPush";
 import CarregandoGatinho from "./components/CarregandoGatinho";
 import { normalizeRole, ROLE_ADMIN } from "./utils/roles";
@@ -42,7 +43,7 @@ const Alimentacao=lazy(()=>import('./pages/Alimentacao'));
 const ROTAS_VALIDAS = new Set(["/ponto", "/alimentacao", "/lista-compras", "/tarefas", "/avisos", "/lembretes", "/admin", "/admin/financeiro"]);
 
 function normalizarRota(caminho) {
-  if (!caminho || caminho === "/") return "/ponto";
+  if (!caminho || caminho === "/") return "/inicio";
   return caminho.replace(/\/+$/, "") || "/ponto";
 }
 
@@ -51,13 +52,13 @@ function PaginaNaoEncontrada({ onNavigate }) {
 }
 
 function AppConteudo({ user }) {
-  const [rotaAtual, setRotaAtual] = useState(normalizarRota(window.location.pathname));
+  const [rotaAtual, setRotaAtual] = useState(()=>window.location.pathname.replace(/\/+$/, '')==='/ponto'?'/inicio':normalizarRota(window.location.pathname));
   const role = normalizeRole(user?.role);
   const rotaEfetiva = resolverRotaUsuario(user, rotaAtual);
 
   useEffect(() => {
-    if (window.location.pathname === "/") {
-      window.history.replaceState({}, "", "/ponto");
+    if (window.location.pathname === "/" || window.location.pathname.replace(/\/+$/, '') === '/ponto') {
+      window.history.replaceState({}, "", "/inicio");
     }
   }, []);
 
@@ -82,6 +83,7 @@ function AppConteudo({ user }) {
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
+  if (rotaAtual === '/inicio') return user === undefined ? <CarregandoGatinho/> : user ? <Home user={user} onNavigate={navegarPara}/> : <Ponto user={null} onNavigate={navegarPara} rotaAtual="/ponto"/>;
   if (rotaAtual === '/cadastro') return <CadastroGrupo user={user} onNavigate={navegarPara} />;
   if (rotaAtual === '/conta') return <Conta onNavigate={navegarPara} />;
   if (rotaAtual === '/planos') return user === undefined ? <CarregandoGatinho /> : <Planos key={`${user?.uid}:${user?.grupoId}`} user={user} onNavigate={navegarPara} />;

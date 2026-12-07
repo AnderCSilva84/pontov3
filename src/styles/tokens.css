@@ -1,9 +1,9 @@
 /* DS 2.0 / #20. Fonte única; aliases preservam consumidores legados. */
 :root {
-  --ds-color-primary: #102f86;
+  --ds-color-primary: #082783;
   --ds-color-primary-hover: #0b246b;
   --ds-color-primary-soft: #eaf0ff;
-  --ds-color-primary-deep: #0b1f4d;
+  --ds-color-primary-deep: #082783;
   --ds-color-brand-red: #ff2535; /* Marca, nunca texto de erro. */
   --ds-surface-page: #f7f9fc;
   --ds-surface-panel: #ffffff;

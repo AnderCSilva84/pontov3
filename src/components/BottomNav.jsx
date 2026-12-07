@@ -87,8 +87,8 @@ export default function BottomNav({ activePath, onNavigate, user }) {
       ? tabs
       : tabs.filter((tab) => tab.path !== "/ponto" && (tab.path !== '/admin' || !user || canConsultSystem(user)));
 
-  const autorizadas=tabsVisiveis.filter(tab=>{const m={'/ponto':'ponto','/tarefas':'tarefas','/lista-compras':'compras','/alimentacao':'alimentacao','/avisos':'avisos','/lembretes':'cuidados'}[tab.path];return !user||!m||modulos.permiteModulo(user,m);});
-  const principais=['/ponto','/lista-compras','/tarefas','/avisos'].flatMap(path=>autorizadas.filter(tab=>tab.path===path));
+  const autorizadas=[...(user?[{path:'/inicio',label:'Início'}]:[]),...tabsVisiveis.filter(tab=>{const m={'/ponto':'ponto','/tarefas':'tarefas','/lista-compras':'compras','/alimentacao':'alimentacao','/avisos':'avisos','/lembretes':'cuidados'}[tab.path];return !user||!m||modulos.permiteModulo(user,m);})];
+  const principais=(user?['/inicio','/ponto','/tarefas']:['/ponto','/lista-compras','/tarefas','/avisos']).flatMap(path=>autorizadas.filter(tab=>tab.path===path));
   const adicionais=autorizadas.filter(tab=>!principais.includes(tab));
   const ativa=tab=>activePath===tab.path||tab.path==='/lista-compras'&&activePath?.startsWith('/lista-compras/')||tab.path==='/admin'&&activePath?.startsWith('/admin/');
   const adicionalAtiva=adicionais.find(ativa);
@@ -97,7 +97,7 @@ export default function BottomNav({ activePath, onNavigate, user }) {
     aria-label={tab.path==='/avisos'&&novos>0?`Lembretes, ${novos} novos`:undefined}
     aria-current={ativa(tab)?'page':undefined}
     onClick={()=>{setMaisAberto(false);if(prefixo==='mais')maisRef.current?.focus();onNavigate?.(tab.path);}}>
-    <span className="nav-icon"><Icon name={{'/ponto':'clock','/alimentacao':'meal','/lista-compras':'cart','/tarefas':'tasks','/avisos':'bell','/lembretes':'care','/admin':'chart','/meus-comprovantes':'file'}[tab.path]}/></span>
+    <span className="nav-icon"><Icon name={{'/inicio':'home','/ponto':'clock','/alimentacao':'meal','/lista-compras':'cart','/tarefas':'tasks','/avisos':'bell','/lembretes':'care','/admin':'chart','/meus-comprovantes':'file'}[tab.path]}/></span>
     <span className="nav-label">{tab.label}</span>{tab.path==='/avisos'&&novos>0&&<span className="nav-avisos-badge" role="status">{novos>99?'99+':novos}<span className="sr-only"> novos lembretes</span></span>}
   </button>;
   return (

@@ -1,0 +1,45 @@
+DS2.1 — Home Premium — entrega local para homologação — 05/12/2026
+
+BASE E ISOLAMENTO
+Branch hotfix/ds21-home-premium, worktree .worktrees/ds21-home-premium.
+Base pwa/ds2-integracao, commit 8c08126. DS2 compartilhado corresponde aos refinamentos preparados no Android 8ca4166; os três arquivos compartilhados examinados (BottomNav, ui/index, refinamentos-ds2) não divergem entre as bases.
+Registro de publicação existente: docs/pwa/missao08-publicacao.json identifica PWA 1122164, deploy 6b1362061de28ca622496e46. Consulta pública do manifesto não foi possível via ferramenta web nesta entrega; não é nova confirmação do estado remoto.
+A base local contém também ae10bd8, complemento da foto do Ponto ainda não publicado, documentado no PR #33. É a única diferença src/public entre 1122164 e 8c08126 (cinco linhas em Ponto.jsx), preservada como preexistente. Antes de consolidar a publicação, decidir separadamente sua inclusão; não atribuir essa mudança à DS2.1.
+COM04 não foi integrada, nem acessada em operação comercial. AAB15 e worktree Android preservados.
+
+IMPLEMENTAÇÃO
+src/pages/Home.jsx: nova Home com marca oficial, nome do perfil, AvatarPerfil existente, sino ligado a /avisos e contador existente, menu funcional e cards com rotas existentes.
+src/styles/home-premium.css: estilos e cores locais, duas colunas mobile, três no tablet e quatro no desktop; safe areas e barra inferior existente.
+src/App.jsx: /inicio e abertura da raiz na Home, login existente para visitantes. /ponto permanece o registro de ponto.
+src/components/BottomNav.jsx: Início acrescentado, atalhos compactos Início/Ponto/Tarefas/Mais; disponibilidade e destinos preservados.
+Reuso: BrandMark, Icon, AvatarPerfil, AvisosNovosContext, BottomNav, permissões e flags de edição existentes. Nenhuma dependência nova.
+Outros arquivos novos: home-preview.config.mjs/html/jsx, ds21-comparacao.html, scripts/ds21-visual.mjs, tests/home-premium.test.mjs e este registro.
+
+PRÉVIAS
+http://127.0.0.1:5211/docs/design-system/home-preview.html
+http://127.0.0.1:5211/docs/design-system/ds21-comparacao.html
+Servidor iniciado na worktree isolada. Para retomada: ../../node_modules/node/bin/node.exe ../../node_modules/vite/bin/vite.js --config docs/design-system/home-preview.config.mjs
+A prévia renderiza o componente real com perfil fictício e avatar EX; navegação mostra o destino em diálogo, sem autenticar ou acessar dados remotos. No aplicativo, os mesmos handlers navegam às telas existentes e o avatar usa o serviço já adotado.
+Fixtures locais não entram no index/build do PWA. A prévia serve para homologação visual, não certifica fluxos de backend ou dispositivo físico.
+
+VALIDAÇÃO
+12 testes Node aprovados: home-premium, app-shell, mobile-webguards, roles. Home validada nas edições completa e android-sem-cuidados, com restrições de perfil e módulo.
+Browser: 320/360/390/430/768/1440, sem overflow horizontal; mobile com duas colunas e quatro destinos; alvos de toque >=44 px, imagem oficial carregada, console da Home sem exceções; menu e acesso à conta exercitados; permissões de funcionário conferidas.
+output/ds21/responsividade.json e PNGs registram as evidências.
+Lint e build web executados. Avisos do Vite sobre import estático/dinâmico de pushNativo já existente; testes existentes também emitem conflito de porta HMR, sem falha nos 12 resultados.
+Sem validação física Android/iOS, teclado virtual, sessão real, foto real, assinatura, billing ou atualização do worker nesta etapa. Nenhuma alegação de homologação comercial.
+
+DIFERENÇAS DA REFERÊNCIA
+Marca oficial quadrada do repositório preservada junto ao nome; não substituída pelo pictograma de calendário da imagem.
+Ícones lineares existentes reutilizados; avatar padrão usa iniciais. Capturas usam Exemplo Local, sem identidade fictícia em produção.
+PWA mostra sete módulos para administrador. No Bolso permanece exclusivo do Android fora da edição Play, conforme Conta.jsx; não incluído artificialmente na web. Cuidados permanece ausente na edição Play.
+No tablet a grade tem três colunas e navegação expandida; desktop usa quatro colunas e sidebar DS2 existente. A barra de status do sistema e a moldura do telefone da referência não foram simuladas.
+Comparação anterior usa Ponto/BottomNav da base publicada 1122164 com fixtures locais, sem dados reais; referência é a imagem enviada na conversa.
+
+GESTÃO E PRÓXIMO GATE
+Buscas somente leitura no GitHub por DS2.1 e Home Premium não retornaram Issue específica.
+Proposta: DS2.1 — Hotfix visual Home Premium PWA e Android.
+Critérios propostos: fidelidade aprovada; marca/saudação/avatar; cards e permissões por edição; navegação funcional; seis larguras; testes/lint/build; aceite visual; PWA autorizado e rollback identificado; AAB15 preservado; nova versão confirmada; AAB assinado e validado em standby; COM04 isolada.
+Sugestão Projects #3: nova Issue Em validação, vinculada à frente DS2, sem encerrar pendências Android/comerciais anteriores.
+Nenhuma Issue/Project alterada. Sem push, merge, deploy, geração/envio de AAB ou alteração administrativa.
+Pausa na homologação visual, conforme seções 13 e 20 da missão. Publicação exige autorização expressa posterior; AAB depende também da confirmação administrativa do maior versionCode utilizado.

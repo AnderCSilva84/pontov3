@@ -1,8 +1,8 @@
 import {Icon} from './ui';
 
-export function TarefasResumo({total,concluidas}) {
+export function TarefasResumo({total,concluidas,filtro='total',onFiltro}) {
   return <dl className="tarefas-indicadores" aria-label="Tarefas na data selecionada">
-    {[["tasks","Total de tarefas",total,"total"],["clock","Pendentes",total-concluidas,"pendentes"],["check","Concluídas",concluidas,"concluidas"]].map(([icon,label,value,tone])=><div key={tone} className={`tarefas-indicador tarefas-indicador-${tone}`}><dt><span className="tarefas-indicador-icon"><Icon name={icon}/></span><span>{label}</span></dt><dd>{value}</dd></div>)}
+    {[["tasks","Total de tarefas",total,"total"],["clock","Pendentes",total-concluidas,"pendentes"],["check","Concluídas",concluidas,"concluidas"]].map(([icon,label,value,tone])=><div key={tone} className={`tarefas-indicador tarefas-indicador-${tone}`}><dt><button type="button" className="tarefas-indicador-acao" aria-pressed={filtro===tone} onClick={()=>onFiltro?.(tone)}><span className="tarefas-indicador-icon"><Icon name={icon}/></span><span>{label}</span></button></dt><dd>{value}</dd></div>)}
   </dl>;
 }
 

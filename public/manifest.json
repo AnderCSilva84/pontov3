@@ -3,7 +3,7 @@
   "short_name": "Tá no Ponto",
   "id": "/",
   "scope": "/",
-  "start_url": "/ponto",
+  "start_url": "/inicio",
   "display": "standalone",
   "background_color": "#082783",
   "theme_color": "#082783",

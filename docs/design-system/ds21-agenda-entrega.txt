@@ -1,0 +1,22 @@
+Continuação DS2.1 — Home de entrada, filtros e agenda diária
+
+Frente: C:/Users/ander/projetos/app-ponto-3/.worktrees/ds21-home-premium
+Branch: hotfix/ds21-home-premium. Alterações locais, sem commit/push, build, deploy ou empacotamento nesta etapa. A raiz do projeto continua em outra branch; executar os passos futuros na worktree correta.
+
+Implementação:
+- public/manifest.json: start_url /inicio, preservando id e scope da instalação.
+- src/App.jsx: inicialização em / ou /ponto (incluindo manifesto antigo instalado) abre /inicio. Sem sessão, usa o formulário existente; após autenticação a Home aparece. Clique no módulo Ponto e navegação interna continuam em /ponto; demais deep links são preservados. Recarregar /ponto é tratado como nova abertura e volta à Home, conforme solicitado.
+- src/components/TarefasResumo.jsx: resumos são botões acessíveis, com aria-pressed, clique por todo o card e foco visível.
+- src/components/AgendaTarefas.jsx: total/pendentes/concluídas filtram as tarefas da data selecionada, mantendo contagens e progresso do dia. Estado vazio específico quando o filtro não possui itens; nenhuma escrita ao filtrar.
+- src/pages/Tarefas.jsx e src/utils/tarefasAgenda.js: timeline usa apenas tarefas semanais do dia atual e avulsas com data exatamente igual à de hoje, ordenadas pelo horário. Diferencia IDs de fontes distintas e mostra estado vazio. Atualiza a data a cada minuto e ao voltar o foco. Usa a data local já adotada pelo módulo.
+- src/styles/tarefas-corporate.css: interação dos resumos preservando cores e hierarquia.
+- src/styles/tokens.css: azul primário e profundo #082783, propagando a mesma identidade da Home aos submenus, ações e navegação lateral das demais páginas via tokens DS2 existentes. Hover usa tom oficial existente; superfícies e estados semânticos mantidos.
+- src/styles/nav.css: hover lateral usa o token oficial em lugar do azul legado fixo.
+
+Validação: lint aprovado. 17/17 testes aprovados: tarefas-agenda, tarefas-corporate, home-premium, app-shell e roles. Guardas existentes confirmam que handlers de conclusão/cadastro/edição continuam preservados.
+Chrome isolado com fixtures: 3 tarefas totais, 2 pendentes, 1 concluída; cliques em cada resumo conferidos; timeline contém somente 09:00/10:30/14:00 do dia, excluindo tarefa semanal de outro dia; sem overflow em 390 px; sidebar computada #082783 em 1366 px. Nenhuma chamada produtiva ou conta real usada.
+Evidência: output/ds21/agenda-validacao.json. Script reproduzível: scripts/ds21-agenda-visual.mjs, com servidor local tarefas-preview.config.mjs na porta 5210.
+Prévia: http://127.0.0.1:5210/docs/design-system/tarefas-preview.html
+
+Build/deploy ficaram sob responsabilidade do titular, conforme solicitação. Os scripts ds21-pacote/ds21-netlify são o registro específico da publicação anterior e não foram executados: o preparador anterior recusa o novo conjunto de arquivos por segurança. Não usar o ZIP anterior como se contivesse esta continuação. Para novo pacote, revisar a nova lista de fontes e a exclusão do complemento de foto pendente, documentada em ds21-publicacao.txt.
+App Android existente só receberá estas alterações ao transportar os arquivos compartilhados e gerar uma versão futura; nenhum APK/AAB foi alterado aqui. AAB15 e demais worktrees preservados.

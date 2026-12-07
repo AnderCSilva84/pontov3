@@ -1,0 +1,40 @@
+MISSÃO 01-C — Preservação controlada — 07/12/2026, America/Fortaleza
+
+Base da fonte: 8c08126f732865e39cbe4cc2ea0dd722fa5e116f.
+Branch: hotfix/ds21-home-premium. A preservação acrescenta um commit local descendente direto dessa base; consultar git log e o registro externo resultado.json para o SHA resultante. Nenhum push ou integração autorizado nesta etapa.
+
+PRODUÇÃO COMPILADA
+Deploy: 6b14bca029b66e2bc6fd3066, publicado em 05/12/2026 às 22:38:46 de Fortaleza.
+Shell: d928ebd3d4efe55ad533.
+Origem do artefato identificado: .worktrees/ds21-home-premium/dist.
+Backup independente: C:/Users/ander/projetos/preservacao-ponto-missao01c-2026-12-07/pwa/files.
+ZIP: pwa/PWA-PRODUCAO-2026-12-05-6b14bca029b66e2bc6fd3066.zip, no mesmo diretório externo.
+SHA-256 ZIP: ca053750a9eb1f501a242f883b0d742136eef89e4da19b3aac908625ee2455b7.
+86 arquivos, sem entradas extras. Original, cópia e ZIP validados; caminhos, tamanhos e SHA-1 do original confrontados com os 86 arquivos da API Netlify. SHA-256 validado na cópia e em cada entrada do ZIP. Manifesto e inventário remoto ficam fora do ZIP e do Git.
+O ZIP DS2.1 inicial permanece independente e não foi sobrescrito.
+
+FONTE LOCAL
+28 arquivos preexistentes preservados em fonte/files, com classificação e SHA-256 em fonte/manifesto.json; inclui os não rastreados. A entrega abrange Home, navegação, manifesto, Agenda/Tarefas, tokens, testes, prévias, scripts e registros históricos. Nenhum arquivo funcional foi corrigido, refatorado ou regravado nesta missão.
+A correção completa da foto ae10bd8 já pertence à base 8c08126: não reaplicada. A missão 01-B identificou a projeção completa da foto no bundle efetivamente publicado.
+EQUIVALÊNCIA INTEGRAL ENTRE A FONTE ATUAL E A PRODUÇÃO: NÃO VERIFICADA. O novo commit não deve ser apresentado como fonte exata do deploy.
+Os documentos ds21-entrega/refinamento/publicacao/agenda-entrega são registros históricos de etapas distintas. O primeiro pacote publicado excluía a foto; o deploy vigente posterior inclui a projeção da foto e a continuação da Agenda. Essas evidências não concedem novo aceite físico.
+Scripts ds21-pacote e ds21-netlify são ferramentas históricas da primeira publicação: não foram executados. O preparador antigo não representa o lote atual e não deve ser reutilizado sem revisão autorizada.
+Permissões e flags de edição existentes permanecem na base; COM04/Mercado Pago não fazem parte deste lote.
+
+VALIDAÇÕES HISTÓRICAS E LIMITES
+Reaproveitadas documentalmente: 12 testes da Home, 17 da continuação da Agenda, layouts em seis/sete larguras; 145 testes PWA e 46 dirigidos Android nas missões anteriores. Nenhum teste, build, preview, sync, empacotamento novo Android ou deploy foi executado nesta missão.
+Futuro: build controlado com manifesto integral de fontes e validação do delta, preservando a instalação, Auth, SW, IndexedDB e fila. Exige autorização própria; não foi iniciado.
+
+ANDROID
+AAB existente: .worktrees/ds2-issue19/output/Ta-no-Ponto-15-1.1.0-Comercial.aab.
+Cópia independente em android/Ta-no-Ponto-15-1.1.0-Comercial.aab no backup externo, conferida por SHA-256.
+10.736.617 bytes; SHA-256 3A8C6F9E1F4B4603523DA95C198365954A21AC65FD90899EB27A21356D8C30BC.
+Pacote documentado: br.dev.acstech.ap1303; versão 1.1.0, código15.
+Fonte documentada f801e44 contém d1783d0; registro de entrega 1773981. Não houve nova validação de assinatura/manifesto do AAB nesta missão.
+Recontratação Play: ressalva HTTP400 sem causa comprovada; sem nova homologação comercial, compra ou alteração de gates.
+PR #34/8ca4166 permanece standby. Nenhuma alteração na worktree Android ou incorporação do ajuste gerado de caminhos Gradle. Nenhuma chave de assinatura copiada.
+
+EXCLUSÕES E PRÓXIMA ETAPA
+Não incluídos no Git: dist, ZIP/AAB, backups, output, caches, dependências, .env, configurações privadas, capturas e dados pessoais. Os 28 arquivos selecionados não apresentaram valores de credenciais nos padrões inspecionados; isso não é certificação universal de ausência de segredos.
+Demais worktrees mantidas intactas; inventário externo em outras-worktrees-antes.json. COM04 e o trabalho da raiz QA10 exigem preservação separada, sem commits nessas branches nesta missão.
+Próxima etapa somente autorizada: candidata sobre master aabad8a, revisão da base #31, camada #32, complemento #33 e delta Home/Agenda, preservando f801e44 e evitando duplicar o patch compartilhado #34. Não criar candidata, integrar ou publicar automaticamente.

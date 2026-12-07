@@ -1,0 +1,31 @@
+AP1303 — Refinamento visual da Home Web e Mobile — 05/12/2026
+
+Entrega local para aprovação visual. Mantida a branch hotfix/ds21-home-premium, base 8c08126, sem alterações nas demais worktrees.
+Este registro substitui as descrições visuais da primeira entrega em ds21-entrega.txt. As ressalvas da base e do complemento da foto preexistente continuam válidas.
+
+Fonte oficial: token --ds-font-family em src/styles/tokens.css: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif. É uma pilha de fontes nativas, sem fonte externa a carregar. No Windows, system-ui utiliza a fonte de interface do sistema. Removidos Georgia/serif/itálico e o fallback extra Arial da Home; nenhuma família nova. Cabeçalho e botões herdam o token oficial. Verificação no navegador confirmou a pilha computada e font-style normal.
+
+Marca: componente BrandMark existente, arquivo src/assets/ta-no-ponto.png, original quadrado de 1254 x 1254. Nenhum arquivo de marca alterado. Removido o título textual duplicado. Marca principal exibida em 80 x 80 CSS px no mobile (360/390/430), 96 x 96 em 768 e 112 x 112 em 1024/1366/1920, object-fit contain e proporção 1:1. Marca da sidebar DS2 preservada em seu tamanho existente de 56 x 56 CSS px.
+
+Superfícies: --ds-surface-page #f7f9fc no fundo, --ds-surface-panel #fff nos cards e --ds-border-subtle #e3eaf3 nas bordas. Cabeçalho/sidebar mantêm #08264b. Saudação e texto complementar usam --ds-text-on-action #fff. Sombras mínimas, sem gradientes ou animações novas.
+Distribuição: duas colunas mobile; três em 768/1024; quatro em 1366/1920. Removido o limite antigo de 1200 px da Home para aproveitar a área disponível após a sidebar de 220 px. Cabeçalho desktop alinha menu, marca, avatar/saudação e sino na mesma linha, com altura de 168 px. Mobile mantém marca central e saudação abaixo.
+
+No Bolso: ausência confirmada como regra de plataforma existente, não falha da grade. Conta.jsx o apresenta apenas quando Capacitor.getPlatform() === 'android' e a edição não é android-sem-cuidados. Home preserva a mesma disponibilidade. As prévias no navegador, mesmo na largura de celular, têm plataforma web. Por isso o administrador vê sete cards. Não foi habilitado artificialmente no PWA ou na edição Play. Cuidados também continua condicionado à edição e ao perfil. Nenhum módulo ou regra de acesso alterado nesta revisão.
+
+Arquivos alterados nesta revisão:
+- src/pages/Home.jsx: remoção do texto duplicado da marca.
+- src/styles/home-premium.css: tipografia, superfícies, marca, cabeçalho, cards e breakpoints locais.
+- scripts/ds21-visual.mjs: sete resoluções e verificações computadas adicionais.
+- docs/design-system/home-refinamento.html e este registro: galeria e entrega atualizadas.
+Nenhum token global, autenticação, Firebase, assinatura, permissão ou regra de negócio alterado.
+
+Prévias reais do componente Home, com fixture Exemplo Local e avatar EX, sem faixas técnicas na interface:
+http://127.0.0.1:5211/docs/design-system/home-preview.html
+http://127.0.0.1:5211/docs/design-system/home-refinamento.html
+Capturas: output/ds21/home-{360,390,430,768,1024,1366,1920}.png
+Medições: output/ds21/responsividade.json
+A prévia interativa demonstra os destinos dos botões sem acessar serviços ou dados reais. No aplicativo, os handlers e rotas existentes permanecem. As capturas são de Chrome headless em viewports definidos, não de aparelhos físicos Android/iOS.
+
+Validações: sete larguras aprovadas para overflow horizontal, textos dos cards sem cortes, alvos de toque >=44 px, pilha de fontes oficial, ausência de itálico e texto duplicado, saudação branca, fundo oficial, arquivo de marca carregado e dimensões/proporções. Grade mobile e navegação Início/Ponto/Tarefas/Mais conferidas; menu e conta exercitados; restrições de funcionário mantidas. Console da Home sem exceções.
+Lint e build web aprovados; 12/12 testes direcionados de Home/navegação/edições/perfis aprovados nesta revisão. Contraste calculado do texto branco sobre #08264b: 15,12:1. Avisos existentes de HMR nos testes e import estático/dinâmico de pushNativo no build não representam falha de execução.
+Sem publicação, APK, AAB, push, merge, alterações administrativas ou chamadas comerciais. Aguardando aprovação visual do titular.

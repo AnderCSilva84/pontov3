@@ -1,0 +1,35 @@
+DS2.1 — Home Premium publicada — 05/12/2026, America/Fortaleza
+
+Autorização: titular aprovou o visual e solicitou somente o ajuste do azul para a cor da logo e publicação do PWA.
+Azul da Home (cabeçalho e sidebar): #082783, mesma referência de fundo já adotada pelo componente oficial BrandMark em redesign.css. Restante da composição aprovada preservado.
+
+Produção: https://ponto.acstech.dev.br
+Netlify: ponto1303 / cf66ee21-9935-4013-8043-1471c62694e7.
+Deploy publicado e confirmado ready/current: 6b14ae6a3539435a5df33aeb.
+Upload solicitado em 05/12/2026 às 21:38:02 Fortaleza (06/12/2026 00:38:02 UTC).
+Artefato: output/ds21-publicacao/PWA-DS21-Home-Premium-azul-oficial.zip
+SHA-256: f2a9273708e5a65eebf3e3fc53b21a582e993ae115f42911269a4e5c74f5141c
+Tamanho: 3.436.265 bytes, 87 arquivos.
+Shell novo: 32e1fd579d92168a8a81; anterior: 355628712d648086f605.
+
+Build: produção web completa, projeto ponto-app-1c55a, sem emuladores, com Cuidados e Lembretes da web, sem artefatos de edição mobile. Configuração oficial Vite preservada; incluído _redirects SPA para o upload estático, conforme processo anterior. Nenhum build remoto, Function, Rule, plano ou parâmetro comercial alterado.
+Isolamento: Ponto.jsx efetivo no build usa 1122164, igual à produção anterior, via plugin de transformação de build em ds21-pacote.mjs. O complemento de foto ae10bd8 permanece preservado na fonte local e fora desta publicação. Não foi necessário editar ou reverter esse arquivo na worktree. Alterações da Home aprovadas registradas por hashes no manifesto; nenhuma integração da COM04.
+Autorização utilizou a API Netlify com a credencial CLI local existente, sem expor seu valor, criar credencial ou ampliar permissões.
+
+Verificações aprovadas:
+- Lint.
+- Build e integridade do ZIP por descompactação/hash de cada arquivo.
+- Sete larguras: 360, 390, 430, 768, 1024, 1366 e 1920 após troca da cor.
+- API confirmou o deploy ready como publicado no site esperado.
+- 85 arquivos públicos comparados por SHA-256 e 12 rotas públicas comparadas ao index esperado: 97 verificações. _headers e _redirects são consumidos pela hospedagem e excluídos da comparação HTTP.
+- Chrome isolado no domínio real: entrada pública montou antes/depois, worker ativo e novo cache shell observado. Marcador local fictício preservado entre versões e removido ao final. Nenhum login, conta real ou dado remoto alterado.
+Limite: teste de armazenamento local não equivale a teste de sessão autenticada real; não foi feito login produtivo. Código de autenticação, fila e worker mantidos; não houve limpeza de cache/armazenamento dos usuários.
+
+Rollback preservado:
+Deploy anterior: 6b1362061de28ca622496e46, fonte publicada 1122164.
+ZIP existente: ../pwa-ds2-integracao/output/pwa07/PWA-DS2-1122164-producao.zip
+SHA-256 conferido: a1144311bedc5026a3be86d97dca36c76999da65f4e685b673b0e886d32aa285.
+Se autorizado e necessário por regressão: republicar esse ZIP exato no mesmo site; conferir ready/current, hashes e rotas. Não reconstruir outra fonte, apagar dados, limpar IndexedDB/sessão ou alterar Firebase como atalho. Nenhum rollback executado nesta entrega.
+
+Evidências locais ignoradas: output/ds21-publicacao/{antes.json,manifesto.json,deploy.json,verificacao.json,browser-before.json,browser-after.json}.
+Sem push, merge, alterações em Issues/Projects, APK ou AAB. AAB15 e worktree Android preservados.
