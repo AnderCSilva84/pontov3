@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(p,'utf8');
 test('rebranding mantém identidade da instalação PWA e caminhos de entrada',()=>{
  const m=JSON.parse(read('public/manifest.json'));
- assert.deepEqual([m.id,m.scope,m.start_url],['/','/','/ponto']);
+ assert.deepEqual([m.id,m.scope,m.start_url],['/','/','/inicio']);
  assert.equal(m.name,'Tá no Ponto');assert.equal(m.short_name,m.name);
  for(const icon of m.icons){const png=readFileSync('public'+icon.src);const [w,h]=icon.sizes.split('x').map(Number);assert.equal(png.readUInt32BE(16),w);assert.equal(png.readUInt32BE(20),h);}
 });

@@ -29,7 +29,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('fetch',event=>{
   if(!shell||event.request.method!=='GET')return;
   const url=new URL(event.request.url);if(url.origin!==self.location.origin)return;
-  const pagina=event.request.mode==='navigate'&&/^\/(?:ponto|alimentacao|admin(?:\/financeiro)?|lista-compras(?:\/.*)?|tarefas|avisos|lembretes|cadastro|conta|recuperar-senha|meus-comprovantes|integracoes\/no-bolso)?\/?$/.test(url.pathname);
+  const pagina=event.request.mode==='navigate'&&/^\/(?:inicio|ponto|alimentacao|admin(?:\/financeiro)?|lista-compras(?:\/.*)?|tarefas|avisos|lembretes|cadastro|conta|recuperar-senha|meus-comprovantes|integracoes\/no-bolso)?\/?$/.test(url.pathname);
   if(pagina){event.respondWith(fetch(event.request).catch(()=>caches.open(cacheShell).then(c=>c.match('/index.html'))));return;}
   if(!url.search&&(shell.assets.includes(url.pathname)||url.pathname.startsWith('/assets/')))event.respondWith((async()=>{
     for(const key of [cacheShell,...(await caches.keys()).filter(k=>k.startsWith(prefixoShell)&&k!==cacheShell)]){

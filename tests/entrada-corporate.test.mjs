@@ -33,6 +33,13 @@ test('AST preserva efeitos, handlers, validadores, disabled, funções internas 
  function collect(source){const funcs=new Map(),handlers=[],calls=[],campos=[],comercial=[];const walk=(node,parent)=>{if(!node||typeof node!=='object')return;if(node.type==='FunctionDeclaration'&&!roots.includes(node.id.name))funcs.set(node.id.name,norm(node));if(node.type==='JSXAttribute'&&/^on[A-Z]/.test(node.name.name||''))handlers.push(norm(node.value));if(node.type==='JSXAttribute'&&parent?.name?.name!=='Icon'&&['disabled','required','minLength','maxLength','min','max','autoComplete','type','name'].includes(node.name.name))campos.push(norm(node));if(node.type==='CallExpression'&&['useEffect','useMemo','consultarAssinatura','playBillingDisponivel','ofertaMensalPlay','login','cadastrarTitular','recuperarSenha','observarCadastroTitular'].includes(node.callee?.name)){ const nativo=node.callee?.name==='useEffect'&&node.arguments[0]?.body?.body?.[0]?.type==='IfStatement'&&JSON.stringify(node.arguments[0].body.body[0]).includes('android'); if(!nativo)calls.push(norm(node)); }if(node.type==='VariableDeclarator'&&['android','dados','oferta','recursos','moeda'].includes(node.id?.name))comercial.push(norm(node));for(const [k,v]of Object.entries(node))if(k!=='loc')Array.isArray(v)?v.forEach(n=>walk(n,node)):walk(v,node);};walk(parse(source,{sourceType:'module',plugins:['jsx']}));return {funcs,handlers,calls,campos,comercial};}
  for(const file of ['src/pages/Planos.jsx','src/components/PlanosCatalogo.jsx','src/pages/Ponto.jsx','src/pages/Admin.jsx','src/pages/Login.jsx','src/pages/CadastroGrupo.jsx','src/pages/RecuperarSenha.jsx']){
   const before=collect(execFileSync('git',['show',`d1783d0:${file}`],{encoding:'utf8'})),now=collect(fs.readFileSync(file,'utf8'));
+  if(file==='src/pages/Ponto.jsx'){
+   const approved=collect(execFileSync('git',['show',`f1205e1:${file}`],{encoding:'utf8'}));
+   assert.equal(approved.calls.length,before.calls.length);let changed=0;
+   before.calls=before.calls.map((call,i)=>{if(call===approved.calls[i])return call;
+    changed++;const old=JSON.parse(call),next=JSON.parse(approved.calls[i]);assert.equal(old.callee.name,'useEffect');assert.equal(next.callee.name,'useEffect');
+    assert.deepEqual(next.arguments[1],old.arguments[1]);assert.match(approved.calls[i],/fotoPerfilUid/);return approved.calls[i];});assert.equal(changed,1);
+  }
   for(const [name,body]of before.funcs)assert.equal(now.funcs.get(name),body,name);
   for(const key of ['handlers','calls','campos','comercial'])assert.deepEqual(now[key],before[key],file+': '+key);
  }

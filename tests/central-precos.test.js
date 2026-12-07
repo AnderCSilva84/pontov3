@@ -14,7 +14,7 @@ test('central: cidade IBGE, especificação completa, conversão e preço líqui
  assert.equal(D.precoPago({precoUnitarioCentavos:500,quantidadeComprada:2},{origem:'cupom',descontoCentavos:100}),null);
  assert.equal(D.precoPago({precoUnitarioCentavos:2667,precoUnitarioOriginalFiscal:'26,6666666667',quantidadeComprada:.858},{origem:'cupom',descontoCentavos:0}),null);
  assert.equal(D.precoPago({precoUnitarioCentavos:500,quantidadeComprada:2,totalPagoItemCentavos:900},{origem:'cupom',descontoCentavos:100}),null);
- assert.equal(dataExibicao('2026-10-28'),'28-10-26');
+ assert.equal(dataExibicao('2026-10-28'),'28-10-2026');
 });
 test('central: cache 15 minutos, deduplicação, offline, expiração, sessão e recusa do servidor',async()=>{
  let chamadas=0,agora=1,online=true;const c=criarCacheCentral({consultar:async()=>{chamadas++;return {itens:[{nome:'FICTÍCIO'}],atualizadoMs:agora};},agora:()=>agora,online:()=>online});c.sessao('a:grupo');

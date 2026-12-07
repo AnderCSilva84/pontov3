@@ -2,5 +2,5 @@
 <!-- Espelho nativo dos tokens DS2: não altera logomarca nem políticas de rede. -->
 <resources>
     <color name="ds2_surface_page">#f7f9fc</color>
-    <color name="ds2_primary">#102f86</color>
+    <color name="ds2_primary">#082783</color>
 </resources>
