@@ -80,7 +80,7 @@ test('COM01 integração Firestore isolado', { skip: !process.env.FIRESTORE_EMUL
     assert.equal(concorrentes.filter(r => r.status === 'fulfilled').length, 1);
   });
   await t.test('exclusão mútua Play/web concorrente e reserva Play legada vencida bloqueiam web', async () => {
-    const iniciar = require('../functions/assinaturas-play-inicio.cjs').autorizarInicioCompraPlayTeste;
+    const iniciar = require('../functions/assinaturas-play-inicio-mp-local.cjs').autorizarInicioCompraPlayTeste;
     const f = await fixture();
     await db.doc('assinaturasConfiguracao/google_play').set({ homologacaoAtiva: true, inicioCompraTesteAtivo: true, entregaTesteAtiva: true, direitosHomologados: true, reconhecimentoTesteAtivo: true, gruposPermitidos: [f.grupoId] });
     const rs = await Promise.allSettled([reservar(f), iniciar(db, { auth: f.request.auth, data: { produtoId: 'ta_no_ponto_prata' } }, agora)]);
@@ -98,7 +98,7 @@ test('COM01 integração Firestore isolado', { skip: !process.env.FIRESTORE_EMUL
     assert.equal((await db.doc(`assinaturasEventos/${e.resultado.eventoId}`).get()).data().estado, 'recebido');
   });
   await t.test('reservas de ambos os canais bloqueiam o outro, inclusive após timeout', async () => {
-    const iniciar = require('../functions/assinaturas-play-inicio.cjs').autorizarInicioCompraPlayTeste;
+    const iniciar = require('../functions/assinaturas-play-inicio-mp-local.cjs').autorizarInicioCompraPlayTeste;
     for (const primeiro of ['mercado_pago', 'google_play']) {
       const f = await fixture();
       await db.doc('assinaturasConfiguracao/google_play').set({ homologacaoAtiva: true, inicioCompraTesteAtivo: true, entregaTesteAtiva: true, direitosHomologados: true, reconhecimentoTesteAtivo: true, gruposPermitidos: [f.grupoId] });
