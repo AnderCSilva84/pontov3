@@ -137,7 +137,7 @@ Estas etapas estão preparadas, **não executadas nem autorizadas externamente p
 2. Iniciar somente Firestore local com dados vazios. No arquivo privado habilitar apenas `MP_LOCAL_HABILITADO=true`. Preparar a fixture local pelo comando abaixo; ele recusa sobrescrita. O CLI é ferramenta de operador local, não um endpoint de contratação autenticado público.
 
 ```powershell
-firebase.cmd emulators:start --project demo-com01 --config firebase.comercial-emulator.json --only firestore
+node scripts/comercial-local-seguro.mjs emuladores
 # Outro terminal, na mesma worktree:
 node.exe --env-file=functions/.secret.local --env-file=functions/.env.mp.local scripts/mercado-pago-local.cjs preparar-fixture
 node.exe --env-file=functions/.secret.local --env-file=functions/.env.mp.local scripts/mercado-pago-local.cjs reservar
@@ -174,7 +174,9 @@ Comandos direcionados, na worktree:
 
 ```powershell
 node --test tests/mercado-pago.test.cjs tests/mercado-pago-com02.test.cjs tests/mercado-pago-http.test.cjs tests/assinaturas.test.cjs tests/assinaturas-play.test.cjs tests/assinaturas-play-reconciliacao.test.cjs
-firebase.cmd emulators:exec --project demo-com01 --config firebase.comercial-emulator.json --only firestore "node --test --test-concurrency=1 tests/mercado-pago-com02-emulador.test.cjs tests/mercado-pago-emulador.test.cjs tests/play-inicio-emulador.test.cjs"
+node scripts/comercial-local-seguro.mjs emuladores
+# Outro terminal, após o emulador iniciar:
+node scripts/comercial-local-seguro.mjs testes
 npm.cmd run lint
 node node_modules/eslint/bin/eslint.js --config eslint.comercial.config.mjs functions/assinaturas-mp*.cjs functions/assinaturas-reserva.cjs tests/mercado-pago*.cjs tests/helpers/mercado-pago*.cjs scripts/mercado-pago-local.cjs
 git diff --check
