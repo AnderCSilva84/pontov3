@@ -4,17 +4,17 @@ import { ofertaMensalPlay } from '../utils/playBilling';
 import { mensagemErroCompraPlay } from '../utils/erroCompraPlay';
 import PlanoCompraBotao from './PlanoCompraBotao';
 
-export default function HomologacaoPlay({ user, inicioDisponivel, comercial = false, homologacaoPrivada = false, aoAcessoConfirmado }) {
+export default function HomologacaoPlay({ user, inicioDisponivel, comercial = false, homologacaoPrivada = false, aoAcessoConfirmado, aoPagamentoPendente }) {
   const fluxo = useRef(null), vivo = useRef(false);
   const [estado, setEstado] = useState({ ocupado: true, mensagem: 'Consultando a loja…' });
   useEffect(() => {
     let atual = true;
     vivo.current = true;
-    const controle = (comercial ? abrirFluxoCompraComercialPlay : abrirFluxoCompraTestePlay)(user, e => { if (atual) setEstado(e); }, () => { if (atual) aoAcessoConfirmado?.(); });
+    const controle = (comercial ? abrirFluxoCompraComercialPlay : abrirFluxoCompraTestePlay)(user, e => { if (atual) { setEstado(e); if (comercial) aoPagamentoPendente?.(e.pagamentoPendente === true); } }, () => { if (atual) aoAcessoConfirmado?.(); });
     fluxo.current = controle;
     controle.carregar().catch(() => { if (atual) setEstado({ ocupado: false, mensagem: 'Loja indisponível. Saia e abra os planos novamente.' }); });
     return () => { atual = false; vivo.current = false; fluxo.current = null; controle.encerrar().catch(() => {}); };
-  }, [user, comercial, aoAcessoConfirmado]);
+  }, [user, comercial, aoAcessoConfirmado, aoPagamentoPendente]);
   async function executar(produtoId) {
     const controle = fluxo.current;
     try {

@@ -6,6 +6,7 @@ import PlanosCatalogo from '../components/PlanosCatalogo';
 import { playBillingDisponivel } from '../services/playBillingPlataforma';
 import { consultarCheckoutWeb, iniciarCheckoutWeb, contratacaoWebPermitida } from '../services/checkoutWeb';
 import { criarTentativaCheckout, mensagemCheckout, validarUrlCheckout } from '../utils/checkoutWeb';
+import { mensagemPlanosAndroid } from '../utils/statusPlanosAndroid';
 import '../styles/planos.css';
 import '../styles/planos-corporate.css';
 import '../styles/checkout-planos.css';
@@ -19,6 +20,10 @@ export default function Planos({ user, onNavigate, api = apiPadrao }) {
   const [loja, setLoja] = useState(null);
   const android = playBillingDisponivel();
   const web = !android && contratacaoWebPermitida();
+  const [pagamento, setPagamento] = useState(null);
+  const contexto = JSON.stringify([user?.uid, user?.grupoId]);
+  const pagamentoPendente = pagamento?.contexto === contexto && pagamento.pendente;
+  const atualizarPagamento = useCallback(pendente => setPagamento({ contexto: JSON.stringify([user?.uid, user?.grupoId]), pendente }), [user?.uid, user?.grupoId]);
   const [selecionado, setSelecionado] = useState(null);
   const [ocupado, setOcupado] = useState(false);
   const [erroCheckout, setErroCheckout] = useState('');
@@ -85,7 +90,7 @@ export default function Planos({ user, onNavigate, api = apiPadrao }) {
   const valor = preco => (preco / 100).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
   return <div className="page-bg planos-corporate"><main className="page-shell planos-shell">
     <PageHeader title="Planos" back={() => onNavigate('/conta')} />
-    <section className="planos-introducao planos-status"><div className="planos-visao"><Icon name="chart"/><div><span className="planos-eyebrow">Planos para seu grupo</span><h2>Compare e escolha com clareza</h2><p>Benefícios, capacidade e limites de cada plano em um só lugar.</p></div></div><p className="planos-aviso" role="status">{web ? mensagemCheckout(informacaoWeb, retorno) : android && dados?.contratacaoDisponivel ? 'Contratação pela Google Play, conforme preço e condições da loja.' : 'Contratação em breve · nenhuma cobrança ativa nesta tela.'}</p>{consulta.estado==="carregando"&&<LoadingState>Consultando plano…</LoadingState>}{consulta.estado==="erro"&&<button className="btn btn-secondary" onClick={()=>{setConsulta({estado:"carregando"});setTentativa(v=>v+1);}}>Tentar novamente</button>}{dados?.modo==="ativo"&&<p>Seu plano: <strong>{dados.assinatura.direitos.nome}</strong>{dados.assinatura.validoAte&&<> · até {dataExibicao(dados.assinatura.validoAte)}</>}</p>}{informacaoWeb?.proximoPlano && <p>Próximo plano: <strong>{informacaoWeb.catalogo.planos[informacaoWeb.proximoPlano]?.nome}</strong>{informacaoWeb.trocaEm && <> · a partir de {dataExibicao(informacaoWeb.trocaEm)}</>}</p>}</section>
+    <section className="planos-introducao planos-status"><div className="planos-visao"><Icon name="chart"/><div><span className="planos-eyebrow">Planos para seu grupo</span><h2>Compare e escolha com clareza</h2><p>Benefícios, capacidade e limites de cada plano em um só lugar.</p></div></div><p className="planos-aviso" role="status">{web ? mensagemCheckout(informacaoWeb, retorno) : android ? mensagemPlanosAndroid({ consulta, loja, pagamentoPendente }) : dados?.contratacaoDisponivel ? 'Contratação pela Google Play, conforme preço e condições da loja.' : 'Contratação em breve · nenhuma cobrança ativa nesta tela.'}</p>{consulta.estado==="carregando"&&<LoadingState>Consultando plano…</LoadingState>}{consulta.estado==="erro"&&<button className="btn btn-secondary" onClick={()=>{setConsulta({estado:"carregando"});setTentativa(v=>v+1);}}>Tentar novamente</button>}{dados?.modo==="ativo"&&<p>Seu plano: <strong>{dados.assinatura.direitos.nome}</strong>{dados.assinatura.validoAte&&<> · até {dataExibicao(dados.assinatura.validoAte)}</>}</p>}{informacaoWeb?.proximoPlano && <p>Próximo plano: <strong>{informacaoWeb.catalogo.planos[informacaoWeb.proximoPlano]?.nome}</strong>{informacaoWeb.trocaEm && <> · a partir de {dataExibicao(informacaoWeb.trocaEm)}</>}</p>}</section>
     {erroCheckout && <Feedback tone="danger">{erroCheckout}</Feedback>}
     {ocupado && <LoadingState>Preparando checkout seguro…</LoadingState>}
     <PlanosCatalogo android={android} loja={loja} planoAtual={dados?.modo === 'ativo' ? dados.assinatura?.plano : null} planos={dados?.catalogo?.planos}
@@ -99,7 +104,7 @@ export default function Planos({ user, onNavigate, api = apiPadrao }) {
     </dialog>}
     <Suspense fallback={<LoadingState>Consultando loja…</LoadingState>}>
       {android && loja && dados?.homologacaoPlayDisponivel && <HomologacaoPlay key={`${user.uid}:${user.grupoId}`} user={user} inicioDisponivel={dados.inicioCompraPlayDisponivel} aoAcessoConfirmado={atualizarAposCompra} />}
-      {android && loja && dados?.restauracaoPlayDisponivel && <HomologacaoPlay comercial homologacaoPrivada={dados.homologacaoComercialPrivada === true} key={`comercial:${user.uid}:${user.grupoId}`} user={user} inicioDisponivel={dados.contratacaoDisponivel} aoAcessoConfirmado={atualizarAposCompra} />}
+      {android && loja && dados?.restauracaoPlayDisponivel && <HomologacaoPlay comercial aoPagamentoPendente={atualizarPagamento} homologacaoPrivada={dados.homologacaoComercialPrivada === true} key={`comercial:${user.uid}:${user.grupoId}`} user={user} inicioDisponivel={dados.contratacaoDisponivel} aoAcessoConfirmado={atualizarAposCompra} />}
     </Suspense>
     {(web || dados?.homologacaoPlayDisponivel || dados?.restauracaoPlayDisponivel) && <button className="btn btn-secondary" disabled={ocupado} onClick={() => { setErroCheckout('');setConsulta({estado:'carregando'});setTentativa(v=>v+1); }}>Atualizar consulta do plano</button>}
     <details className="card planos-condicoes"><summary>Renovação e cancelamento</summary><p>Renovação mensal automática após contratar. Ao cancelar, o acesso continua até o fim do período pago. Seu histórico é preservado.</p><p>No Free, até dois funcionários podem entrar com login próprio e usar os módulos autorizados pelo administrador.</p></details>
