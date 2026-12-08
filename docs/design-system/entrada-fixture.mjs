@@ -13,6 +13,9 @@ export const playBillingDisponivel=()=>params().get('android')==='1';
 export const contratacaoWebPermitida=()=>!playBillingDisponivel();
 export const consultarCheckoutWeb=async()=>({estado:'indisponivel',elegivel:false,habilitado:false});
 export const iniciarCheckoutWeb=bloqueado;
+export const observarGoogle=()=>()=>{};
+export const googleOcupado=()=>false;
+export const entrarGoogle=bloqueado;
 const loja=()=>({produtos:Object.entries(catalogo.planos).filter(([id])=>id!=='free').map(([id,p])=>({produtoId:`ta_no_ponto_${id}`,ofertas:[{planoBase:'mensal',preco:(p.precoCentavos/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}]}))});
 export function abrirSessaoPlayBilling(){return {consultarProdutos:async()=>estado()==='sem-oferta'?{produtos:[]}:loja(),encerrar:async()=>{}};}
 export function abrirFluxoCompraTestePlay(_user,next){return {carregar:async()=>next({ocupado:false,nativo:true,loja:loja(),mensagem:'Prévia fictícia: pagamentos bloqueados.'}),consultar:bloqueado,comprar:bloqueado,encerrar:async()=>{}};}

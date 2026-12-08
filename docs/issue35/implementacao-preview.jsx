@@ -1,0 +1,5 @@
+import React,{useState} from 'react';import {createRoot} from 'react-dom/client';
+import '../../src/styles/index.css';import '../../src/styles/tokens.css';import '../../src/styles/redesign.css';import '../../src/styles/forms.css';import '../../src/styles/refino.css';import '../../src/styles/acabamento.css';
+import EntradaAcesso from '../../src/components/EntradaAcesso';import CadastroGoogle from '../../src/pages/CadastroGoogle';import VinculoGoogle from '../../src/components/VinculoGoogle';
+export default function Preview(){const[email,setEmail]=useState(''),[senha,setSenha]=useState('');const mode=new URLSearchParams(location.search).get('estado');const sessao={uid:'fixture',nome:'Pessoa Exemplo',email:'pessoa@example.invalid',providerData:[{providerId:'password'}]};if(mode==='novo')return <CadastroGoogle sessao={sessao}/>;if(mode==='vincular')return <main className="google-shell"><VinculoGoogle sessao={sessao}/></main>;return <EntradaAcesso email={email} senha={senha} setEmail={setEmail} setSenha={setSenha} onSubmit={e=>e.preventDefault()} onNavigate={()=>{}}/>;}
+createRoot(document.getElementById('root')).render(<Preview/>);

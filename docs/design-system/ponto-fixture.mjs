@@ -18,6 +18,7 @@ export async function getDoc(){return {exists:()=>true,data:()=>cadastro};}
 export function serverTimestamp(){return null;}
 export async function bloqueado(){throw Error('Prévia fictícia: registros, gravações, localização e comprovantes reais não são executados.');}
 export const setDoc=bloqueado,updateDoc=bloqueado,login=bloqueado,logout=bloqueado,obterPosicaoAtual=bloqueado;
+export const observarGoogle=()=>()=>{},googleOcupado=()=>false,entrarGoogle=bloqueado;
 export const httpsCallable=()=>bloqueado;
 export function operacoesExemplo(){return [{payload:{operacaoId:'ficticia-confirmada',funcionarioId:'f1',jornadaData:hoje,tipo:'ENTRADA'},status:'confirmado',resultado:{hora:'08:00'}},...(estado()==='offline'?[{payload:{operacaoId:'ficticia-pendente',funcionarioId:'f1',jornadaData:hoje,tipo:'SAIDA_INTERVALO'},status:'pendente'}]:[])];}
 export function useFilaExemplo(){return {operacoes:estado()==='inicio'?[]:operacoesExemplo(),pronta:estado()!=='carregando',erro:estado()==='erro'?'Erro simulado no armazenamento local.':'',salvar:bloqueado,retomar:()=>{},limpar:()=>{}};}
