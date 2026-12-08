@@ -16,6 +16,10 @@ for(const edition of ['android-sem-cuidados','completa'])test(`navegação mant�
     for(const label of ['Ponto','Compras','Tarefas','Alimentação','Lembretes','Gestão'])assert.ok(admin.includes(`>${label}</span>`),label);
     assert.equal(admin.includes('>Cuidados</span>'),edition==='completa');
     assert.match(admin,/aria-current="page"/);
+    const compact=admin.match(/<div class="nav-compact">([^]*?)<\/div>/)?.[1];
+    assert.ok(compact,'navegação compacta presente');
+    for(const label of ['Início','Ponto','Tarefas','Mais']) assert.ok(compact.includes(`>${label}</span>`),label);
+    assert.ok(!compact.includes('>Compras</span>'),'Compras continua acessível no menu Mais');
     const worker=render('funcionario',{accessCompras:false});
     assert.ok(!worker.includes('>Gestão</span>'));assert.ok(!worker.includes('>Compras</span>'));assert.ok(worker.includes('>Comprovantes</span>'));
     const consultation=render('consulta',{accessCompras:false});assert.ok(!consultation.includes('>Ponto</span>'));assert.ok(!consultation.includes('>Compras</span>'));

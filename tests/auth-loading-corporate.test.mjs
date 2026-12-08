@@ -23,7 +23,9 @@ test('mudanças preservam hooks e handlers nos consumidores alterados',()=>{
  const norm=n=>JSON.stringify(n,(k,v)=>['start','end','loc','extra','leadingComments','trailingComments','innerComments'].includes(k)?undefined:v);
  function collect(s){const resultado={hooks:[],handlers:[]};function walk(n){if(!n||typeof n!=='object')return;if(n.type==='CallExpression'&&/^use[A-Z]/.test(n.callee?.name||''))resultado.hooks.push(norm(n));if(n.type==='JSXAttribute'&&/^on[A-Z]/.test(n.name?.name||''))resultado.handlers.push(norm(n.value));for(const v of Object.values(n))if(v&&typeof v==='object'){if(Array.isArray(v))v.forEach(walk);else walk(v);}}walk(parse(s,{sourceType:'module',plugins:['jsx']}));return resultado;}
  for(const f of arquivos){
-  const before=collect(execFileSync('git',['show',`d1783d0:${f}`],{encoding:'utf8'}));
+  // O hotfix aprovado acrescenta somente a notificação de pagamento pendente.
+  const base=f==='src/components/HomologacaoPlay.jsx'?'753ce4e3cfe5cc06a79c956f4c775d1e68ba3129':'d1783d0';
+  const before=collect(execFileSync('git',['show',`${base}:${f}`],{encoding:'utf8'}));
   if(['src/App.jsx','src/components/AgendaTarefas.jsx','src/pages/Ponto.jsx'].includes(f)){
    // Deltas aprovados Home/Agenda/foto; demais invariantes continuam em d1783d0.
    const approved=collect(execFileSync('git',['show',`f1205e1:${f}`],{encoding:'utf8'}));
