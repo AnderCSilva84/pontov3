@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-08",
+  "branch": "feat/issue35-login-google",
+  "validatedCommit": "78956e19d8f98c79b4aab1ffa88a5509be6d32b6",
+  "master": "0795b8bc747598b3cdb5fe51b17cb08316dab229",
+  "preserved": {
+    "functions": true,
+    "firestore.rules": true,
+    "package.json": true,
+    "package-lock.json": true,
+    "src/pages/Planos.jsx": true,
+    "src/services/playBilling.js": true,
+    "src/utils/playCompraTeste.js": true,
+    "src/services/checkoutWeb.js": true,
+    "src/utils/checkoutWeb.js": true,
+    "docs/issue35/proposta-login.html": true
+  },
+  "originalFiles": 56,
+  "originalsUnchanged": true,
+  "aab15": {
+    "bytes": 10736617,
+    "sha256": "3a8c6f9e1f4b4603523da95c198365954a21ac65fd90899eb27a21356d8c30bc"
+  },
+  "secretPatternFindings": [],
+  "validation": [
+    {
+      "name": "pwa-final",
+      "status": 0
+    },
+    {
+      "name": "android-frontend-final",
+      "status": 0
+    },
+    {
+      "name": "lint-final",
+      "status": 0
+    },
+    {
+      "name": "testes-finais",
+      "status": 0
+    }
+  ],
+  "directedTests": {
+    "passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "logs": [
+      "testes-finais.log:61",
+      "ponto-regressao.log:4"
+    ]
+  },
+  "emulatorTests": {
+    "passed": 7,
+    "failed": 0,
+    "status": 0,
+    "realGoogle": false
+  },
+  "java": {
+    "status": 0,
+    "packaged": false
+  },
+  "packagesGenerated": false,
+  "published": false,
+  "adminInstructions": "docs/issue35/RODADA-ADMINISTRATIVA.md"
+}
