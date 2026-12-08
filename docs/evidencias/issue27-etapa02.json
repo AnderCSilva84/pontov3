@@ -1,0 +1,167 @@
+{
+  "date": "2026-12-08",
+  "timezone": "America/Fortaleza",
+  "validatedCodeCommit": "e1d815d",
+  "branch": "candidata/issue27-lancamento-202612",
+  "master": "aabad8a5d08a634d0d4a3f82c997cbeb314bf952",
+  "suite": {
+    "status": 0,
+    "summary": [
+      "# tests 616",
+      "# pass 541",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 75",
+      "# duration_ms 90670.105"
+    ]
+  },
+  "validation": [
+    {
+      "name": "suite-final",
+      "status": 1,
+      "seconds": 69
+    },
+    {
+      "name": "lint-final",
+      "status": 0,
+      "seconds": 18
+    },
+    {
+      "name": "lint-comercial",
+      "status": 1,
+      "seconds": 4
+    },
+    {
+      "name": "build-pwa",
+      "status": 0,
+      "seconds": 14
+    },
+    {
+      "name": "build-android-frontend",
+      "status": 0,
+      "seconds": 19
+    }
+  ],
+  "followup": [
+    {
+      "name": "direcionados-finais",
+      "status": 1,
+      "seconds": 38
+    },
+    {
+      "name": "lint-comercial-final",
+      "status": 0,
+      "seconds": 4
+    },
+    {
+      "name": "lint-final-ajustes",
+      "status": 0,
+      "seconds": 45
+    },
+    {
+      "name": "integracao-mp-final",
+      "status": 0,
+      "seconds": 62
+    }
+  ],
+  "entryCorrection": {
+    "file": "tests/entrada-corporate.test.mjs",
+    "passed": 3,
+    "failed": 0
+  },
+  "originalFiles": 56,
+  "originalsUnchanged": true,
+  "commercialSources": [
+    {
+      "file": "functions/assinaturas-play-politica.cjs",
+      "manifestHash": "1d33bd5d8f1bf49eb4c5a76dce060fe1bb5580f2a0f4b94605a6ba13bcda3762",
+      "rawHash": "1d33bd5d8f1bf49eb4c5a76dce060fe1bb5580f2a0f4b94605a6ba13bcda3762",
+      "matchesManifest": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "functions/assinaturas-play-inicio.cjs",
+      "manifestHash": "40dab4d7fd4da8da02ab40ce11b0d2158da04d9959cf7c36f345ddde853473ab",
+      "rawHash": "40dab4d7fd4da8da02ab40ce11b0d2158da04d9959cf7c36f345ddde853473ab",
+      "matchesManifest": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "functions/assinaturas.cjs",
+      "manifestHash": "d0492570c8fb2450fa25d84e40938c6fd3bcd6ad172118e5c6a441d58fd76705",
+      "rawHash": "d0492570c8fb2450fa25d84e40938c6fd3bcd6ad172118e5c6a441d58fd76705",
+      "matchesManifest": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "functions/assinaturas-play-verificacao.cjs",
+      "manifestHash": "bde69bc4da6af4baf9e9a45ff839fc23bb2968957cdff557c24a2e7bac1cdad9",
+      "rawHash": "bde69bc4da6af4baf9e9a45ff839fc23bb2968957cdff557c24a2e7bac1cdad9",
+      "matchesManifest": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "functions/assinaturas-play-entrega.cjs",
+      "manifestHash": "2b0058b67cf64a81b25e3b879b8f228b7c1bdf35f4f61f9fea7f36b7d353e1bc",
+      "rawHash": "2b0058b67cf64a81b25e3b879b8f228b7c1bdf35f4f61f9fea7f36b7d353e1bc",
+      "matchesManifest": true,
+      "normalizedEqual": true
+    },
+    {
+      "file": "functions/assinaturas-play-reconciliacao.cjs",
+      "manifestHash": "76a479b5fe4e7dba699e0fdd86cb1df48d352cb501050015d9e3d173f4a11e8f",
+      "rawHash": "76a479b5fe4e7dba699e0fdd86cb1df48d352cb501050015d9e3d173f4a11e8f",
+      "matchesManifest": true,
+      "normalizedEqual": true
+    }
+  ],
+  "aab15": {
+    "size": 10736617,
+    "sha256": "3a8c6f9e1f4b4603523da95c198365954a21ac65fd90899eb27a21356d8c30bc"
+  },
+  "ancestors": {
+    "origin/preservacao/base-comercial-d1783d0": true,
+    "origin/release/pwa-ds2-2026-12-04": true,
+    "pwa/ds2-integracao": true,
+    "f1205e1": true,
+    "android/ds2-refinamentos": true,
+    "comercial/pwa-assinaturas": true
+  },
+  "recovery": [
+    {
+      "name": "integracao",
+      "head": "d875b71b3e2ccbe29ff68272b8f0c65dca209b1c",
+      "commit": "0c31c1f9bb40ad8625ce3ec34643da1660943a26",
+      "branch": "recuperacao/issue27-etapa02-integracao",
+      "fileCount": 20
+    },
+    {
+      "name": "hotfix",
+      "head": "1773981cae68fd0181be6b417b606a31922c5424",
+      "commit": "753ce4e3cfe5cc06a79c956f4c775d1e68ba3129",
+      "branch": "recuperacao/issue27-etapa02-hotfix",
+      "fileCount": 6
+    },
+    {
+      "name": "mercadopago",
+      "head": "027012b6fd32f51bb363c2925d4d158b17c9872e",
+      "commit": "8b24ede15dbe906afe9ab0bbc7ed3f2d08d190ad",
+      "branch": "recuperacao/issue27-etapa02-mercadopago",
+      "fileCount": 15
+    },
+    {
+      "name": "raiz",
+      "head": "ae9ca8bdce7ca41947c8dcbd7dd835bc5d83b384",
+      "commit": "4aa5b7379b59efa4bb026f1c3ae4861ba4a1bb1e",
+      "branch": "recuperacao/issue27-etapa02-raiz",
+      "fileCount": 15
+    }
+  ],
+  "limits": [
+    "Sem deploy/compra/gates/dados externos alterados",
+    "Sem APK/AAB",
+    "Sem homologação física Android refinado",
+    "Mercado Pago: APIs simuladas em emulador isolado",
+    "75 ignorados na suíte geral não comprovam integração"
+  ]
+}
