@@ -8,6 +8,7 @@ import org.json.JSONObject;
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(GoogleIdentityPlugin.class);
         registerPlugin(CameraQrPlugin.class);
         registerPlugin(PdfArquivosPlugin.class);
         registerPlugin(PushNativoPlugin.class);

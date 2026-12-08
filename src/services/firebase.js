@@ -5,7 +5,13 @@ import { getFunctions, connectFunctionsEmulator } from "firebase/functions";
 import {resolverAmbiente} from '../utils/ambiente';
 
 export const ambiente = resolverAmbiente(import.meta.env, import.meta.env.MODE);
-export const firebaseConfig = ambiente.config;
+export const firebaseConfig = {...ambiente.config};
+// Opt-in de redirect first-party somente após a rodada administrativa e publicação autorizada.
+if (!ambiente.mobile && import.meta.env.VITE_GOOGLE_REDIRECT_READY === 'true') {
+  const dominio=import.meta.env.VITE_GOOGLE_AUTH_DOMAIN;
+  if(!dominio||dominio!==window.location.hostname)throw Error('Confira o domínio de autenticação Google.');
+  firebaseConfig.authDomain=dominio;
+}
 
 export const app = initializeApp(firebaseConfig);
 

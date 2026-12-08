@@ -1,3 +1,4 @@
+import {reautenticarGoogle,executarAutenticacao} from './googleAuth';
 import { listarTentativasTitular, reconciliarTerminaisConta } from './pontoTitular';
 import {EmailAuthProvider,reauthenticateWithCredential,sendPasswordResetEmail,signOut} from 'firebase/auth';
 import {httpsCallable} from 'firebase/functions';
@@ -18,8 +19,9 @@ export async function resumoLocalConta() {
 export const operarConta=dados=>httpsCallable(functions,'contaOperacao')(dados).then(r=>r.data);
 export async function confirmarIdentidade(senha) {
   const u=auth.currentUser;if(!u)throw Error('Entre na sua conta.');
-  if(!u.providerData.some(p=>p.providerId==='password'))throw Error('A confirmação deste provedor ainda não está disponível. Nenhuma solicitação foi enviada.');
-  await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,senha));
+  if(u.providerData.some(p=>p.providerId==='google.com')&&!senha)await reautenticarGoogle();
+  else if(u.providerData.some(p=>p.providerId==='password'))await executarAutenticacao(()=>reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,senha)));
+  else throw Error('Não foi possível confirmar este provedor. Nenhuma solicitação foi enviada.');
   await u.getIdToken(true);
   if(auth.currentUser?.uid!==u.uid)throw Error('A sessão mudou. Nenhuma solicitação foi enviada.');
   return u.uid;
