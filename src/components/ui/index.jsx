@@ -1,4 +1,5 @@
 export {Button,Card,InteractiveCard,Input,Select,SegmentedTabs,Accordion,LoadingState,Feedback} from './primitives';
+import {GrupoAtivoRotulo} from '../GrupoAtivo';
 import AvatarPerfil from '../AvatarPerfil';
 import {SegmentedTabs} from './primitives';
 import logo from '../../assets/ta-no-ponto.png';
@@ -19,7 +20,7 @@ export function SessionIdentity({user,sidebar=false}) {
   const nome=sessao.nome?.trim()||'Nome não informado';
   return <div className={`sessao-identidade${sidebar?' sessao-sidebar':''}`} aria-label={'Conectado como '+nome}><AvatarPerfil usuario={sessao}/><span className="sessao-dados"><strong>{nome}</strong><small>{({admin:'Administrador',funcionario:'Funcionário',consulta:'Consulta'})[sessao.role]||'Conta'}</small></span></div>;
 }
-export function PageHeader({ title, subtitle, children, back }) { return <header className="ui-header"><div className="ui-header-top">{back && <button type="button" className="icon-button" onClick={back} aria-label="Voltar"><Icon name="arrow" /></button>}<BrandMark /><AccountButton />{children && <div className="ui-header-actions">{children}</div>}</div><SessionIdentity /><div className="ui-header-context"><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div></header>; }
+export function PageHeader({ title, subtitle, children, back }) { return <header className="ui-header"><div className="ui-header-top">{back && <button type="button" className="icon-button" onClick={back} aria-label="Voltar"><Icon name="arrow" /></button>}<BrandMark /><GrupoAtivoRotulo /><AccountButton />{children && <div className="ui-header-actions">{children}</div>}</div><SessionIdentity /><div className="ui-header-context"><h1>{title}</h1>{subtitle && <p>{subtitle}</p>}</div></header>; }
 export function Badge({ children, tone = 'success', className='', ...props }) { return <span {...props} className={`ui-badge ${tone} ds-badge-${tone} ${className}`}>{children}</span>; }
 export function Segmented(props) { return <SegmentedTabs {...props} className={`ui-segmented ${props.className||''}`}/>; }
 export function Steps({ step }) { return <ol className="ui-steps" aria-label="Etapas da folha">{['Valores', 'Revisão', 'Fechamento'].map((nome, i) => <li key={nome} className={step >= i + 1 ? 'active' : ''} aria-current={step === i + 1 ? 'step' : undefined}><b>{i + 1}</b><span>{nome}</span></li>)}</ol>; }

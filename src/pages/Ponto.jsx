@@ -19,6 +19,7 @@ import {EM_ABERTO} from '../services/pontoFila';
 import {dataOperacional, agoraNoFusoPonto} from '../utils/dataPonto';
 import PratosDia from '../components/PratosDia';
 import { collection, doc } from '../services/dadosGrupo';
+import {GrupoAtivoRotulo} from '../components/GrupoAtivo';
 import { BrandMark, AccountButton, SessionIdentity, Badge, Icon } from '../components/ui';
 import { useState, useEffect, useMemo, useRef } from "react";
 import { login, logout } from "../services/auth";
@@ -678,7 +679,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   return (
     <div className="page-bg page-ponto ponto-corporate">
       <main className="page-shell">
-        <header className="ui-header ponto-cabecalho"><div className="ui-header-top"><BrandMark /><AccountButton /><div className="ui-header-actions">
+        <header className="ui-header ponto-cabecalho"><div className="ui-header-top"><BrandMark /><GrupoAtivoRotulo /><AccountButton /><div className="ui-header-actions">
           {podeVerAvisos && <div className="notificacoes-wrap">
             <button type="button" className="notificacoes-balao" aria-label={`${quantidadeNovasTarefas} notificações não lidas`} aria-expanded={notificacoesAbertas} onClick={() => setNotificacoesAbertas((aberta) => !aberta)}>
               <Icon name="bell" />
