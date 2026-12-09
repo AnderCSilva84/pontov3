@@ -1,6 +1,26 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const fonte=p=>fs.readFileSync(p,'utf8').replace(/import[\s\S]*?from ['"][^'"]+['"];?/g,'').replace(/export /g,'');
 
+test('redirect de reauth não envia exclusão; Google-only ignora senha autofill e conta vinculada aceita ambos',async()=>{
+ let google=0,password=0,calls=0,refresh=0;
+ const u={uid:'a',email:'fixture@example.invalid',providerData:[{providerId:'google.com'}],getIdToken:async()=>{refresh++;}};
+ const c={auth:{currentUser:u},functions:{},executarAutenticacao:fn=>fn(),reautenticarGoogle:async()=>{google++;return{redirect:true};},EmailAuthProvider:{credential:()=>({})},reauthenticateWithCredential:async()=>{password++;},criarRecuperacaoSenha:()=>{},sendPasswordResetEmail:()=>{},httpsCallable:()=>async()=>{calls++;return{data:{}};}};
+ vm.createContext(c);vm.runInContext(fonte('src/services/conta.js'),c);
+ await assert.rejects(c.solicitarExclusao(null,true),{code:'conta/redirect'});assert.equal(calls,0);assert.equal(refresh,0);
+ c.reautenticarGoogle=async()=>{google++;return u;};assert.equal(await c.confirmarIdentidade('autofill indevido'),u.uid);assert.equal(password,0);
+ u.providerData.push({providerId:'password'});await c.confirmarIdentidade();assert.equal(google,3);await c.confirmarIdentidade('senha');assert.equal(password,1);
+ u.providerData=[{providerId:'password'}];await c.confirmarIdentidade('senha');assert.equal(password,2);
+});
+
+test('primeiro acesso Google passa de cache para opções de grupo sem recarregar',async()=>{
+ const {estadoPerfil}=await import('../src/utils/googleAuth.js');let listener;const snaps=[],estados=[];
+ const u={uid:'novo',providerData:[{providerId:'google.com'}]};
+ const c={auth:{currentUser:u},onAuthStateChanged:(_a,f)=>{listener=f;return()=>{};},onSnapshot:(_d,_o,f)=>{snaps.push(f);return()=>{};},doc:(...a)=>a,db:{},definirGrupoAtual:()=>{},estadoPerfil,criarCadastroTitular:()=>({}),firebaseConfig:{projectId:'demo'},window:{dispatchEvent:()=>{}},Event};
+ vm.createContext(c);vm.runInContext(fonte('src/services/auth.js'),c);const stop=c.observeAuth(()=>{},s=>estados.push(s.estado));listener(u);
+ const missing=fromCache=>({exists:()=>false,metadata:{fromCache}});
+ snaps[0](missing(true));assert.equal(estados.at(-1),'carregando');snaps[0](missing(false));snaps[1](missing(true));assert.equal(estados.at(-1),'carregando');snaps[1](missing(false));assert.equal(estados.at(-1),'novo');stop();
+});
+
 test('Google-only confirma identidade sem senha e não envia operação após cancelamento ou troca',async()=>{
  let chamadas=0,confirmacoes=0,atualizacoes=0;const user={uid:'google-a',providerData:[{providerId:'google.com'}],getIdToken:async()=>{atualizacoes++;}};
  const c={auth:{currentUser:user},functions:{},executarAutenticacao:fn=>fn(),reautenticarGoogle:async()=>{confirmacoes++;},criarRecuperacaoSenha:()=>{},sendPasswordResetEmail:()=>{},httpsCallable:()=>async()=>{chamadas++;return{data:{}};}};

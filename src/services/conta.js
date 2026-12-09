@@ -16,10 +16,16 @@ export async function resumoLocalConta() {
   if(auth.currentUser?.uid!==uid||obterGrupoAtual()!==grupo)throw Error('A sessão mudou. Abra a tela novamente.');
   return resumo;
 }
-export const operarConta=dados=>httpsCallable(functions,'contaOperacao')(dados).then(r=>r.data);
+export const operarConta=dados=>httpsCallable(functions,'contaOperacao',{timeout:120000})(dados).then(r=>r.data);
 export async function confirmarIdentidade(senha) {
   const u=auth.currentUser;if(!u)throw Error('Entre na sua conta.');
-  if(u.providerData.some(p=>p.providerId==='google.com')&&!senha)await reautenticarGoogle();
+  const google=u.providerData.some(p=>p.providerId==='google.com');
+  const password=u.providerData.some(p=>p.providerId==='password');
+  if(google&&(!password||!senha)){
+    const resultado=await reautenticarGoogle();
+    // Redirect não é confirmação concluída. A volta exige novo gesto e consentimentos.
+    if(resultado?.redirect)throw Object.assign(Error('Conclua a confirmação Google e repita a ação e suas confirmações ao voltar.'),{code:'conta/redirect'});
+  }
   else if(u.providerData.some(p=>p.providerId==='password'))await executarAutenticacao(()=>reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,senha)));
   else throw Error('Não foi possível confirmar este provedor. Nenhuma solicitação foi enviada.');
   await u.getIdToken(true);
