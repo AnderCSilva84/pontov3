@@ -1,11 +1,14 @@
-.grupo-ativo-rotulo{display:grid;gap:2px;min-width:0;max-width:min(42vw,260px);color:var(--ds-text-primary);font-size:var(--ds-font-size-small);line-height:1.3}
-.grupo-ativo-rotulo>span{color:var(--ds-text-secondary);font-size:.75rem}
-.grupo-ativo-rotulo>strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.home-toolbar .home-brand{align-items:center;gap:var(--ds-space-3)}
-.home-toolbar .grupo-ativo-rotulo{max-width:calc(100% - 92px)}
+.grupo-ativo-rotulo{display:flex;gap:var(--ds-space-1);align-items:baseline;min-width:0;max-width:100%;margin-top:var(--ds-space-1);color:var(--ds-text-primary);font-size:var(--ds-font-size-small);line-height:var(--ds-line-height-body)}
+.grupo-ativo-rotulo>span{color:inherit;flex:none}
+.grupo-ativo-rotulo>strong{min-width:0;overflow-wrap:anywhere}
+.home-greeting>div{min-width:0;flex:1}
+.home-greeting .grupo-ativo-rotulo{color:var(--ds-text-on-action)}
+.home-greeting .grupo-ativo-rotulo>strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .minha-conta-resumo dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--ds-space-4);margin:var(--ds-space-4) 0}
 .minha-conta-resumo dl>div{min-width:0;padding:var(--ds-space-3);border-radius:var(--ds-radius-input);background:var(--ds-surface-subtle)}
 .minha-conta-resumo dt{color:var(--ds-text-secondary);font-size:var(--ds-font-size-small)}
 .minha-conta-resumo dd{margin:var(--ds-space-1) 0 0;color:var(--ds-text-primary);font-weight:600;overflow-wrap:anywhere}
-@media(max-width:560px){.minha-conta-resumo dl{grid-template-columns:minmax(0,1fr)}.grupo-ativo-rotulo{max-width:36vw}}
-@media(max-width:400px){.home-toolbar .home-brand{flex-direction:column;gap:var(--ds-space-1)}.home-toolbar .grupo-ativo-rotulo{max-width:100%}}
+.exclusao-fluxo{display:grid;gap:var(--ds-space-3)}
+.exclusao-fluxo h3{color:var(--ds-text-primary);font-size:var(--ds-font-size-section)}
+.exclusao-fluxo [role=status]{padding:var(--ds-space-3);border-radius:var(--ds-radius-input);background:var(--ds-surface-subtle);color:var(--ds-text-primary)}
+@media(max-width:560px){.minha-conta-resumo dl{grid-template-columns:minmax(0,1fr)}}

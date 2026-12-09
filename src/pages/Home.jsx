@@ -32,11 +32,11 @@ export default function Home({user, onNavigate}) {
       <header className="home-header">
         <div className="home-toolbar">
           <button type="button" className="home-icon-button" aria-label="Abrir menu" aria-expanded={menu} aria-controls="home-menu" onClick={()=>setMenu(!menu)}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M4 6h16M4 12h12M4 18h8"/></svg></button>
-          <div className="home-brand"><BrandMark/><GrupoAtivoRotulo/></div>
+          <div className="home-brand"><BrandMark/></div>
           {avisos?<button type="button" className="home-icon-button home-notifications" aria-label={novos?`Notificações, ${novos} não lidas`:'Notificações'} onClick={()=>onNavigate('/avisos')}><Icon name="bell"/>{novos>0&&<span className="home-unread"/>}</button>:<span/>}
         </div>
         {menu&&<div id="home-menu" className="home-menu" onKeyDown={e=>{if(e.key==='Escape')setMenu(false);}}><button type="button" onClick={()=>onNavigate('/conta')}>Minha conta</button>{itens.map(item=><button type="button" key={item.path} onClick={()=>onNavigate(item.path)}>{item.label}</button>)}<button type="button" onClick={()=>setMenu(false)}>Fechar menu</button></div>}
-        <div className="home-greeting"><button type="button" className="home-profile" aria-label="Minha conta" onClick={()=>onNavigate('/conta')}><AvatarPerfil usuario={user}/></button><div><h1>Olá, {nome}!</h1><p>Vamos organizar seu dia?</p></div></div>
+        <div className="home-greeting"><button type="button" className="home-profile" aria-label="Minha conta" onClick={()=>onNavigate('/conta')}><AvatarPerfil usuario={user}/></button><div><h1>Olá, {nome}!</h1><p>Vamos organizar seu dia?</p><GrupoAtivoRotulo/></div></div>
       </header>
       <section className="home-modules" aria-label="Módulos disponíveis">{itens.map(item=><button type="button" className="home-module" key={item.path} onClick={()=>onNavigate(item.path)}><span style={{color:item.color}}><Icon name={item.icon}/></span><span>{item.label}</span></button>)}</section>
     </main>

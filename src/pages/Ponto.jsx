@@ -679,7 +679,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   return (
     <div className="page-bg page-ponto ponto-corporate">
       <main className="page-shell">
-        <header className="ui-header ponto-cabecalho"><div className="ui-header-top"><BrandMark /><GrupoAtivoRotulo /><AccountButton /><div className="ui-header-actions">
+        <header className="ui-header ponto-cabecalho"><div className="ui-header-top"><BrandMark /><AccountButton /><div className="ui-header-actions">
           {podeVerAvisos && <div className="notificacoes-wrap">
             <button type="button" className="notificacoes-balao" aria-label={`${quantidadeNovasTarefas} notificações não lidas`} aria-expanded={notificacoesAbertas} onClick={() => setNotificacoesAbertas((aberta) => !aberta)}>
               <Icon name="bell" />
@@ -687,7 +687,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
             </button>
             {notificacoesAbertas && <PainelNotificacoes itens={notificacoes} fechar={() => setNotificacoesAbertas(false)} marcarLidas={marcarNotificacoesComoLidas}/>}
           </div>}
-        </div></div><SessionIdentity /><section className="ponto-identidade" aria-label="Identificação da funcionária"><AvatarPerfil className="ponto-avatar" usuario={user?.funcionarioId===funcionarioId && ['funcionario','funcionaria'].includes(user?.role)?{...user,nome:nomeExibicao}:{...funcionarioNome,nome:nomeExibicao}}/><div className="ponto-identidade-nome"><span className="ponto-identidade-rotulo">Registro de ponto</span><h1>{nomeExibicao}</h1></div><div className="ponto-identidade-data"><Icon name="clock" /><span>{dataHojeExibicao}</span></div></section></header>
+        </div></div><SessionIdentity /><section className="ponto-identidade" aria-label="Identificação da funcionária"><AvatarPerfil className="ponto-avatar" usuario={user?.funcionarioId===funcionarioId && ['funcionario','funcionaria'].includes(user?.role)?{...user,nome:nomeExibicao}:{...funcionarioNome,nome:nomeExibicao}}/><div className="ponto-identidade-nome"><span className="ponto-identidade-rotulo">Registro de ponto</span><h1>{nomeExibicao}</h1><GrupoAtivoRotulo/></div><div className="ponto-identidade-data"><Icon name="clock" /><span>{dataHojeExibicao}</span></div></section></header>
 
         {administrador && <section className="card"><label className="field"><span>Funcionária</span><select value={funcionarioConsulta} onChange={e => setFuncionarioConsulta(e.target.value)}><option value="">Selecione</option>{funcionariosPonto.map(f => <option key={f.id} value={f.id}>{f.nome}</option>)}</select></label></section>}
         {administrador&&funcionarioId&&<PontoAjuste key={funcionarioId} funcionarioId={funcionarioId} nome={nomeExibicao}/>}

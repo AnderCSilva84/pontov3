@@ -1,6 +1,13 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const fonte=p=>fs.readFileSync(p,'utf8').replace(/import[\s\S]*?from ['"][^'"]+['"];?/g,'').replace(/export /g,'');
 
+test('protocolo confirmado persiste como solicitação pendente, sem afirmar exclusão concluída',async()=>{
+ const storage=new Map(),u={uid:'google-protocolo',providerData:[{providerId:'google.com'}],getIdToken:async()=>{}};
+ const c={auth:{currentUser:u},functions:{},executarAutenticacao:fn=>fn(),reautenticarGoogle:async()=>u,criarRecuperacaoSenha:()=>{},sendPasswordResetEmail:()=>{},obterGrupoAtual:()=>null,filaPonto:{listarConta:async()=>[]},resumirPendencias:()=>({}),listarTentativasTitular:()=>[],httpsCallable:()=>async()=>({data:{solicitacao:{protocolo:u.uid,status:'aguardando_analise'}}}),sessionStorage:{setItem:(k,v)=>storage.set(k,v),getItem:k=>storage.get(k)}};
+ vm.createContext(c);vm.runInContext(fonte('src/services/conta.js'),c);await c.solicitarExclusao(null,true);
+ assert.equal(c.lerReciboExclusao().protocolo,u.uid);assert.equal(c.lerReciboExclusao().status,'aguardando_analise');assert.equal(storage.size,1);
+});
+
 test('redirect de reauth não envia exclusão; Google-only ignora senha autofill e conta vinculada aceita ambos',async()=>{
  let google=0,password=0,calls=0,refresh=0;
  const u={uid:'a',email:'fixture@example.invalid',providerData:[{providerId:'google.com'}],getIdToken:async()=>{refresh++;}};

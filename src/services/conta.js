@@ -37,7 +37,9 @@ export async function solicitarExclusao(senha,confirmacao) {
   const uid=await confirmarIdentidade(senha);let pendencias;
   try{pendencias=await resumoLocalConta();}catch{pendencias=null;}
   if(auth.currentUser?.uid!==uid)throw Error('A sessão mudou.');
-  return operarConta({acao:'solicitar',confirmacao:true,pendencias});
+  const r=await operarConta({acao:'solicitar',confirmacao:true,pendencias});
+  if(auth.currentUser?.uid===uid&&r.solicitacao?.protocolo===uid)guardarRecibo({protocolo:uid,status:r.solicitacao.status});
+  return r;
 }
 export async function transferirAdministracao(senha,destinatario) {
   const uid=await confirmarIdentidade(senha);
