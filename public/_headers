@@ -4,3 +4,6 @@
   Cache-Control: public, max-age=0, must-revalidate
 /apple-touch-icon-ta-no-ponto-v1.png
   Cache-Control: public, max-age=0, must-revalidate
+
+/__/auth/*
+  Cache-Control: no-store

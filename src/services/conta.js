@@ -1,3 +1,4 @@
+import {reautenticarGoogle,executarAutenticacao} from './googleAuth';
 import { listarTentativasTitular, reconciliarTerminaisConta } from './pontoTitular';
 import {EmailAuthProvider,reauthenticateWithCredential,sendPasswordResetEmail,signOut} from 'firebase/auth';
 import {httpsCallable} from 'firebase/functions';
@@ -15,11 +16,18 @@ export async function resumoLocalConta() {
   if(auth.currentUser?.uid!==uid||obterGrupoAtual()!==grupo)throw Error('A sessão mudou. Abra a tela novamente.');
   return resumo;
 }
-export const operarConta=dados=>httpsCallable(functions,'contaOperacao')(dados).then(r=>r.data);
+export const operarConta=dados=>httpsCallable(functions,'contaOperacao',{timeout:120000})(dados).then(r=>r.data);
 export async function confirmarIdentidade(senha) {
   const u=auth.currentUser;if(!u)throw Error('Entre na sua conta.');
-  if(!u.providerData.some(p=>p.providerId==='password'))throw Error('A confirmação deste provedor ainda não está disponível. Nenhuma solicitação foi enviada.');
-  await reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,senha));
+  const google=u.providerData.some(p=>p.providerId==='google.com');
+  const password=u.providerData.some(p=>p.providerId==='password');
+  if(google&&(!password||!senha)){
+    const resultado=await reautenticarGoogle();
+    // Redirect não é confirmação concluída. A volta exige novo gesto e consentimentos.
+    if(resultado?.redirect)throw Object.assign(Error('Conclua a confirmação Google e repita a ação e suas confirmações ao voltar.'),{code:'conta/redirect'});
+  }
+  else if(u.providerData.some(p=>p.providerId==='password'))await executarAutenticacao(()=>reauthenticateWithCredential(u,EmailAuthProvider.credential(u.email,senha)));
+  else throw Error('Não foi possível confirmar este provedor. Nenhuma solicitação foi enviada.');
   await u.getIdToken(true);
   if(auth.currentUser?.uid!==u.uid)throw Error('A sessão mudou. Nenhuma solicitação foi enviada.');
   return u.uid;
@@ -29,7 +37,9 @@ export async function solicitarExclusao(senha,confirmacao) {
   const uid=await confirmarIdentidade(senha);let pendencias;
   try{pendencias=await resumoLocalConta();}catch{pendencias=null;}
   if(auth.currentUser?.uid!==uid)throw Error('A sessão mudou.');
-  return operarConta({acao:'solicitar',confirmacao:true,pendencias});
+  const r=await operarConta({acao:'solicitar',confirmacao:true,pendencias});
+  if(auth.currentUser?.uid===uid&&r.solicitacao?.protocolo===uid)guardarRecibo({protocolo:uid,status:r.solicitacao.status});
+  return r;
 }
 export async function transferirAdministracao(senha,destinatario) {
   const uid=await confirmarIdentidade(senha);

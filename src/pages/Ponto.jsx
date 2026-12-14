@@ -1,5 +1,5 @@
+import EntradaAcesso from '../components/EntradaAcesso';
 import {LoadingState} from '../components/ui/primitives';
-import AuthBrand from '../components/AuthBrand';
 import '../styles/entrada-corporate.css';
 import modulos from '../../functions/permissoes-modulos.cjs';
 import { cadastroPontoSelecionado } from '../utils/cadastroPonto';
@@ -8,7 +8,6 @@ import PontoAcompanhamento from '../components/PontoAcompanhamento';
 import AvatarPerfil from '../components/AvatarPerfil';
 import PainelNotificacoes from '../components/PainelNotificacoes';
 import { dataExibicao } from '../utils/datasExibicao.js';
-import SenhaInput from '../components/SenhaInput';
 import useResumoPonto from '../components/useResumoPonto';
 import PontoAjuste from '../components/PontoAjuste';
 import RelogioPonto from '../components/RelogioPonto';
@@ -20,6 +19,7 @@ import {EM_ABERTO} from '../services/pontoFila';
 import {dataOperacional, agoraNoFusoPonto} from '../utils/dataPonto';
 import PratosDia from '../components/PratosDia';
 import { collection, doc } from '../services/dadosGrupo';
+import {GrupoAtivoRotulo} from '../components/GrupoAtivo';
 import { BrandMark, AccountButton, SessionIdentity, Badge, Icon } from '../components/ui';
 import { useState, useEffect, useMemo, useRef } from "react";
 import { login, logout } from "../services/auth";
@@ -639,57 +639,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
   }
 
   if (!user) {
-    return (
-      <div className="page-bg page-ponto ponto-corporate entrada-corporate auth-corporate">
-        <main className="page-shell auth-layout">
-          <header><AuthBrand contexto="Registro de ponto"/></header>
-
-          <section className="card status-card">
-            <h2>Entrar no ponto</h2>
-            <details className="auth-nota"><summary>Sobre registros offline</summary><p className="text-muted">Para reconciliar tentativas salvas, conecte-se e entre na mesma conta e grupo. Sem recuperar o contexto da jornada nesta abertura, não é possível capturar outro ponto offline.</p></details>
-            <p className="text-muted">
-              Entre com seu email e senha para acessar suas marcacoes, banco de horas e horarios.
-            </p>
-
-            <form className="admin-login-form" onSubmit={handleLogin}>
-              <label className="field">
-                <span>Email</span>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  autoComplete="email"
-                  placeholder="email@empresa.com"
-                  required
-                />
-              </label>
-
-              <label className="field">
-                <span>Senha</span>
-                <SenhaInput
-                  value={senha}
-                  onChange={(event) => setSenha(event.target.value)}
-                  autoComplete="current-password"
-                  placeholder="Digite sua senha"
-                  required
-                />
-              </label>
-
-              {erroLogin && <p className="mensagem erro">{erroLogin}</p>}
-              <p className="text-muted">Ao entrar, o celular poderá pedir permissão para os avisos do app.</p>
-              <div className="login-acoes"><button type="button" className="btn btn-secondary" onClick={() => onNavigate('/cadastro')}>Criar minha conta e grupo</button>
-              <button type="button" className="btn btn-secondary" onClick={() => onNavigate('/recuperar-senha')}>Esqueci minha senha</button></div>
-
-              <button type="submit" className="btn btn-primary" disabled={loadingLogin}>
-                {loadingLogin ? <span className="auth-submit-busy"><span className="ds-spinner" aria-hidden="true"/>Entrando...</span> : "Entrar"}
-              </button>
-            </form>
-          </section>
-        </main>
-
-        <BottomNav activePath={rotaAtual} onNavigate={onNavigate} user={user} />
-      </div>
-    );
+    return <EntradaAcesso email={email} senha={senha} setEmail={setEmail} setSenha={setSenha} erro={erroLogin} ocupado={loadingLogin} onSubmit={handleLogin} onNavigate={onNavigate}/>;
   }
 
   if (user && !podeAcessarPonto) {
@@ -737,7 +687,7 @@ export default function Ponto({ user, onNavigate, rotaAtual }) {
             </button>
             {notificacoesAbertas && <PainelNotificacoes itens={notificacoes} fechar={() => setNotificacoesAbertas(false)} marcarLidas={marcarNotificacoesComoLidas}/>}
           </div>}
-        </div></div><SessionIdentity /><section className="ponto-identidade" aria-label="Identificação da funcionária"><AvatarPerfil className="ponto-avatar" usuario={user?.funcionarioId===funcionarioId && ['funcionario','funcionaria'].includes(user?.role)?{...user,nome:nomeExibicao}:{...funcionarioNome,nome:nomeExibicao}}/><div className="ponto-identidade-nome"><span className="ponto-identidade-rotulo">Registro de ponto</span><h1>{nomeExibicao}</h1></div><div className="ponto-identidade-data"><Icon name="clock" /><span>{dataHojeExibicao}</span></div></section></header>
+        </div></div><SessionIdentity /><section className="ponto-identidade" aria-label="Identificação da funcionária"><AvatarPerfil className="ponto-avatar" usuario={user?.funcionarioId===funcionarioId && ['funcionario','funcionaria'].includes(user?.role)?{...user,nome:nomeExibicao}:{...funcionarioNome,nome:nomeExibicao}}/><div className="ponto-identidade-nome"><span className="ponto-identidade-rotulo">Registro de ponto</span><h1>{nomeExibicao}</h1><GrupoAtivoRotulo/></div><div className="ponto-identidade-data"><Icon name="clock" /><span>{dataHojeExibicao}</span></div></section></header>
 
         {administrador && <section className="card"><label className="field"><span>Funcionária</span><select value={funcionarioConsulta} onChange={e => setFuncionarioConsulta(e.target.value)}><option value="">Selecione</option>{funcionariosPonto.map(f => <option key={f.id} value={f.id}>{f.nome}</option>)}</select></label></section>}
         {administrador&&funcionarioId&&<PontoAjuste key={funcionarioId} funcionarioId={funcionarioId} nome={nomeExibicao}/>}

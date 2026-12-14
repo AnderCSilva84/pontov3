@@ -1,3 +1,5 @@
+import {executarAutenticacao,googleOcupado,limparSelecaoGoogle} from './googleAuth';
+import {estadoPerfil} from '../utils/googleAuth';
 import { listarTentativasTitular } from './pontoTitular';
 import {
   signInWithEmailAndPassword,
@@ -21,13 +23,16 @@ const cadastrosPendentes = new Map();
 
 // Login
 export async function login(email, password) {
-  if (!ambiente.teste) await solicitarPermissaoPushNoLogin();
-  const userCredential = await signInWithEmailAndPassword(auth, email, password);
-  return userCredential.user;
+  return executarAutenticacao(async()=>{
+    if (!ambiente.teste) await solicitarPermissaoPushNoLogin();
+    const userCredential = await signInWithEmailAndPassword(auth, email, password);
+    return userCredential.user;
+  });
 }
 
 // Logout
 export async function logout() {
+  if(googleOcupado())return false;
   const dono=auth.currentUser?.uid;
   if(auth.currentUser){
     const grupo=obterGrupoAtual();
@@ -44,58 +49,39 @@ export async function logout() {
   if(dono)try{await (await import('./pdfArquivos')).limparPdfsConta(dono);}catch{/* Sem apagar pendências ou impedir a saída; limpeza local retoma no próximo evento. */}
   try { await suspenderPushLocal(); }
   catch { console.warn("Não foi possível concluir a revogação local dos avisos. Revise a permissão de notificações deste navegador."); }
-  finally { if(auth.currentUser?.uid===dono)await signOut(auth); }
+  finally { if(auth.currentUser?.uid===dono){await signOut(auth);await limparSelecaoGoogle();} }
 }
 
 // Observador de login
-export function observeAuth(callback) {
-  let versao = 0;
-  let pararPerfil;
-  let pararVinculo;
-  let versaoVinculo = 0;
-  let ultimaConta;
-  const pararAuth = onAuthStateChanged(auth, (user) => {
+export function observeAuth(callback, aoEstado=()=>{}) {
+  let versao=0,versaoVinculo=0,pararPerfil,pararVinculo,ultimaConta;
+  const pararAuth=onAuthStateChanged(auth,user=>{
     const conta=user?.uid||null;
     if(ultimaConta!==undefined&&ultimaConta!==conta)window.dispatchEvent(new Event('ap1303-central-sessao'));
-    ultimaConta=conta;
-    const atual = ++versao;
-    pararPerfil?.();
-    pararVinculo?.();
-    if (!user) {
-      definirGrupoAtual(null);
-      callback(null);
-      return;
-    }
-
-    callback(undefined);
-    pararVinculo = onSnapshot(doc(db, 'vinculosUsuarios', user.uid), vinculo => {
-      if (atual !== versao) return;
-      if(auth.currentUser?.uid!==user.uid)return;
-      callback(undefined);
-      const vinculoAtual = ++versaoVinculo;
-      pararPerfil?.();
-      // Ausência no cache offline não comprova ausência de vínculo no servidor.
-      // Não cair no legado nem encerrar o contexto da notificação antes da resposta.
-      if (!vinculo.exists() && vinculo.metadata?.fromCache) return;
-      const grupoId = vinculo.exists() ? vinculo.data().grupoId : null;
-      if (vinculo.exists() && (vinculo.data().ativo === false || typeof grupoId !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(grupoId))) { definirGrupoAtual(null); callback(null); return; }
+    ultimaConta=conta;const atual=++versao;pararPerfil?.();pararVinculo?.();
+    const contexto={uid:user?.uid,nome:user?.displayName||'',email:user?.email||'',google:!!user?.providerData?.some(p=>p.providerId==='google.com')};
+    const estado=valor=>aoEstado({...contexto,estado:valor});
+    if(!user){definirGrupoAtual(null);estado('desconectado');callback(null);return;}
+    estado('carregando');callback(undefined);
+    pararVinculo=onSnapshot(doc(db,'vinculosUsuarios',user.uid),{includeMetadataChanges:true},vinculo=>{
+      if(atual!==versao||auth.currentUser?.uid!==user.uid)return;
+      const vinculoAtual=++versaoVinculo;pararPerfil?.();estado('carregando');callback(undefined);
+      if(!vinculo.exists()&&vinculo.metadata?.fromCache)return;
+      const dados=vinculo.exists()?vinculo.data():null,grupoId=dados?.grupoId||null;
+      if(dados&&(dados.ativo===false||typeof grupoId!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(grupoId))){definirGrupoAtual(null);estado('bloqueado');callback(null);return;}
       definirGrupoAtual(grupoId);
-      const ref = grupoId ? doc(db, 'grupos', grupoId, 'users', user.uid) : doc(db, 'users', user.uid);
-      pararPerfil = onSnapshot(ref, userDoc => {
-      if (atual !== versao || vinculoAtual !== versaoVinculo || auth.currentUser?.uid !== user.uid) return;
-      if (!userDoc.exists() && userDoc.metadata?.fromCache) { callback(undefined); return; }
-      if (!userDoc.exists() || userDoc.data().ativo === false) {
-        callback(null);
-        return;
-      }
-      callback({ ...userDoc.data(), uid: user.uid, grupoId });
-    }, error => {
-      console.error("Falha ao carregar perfil de acesso:", error.code);
-      if (atual === versao && vinculoAtual === versaoVinculo) callback(null);
-      });
-    }, () => { if (atual === versao) { versaoVinculo++;pararPerfil?.();definirGrupoAtual(null); callback(null); } });
+      const ref=grupoId?doc(db,'grupos',grupoId,'users',user.uid):doc(db,'users',user.uid);
+      pararPerfil=onSnapshot(ref,{includeMetadataChanges:true},perfil=>{
+        if(atual!==versao||vinculoAtual!==versaoVinculo||auth.currentUser?.uid!==user.uid)return;
+        const p=perfil.exists()?perfil.data():null;
+        const valor=estadoPerfil({...contexto,vinculo:dados,perfil:p,cacheVinculo:vinculo.metadata?.fromCache,cachePerfil:perfil.metadata?.fromCache});
+        estado(valor);
+        if(valor==='carregando'){callback(undefined);return;}
+        callback(valor==='ativo'?{...p,uid:user.uid,grupoId}:null);
+      },()=>{if(atual===versao&&vinculoAtual===versaoVinculo){estado('erro');callback(null);}});
+    },()=>{if(atual===versao){versaoVinculo++;pararPerfil?.();definirGrupoAtual(null);estado('erro');callback(null);}});
   });
-  return () => { versao++; pararPerfil?.(); pararVinculo?.(); pararAuth(); };
+  return()=>{versao++;pararPerfil?.();pararVinculo?.();pararAuth();};
 }
 
 export async function criarUsuario({ nome, email, senha, role, criadoPor, funcionarioId }) {

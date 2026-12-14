@@ -33,7 +33,7 @@ test('sincronia distingue conexão, armazenamento e pendências sem declarar con
 });
 test('página real preserva gates e botão de registro enquanto carrega',()=>{
  const render=user=>renderToStaticMarkup(h(Modulo,{user,rotaAtual:'/ponto',onNavigate:()=>{}}));
- assert.match(render(null),/Entrar no ponto/);
+ assert.match(render(null),/Entrar no Tá no Ponto/);
  assert.match(render({uid:'u1',role:'consulta'}),/Acesso restrito/);
  assert.match(render({uid:'u1',role:'admin'}),/Acompanhamento de ponto/);
  const funcionario=render({uid:'u1',role:'funcionario',funcionarioId:'f1'});assert.match(funcionario,/ponto-action[^>]*|disabled/);assert.match(funcionario,/Aguardando consulta/);
@@ -45,7 +45,9 @@ test('AST preserva handlers, efeitos, cálculos e operações da base',()=>{
   // Apenas os metadados de foto foram adicionados à projeção existente.
   // A cadeia snapshot -> avatar -> consulta tem regressão específica própria.
   const semMetadadosFoto=fs.readFileSync(file,'utf8').replace(/,\s*fotoPerfilUid: d\.id, temFotoPerfil: perfil\.temFotoPerfil, fotoPerfilVersao: perfil\.fotoPerfilVersao,\s*/,'');
-  const before=collect(execFileSync('git',['show',`1b848b0:${file}`],{encoding:'utf8'})),now=collect(semMetadadosFoto);
+  function semEntrada(source){if(file!=='src/pages/Ponto.jsx')return source;const ast=parse(source,{sourceType:'module',plugins:['jsx']});const fn=ast.program.body.find(n=>n.declaration?.id?.name==='Ponto').declaration;const ramo=fn.body.body.find(n=>n.type==='IfStatement'&&n.test.type==='UnaryExpression'&&n.test.operator==='!'&&n.test.argument?.name==='user');assert.ok(ramo);return source.slice(0,ramo.start)+'if(!user){return null;}'+source.slice(ramo.end);}
+  // A renderização da entrada aprovada tem cobertura própria; ponto autenticado/handlers permanecem congelados.
+  const before=collect(semEntrada(execFileSync('git',['show',`1b848b0:${file}`],{encoding:'utf8'}))),now=collect(semEntrada(semMetadadosFoto));
   for(const [name,body]of before.funcs)assert.equal(now.funcs.get(name),body,name);
   assert.deepEqual(now.handlers,before.handlers,`${file}: handlers`);assert.deepEqual(now.calls,before.calls,`${file}: consultas/efeitos`);assert.deepEqual(now.calculos,before.calculos,`${file}: cálculos`);
  }

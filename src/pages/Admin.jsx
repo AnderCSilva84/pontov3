@@ -1,5 +1,5 @@
+import EntradaAcesso from '../components/EntradaAcesso';
 import {LoadingState} from '../components/ui/primitives';
-import AuthBrand from '../components/AuthBrand';
 import '../styles/entrada-corporate.css';
 import { jornadasParaExibicao, removerProgramacaoFutura } from '../utils/programacaoJornada';
 import { avisarAcao } from '../utils/feedbackAcao';
@@ -1360,46 +1360,7 @@ export default function Admin({ user, onNavigate, rotaAtual }) {
   });
 
   if (!user) {
-    return (
-      <div className="page-bg admin-bg entrada-corporate auth-corporate">
-        <main className="page-shell admin-shell auth-layout">
-          <header><AuthBrand contexto="Escritório"/></header>
-          <section className="card admin-login-card">
-            <h2>Acesso ao sistema</h2>
-            <p className="text-muted">Entre com seu email e senha para acessar o painel.</p>
-            <form className="admin-login-form" onSubmit={handleAdminLogin}>
-              <label className="field">
-                <span>Email</span>
-                <input
-                  type="email"
-                  value={adminEmail}
-                  onChange={(event) => setAdminEmail(event.target.value)}
-                  placeholder="Digite seu email"
-                  autoComplete="email"
-                  required
-                />
-              </label>
-              <label className="field">
-                <span>Senha</span>
-                <SenhaInput
-                  value={adminSenha}
-                  onChange={(event) => setAdminSenha(event.target.value)}
-                  placeholder="Digite sua senha"
-                  autoComplete="current-password"
-                  required
-                />
-              </label>
-              {adminErro && <p role="alert" className="mensagem erro">{adminErro}</p>}
-              <button type="button" className="compras-link" onClick={() => onNavigate('/recuperar-senha')}>Esqueci minha senha</button>
-              <p className="text-muted">Ao entrar, o celular poderá pedir permissão para os avisos do app.</p>
-              <button type="submit" className="btn btn-primary" disabled={adminLoading}>
-                {adminLoading ? <span className="auth-submit-busy"><span className="ds-spinner" aria-hidden="true"/>Entrando...</span> : "Entrar"}
-              </button>
-            </form>
-          </section>
-        </main>
-      </div>
-    );
+    return <EntradaAcesso email={adminEmail} senha={adminSenha} setEmail={setAdminEmail} setSenha={setAdminSenha} erro={adminErro} ocupado={adminLoading} onSubmit={handleAdminLogin} onNavigate={onNavigate}/>;
   }
 
   if (!podeConsultarSistema) {

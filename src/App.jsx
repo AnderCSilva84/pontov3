@@ -1,3 +1,8 @@
+import {IdentidadeGrupoProvider} from './components/GrupoAtivo';
+import {retomarGoogleRedirect} from './services/googleAuth';
+import {mensagemGoogle} from './utils/googleAuth';
+import {logout} from './services/auth';
+import CadastroGoogle from './pages/CadastroGoogle';
 import {LoadingState} from './components/ui/primitives';
 import FeedbackAcao from './components/FeedbackAcao';
 import AcessoRecurso from './components/AcessoRecurso';
@@ -145,10 +150,15 @@ function AppConteudo({ user }) {
 
 export default function App() {
   const [user, setUser] = useState(undefined);
+  const [acesso,setAcesso]=useState({estado:'carregando'}),[erroGoogle,setErroGoogle]=useState('');
+  useEffect(()=>{let vivo=true;retomarGoogleRedirect().then(aviso=>{if(vivo&&aviso)setErroGoogle(aviso);}).catch(e=>{if(vivo)setErroGoogle(mensagemGoogle(e));});return()=>{vivo=false;};},[]);
   useEffect(()=>nativo()?conectarCicloMobile({app:AppNativo,janela:window,documento:document}):undefined,[]);
   useEffect(()=>{if(import.meta.env.PROD)registrarShell().catch(()=>{});},[user?.uid]);
-  useEffect(() => observeAuth(setUser), []);
+  useEffect(() => observeAuth(setUser,info=>{setAcesso(info);if(info.estado==='ativo')setErroGoogle('');}), []);
   const chave = `${user?.uid || 'visitante'}:${user?.grupoId || 'legado'}`;
   const demo=user?.grupoId==='demo_play_ap1303_v1';
-  return <SessaoContext.Provider value={user}><FeedbackAcao key={"feedback:"+chave}/><AvisosNovosProvider key={"avisos:"+chave} user={user}>{demo&&<aside className="demo-faixa" role="status"><strong>DEMONSTRAÇÃO · Dados fictícios</strong><button className="demo-acao" onClick={()=>{window.history.pushState({}, "", "/demonstracao");window.dispatchEvent(new PopStateEvent("popstate"));}}>Simular ponto sem GPS</button></aside>}{ambiente.teste && <div className="ambiente-teste" role="status">TESTE · {ambiente.destino}{nativo()?' · Offline nativo em validação':''}</div>}{user && recursosWeb() && !ambiente.teste && <NotificacoesPush key={"push-web:"+chave} uid={user.uid} />}{androidPush() && <NotificacoesAndroid user={user} />}<RotaCarregamento key={"rota:"+chave}><Suspense fallback={<main className="page-shell"><LoadingState skeleton>Carregando módulo…</LoadingState></main>}><AppConteudo key={chave} user={user} /></Suspense></RotaCarregamento></AvisosNovosProvider></SessaoContext.Provider>;
+  const contaDireta=normalizarRota(window.location.pathname)==='/conta';
+  if(acesso.estado==='novo'&&!contaDireta)return <CadastroGoogle key={acesso.uid} sessao={acesso}/>;
+  if(['bloqueado','erro'].includes(acesso.estado)&&!contaDireta)return <main className="page-shell"><section className="card"><h1>Confira o acesso à sua conta</h1><p>Não foi possível confirmar um perfil ativo. Seu grupo e histórico foram preservados.</p><button className="btn btn-secondary" onClick={()=>window.location.reload()}>Tentar novamente</button><button className="btn btn-secondary" onClick={()=>logout()}>Sair desta conta</button></section></main>;
+  return <SessaoContext.Provider value={user}><IdentidadeGrupoProvider user={user}>{erroGoogle&&<p role="status" className="google-feedback">{erroGoogle}</p>}<FeedbackAcao key={"feedback:"+chave}/><AvisosNovosProvider key={"avisos:"+chave} user={user}>{demo&&<aside className="demo-faixa" role="status"><strong>DEMONSTRAÇÃO · Dados fictícios</strong><button className="demo-acao" onClick={()=>{window.history.pushState({}, "", "/demonstracao");window.dispatchEvent(new PopStateEvent("popstate"));}}>Simular ponto sem GPS</button></aside>}{ambiente.teste && <div className="ambiente-teste" role="status">TESTE · {ambiente.destino}{nativo()?' · Offline nativo em validação':''}</div>}{user && recursosWeb() && !ambiente.teste && <NotificacoesPush key={"push-web:"+chave} uid={user.uid} />}{androidPush() && <NotificacoesAndroid user={user} />}<RotaCarregamento key={"rota:"+chave}><Suspense fallback={<main className="page-shell"><LoadingState skeleton>Carregando módulo…</LoadingState></main>}><AppConteudo key={chave} user={user} /></Suspense></RotaCarregamento></AvisosNovosProvider></IdentidadeGrupoProvider></SessaoContext.Provider>;
 }

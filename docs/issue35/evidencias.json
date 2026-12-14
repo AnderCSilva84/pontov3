@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-08",
+  "timezone": "America/Fortaleza",
+  "base": "0795b8bc747598b3cdb5fe51b17cb08316dab229",
+  "branch": "diagnostico/issue35-google",
+  "scope": "diagnostico e proposta visual isolada; sem implementacao",
+  "firebaseJsLockVersion": "12.10.0",
+  "capacitorCoreLockVersion": "8.5.3",
+  "finalProject": "ponto-app-1c55a",
+  "finalPackage": "br.dev.acstech.ap1303",
+  "firebaseAndroidShaReadOnly": {
+    "command": "apps:android:sha:list --project ponto-app-1c55a",
+    "status": "success",
+    "registered": [
+      {
+        "type": "SHA_256",
+        "value": "d000f2d0df9ac8df6d0f1b1bcf2ea8f01c09f53e9c3dcfc837c9437691156734",
+        "identifiedAs": "upload conforme documentacao existente"
+      }
+    ],
+    "sha1Registered": false,
+    "playAppSigningCertificateVerified": false
+  },
+  "finalLocalGoogleServices": {
+    "projectAndPackageConfirmed": true,
+    "oauthClients": 0,
+    "configurationFilesCopied": false
+  },
+  "notVerifiedRemotely": [
+    "Google provider e politica de contas por email",
+    "OAuth web/server client e consentimento",
+    "Dominios autorizados",
+    "App Check e enforcement"
+  ],
+  "preview": {
+    "file": "proposta-login.html",
+    "googleIconSource": "https://developers.google.com/static/identity/images/g-logo.png",
+    "widthsChecked": [320, 390, 1440],
+    "horizontalOverflow": false,
+    "imagesLoaded": true,
+    "primaryButtonsMin44px": true,
+    "screenshot390VisuallyInspected": true,
+    "ownerApproval": "pending",
+    "realAuthentication": false
+  },
+  "functionalTestsRun": false,
+  "commercialChanges": false,
+  "deployOrPackaging": false
+}
