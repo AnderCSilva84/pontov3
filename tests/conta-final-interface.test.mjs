@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {createServer} from 'vite';import {createElement as h} from 'react';import {renderToStaticMarkup} from 'react-dom/server';import fs from 'node:fs';
 import homeConfig from '../docs/design-system/home-preview.config.mjs';
 test('fluxo progressivo e cabeçalho com grupo extenso, sem ações fora de contexto',async()=>{
- const fixture={name:'final-fixture',enforce:'pre',resolveId(id){if(/services\/firebase(?:\.js)?$/.test(id))return '\0final-firebase';},load(id){if(id==='\0final-firebase')return 'export const auth={currentUser:{uid:"fixture"}},db={},functions={},firebaseConfig={},ambiente={};';}};
+ const fixture={name:'final-fixture',enforce:'pre',transform(_code,id){if(id.replaceAll('\\','/').endsWith('/src/services/firebase.js'))return 'export const auth={currentUser:{uid:"fixture"}},db={},functions={},firebaseConfig={},ambiente={};';}};
  const server=await createServer({configFile:false,plugins:[fixture,...homeConfig.plugins],optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false},appType:'custom'});
  try{
   const {default:Exclusao}=await server.ssrLoadModule('/src/components/ExclusaoConta.jsx');const {default:Home}=await server.ssrLoadModule('/src/pages/Home.jsx');
@@ -14,6 +14,8 @@ test('fluxo progressivo e cabeçalho com grupo extenso, sem ações fora de cont
   const offline=render({resumo:{onlineIncerto:1,offlineNaoEnviado:2}});assert.match(offline,/Conferir registros enviados/);assert.match(offline,/Descartar somente/);assert.doesNotMatch(offline,/Excluir definitivamente/);
   const processamento=render({pedido:{...base.pedido,status:'processando'}});assert.match(processamento,/acompanhando/);assert.doesNotMatch(processamento,/Excluir definitivamente|type="password"/);
   assert.match(render({pedido:{...base.pedido,motivos:['transferir_titularidade']}}),/único integrante ativo/);
+  assert.match(render({pedido:{...base.pedido,motivos:['transferir_titularidade']}}),/Confirmar novamente sua identidade não resolve a pendência de titularidade/);
+  assert.doesNotMatch(google,/prepare outro administrador/);
   assert.doesNotMatch(render({pedido:{...base.pedido,motivos:['transferir_titularidade']},admins:[{uid:'outro',nome:'Outra pessoa'}]}),/name="encerrar"/);
   assert.doesNotMatch(render({pedido:{...base.pedido,motivos:['transferir_titularidade']},admins:[{uid:'outro',nome:'Outra pessoa'}]}),/Excluir definitivamente/);
   assert.match(render({assistida:true}),/Excluir definitivamente/,'restrição de titularidade antiga não bloqueia quem já transferiu');

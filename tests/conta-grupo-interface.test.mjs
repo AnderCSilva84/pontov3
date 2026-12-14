@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {createServer} from 'vite';import react from '@vitejs/plugin-react';import {createElement as h} from 'react';import {renderToStaticMarkup} from 'react-dom/server';
 test('Minha conta e cabeçalho: grupo, identidade, provedor e plano não presumido',async()=>{
- const fixture={name:'grupo-fixture',enforce:'pre',resolveId(id){if(/services\/firebase(?:\.js)?$/.test(id))return '\0firebase-fixture';},load(id){if(id==='\0firebase-fixture')return 'export const auth={currentUser:{uid:"a"}},db={},functions={};';}};
- const server=await createServer({configFile:false,plugins:[fixture,react()],optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false},appType:'custom'});
+ const fixture={name:'grupo-fixture',enforce:'pre',transform(_code,id){if(id.replaceAll('\\','/').endsWith('/src/services/firebase.js'))return 'export const auth={currentUser:{uid:"a"}},db={},functions={};';}};
+ const server=await createServer({configFile:false,cacheDir:'output/.vite-conta-grupo-test',plugins:[fixture,react()],optimizeDeps:{noDiscovery:true},server:{middlewareMode:true,hmr:false},appType:'custom'});
  try{
   const {GrupoAtivoContext}=await server.ssrLoadModule('/src/components/GrupoAtivoContext.js');const {SessaoContext}=await server.ssrLoadModule('/src/components/ui/SessaoContext.js');
   const {GrupoAtivoRotulo}=await server.ssrLoadModule('/src/components/GrupoAtivo.jsx');const {default:Resumo}=await server.ssrLoadModule('/src/components/ResumoMinhaConta.jsx');

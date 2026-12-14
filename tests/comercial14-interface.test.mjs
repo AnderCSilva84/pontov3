@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {execFileSync} from 'node:child_process';import {parse} from '@babel/parser';
 test('sessão mantém logout e não altera contrato de pendências',()=>{
- const src=fs.readFileSync('src/pages/Conta.jsx','utf8');assert.ok(!src.includes('Sair preservando pendências'));assert.match(src,/>Sair<\/button>/);assert.ok(src.includes('onClick={()=>logout()}'));
+ const src=fs.readFileSync('src/pages/Conta.jsx','utf8');assert.ok(!src.includes('Sair preservando pendências'));assert.match(src,/>Sair da sessão<\/button>/);assert.ok(src.includes('onClick={()=>logout()}'));
  const atual=parse(fs.readFileSync('src/services/auth.js','utf8'),{sourceType:'module'}),antigo=parse(execFileSync('git',['show','e8a472b:src/services/auth.js'],{encoding:'utf8'}),{sourceType:'module'});
  const logout=ast=>ast.program.body.find(n=>n.declaration?.id?.name==='logout').declaration;
  const norm=n=>JSON.stringify(n,(k,v)=>['start','end','loc','extra','leadingComments','trailingComments','innerComments'].includes(k)?undefined:v);

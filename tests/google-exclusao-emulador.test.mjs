@@ -26,4 +26,40 @@ test('exclusão com identidade Google, password e vinculada',{skip:process.env.I
   const r=await call({acao:'concluir',confirmacao:true,pendencias});assert.equal(r.solicitacao.status,'concluida');await assert.rejects(adminAuth.getUser(uid),{code:'auth/user-not-found'});
   assert.equal((await db.doc('grupos/'+gid).get()).data().ativo,true);assert.equal((await db.doc('assinaturasGrupos/'+gid).get()).data().marcador,'preservar');assert.equal((await db.doc(`grupos/${gid}/financeiro/historico`).get()).data().valor,123);
  });
+ await t.test('titular Google com outro integrante: três reauth não contornam transferência; após resolver exclui somente titular',async()=>{
+  await signOut(auth);
+  const g=GoogleAuthProvider.credential(JSON.stringify({sub:randomUUID(),email:randomUUID()+'@example.invalid',email_verified:true}));
+  await signInWithCredential(auth,g);
+  const uid=auth.currentUser.uid,gid='titular_'+uid,outro='membro_'+randomUUID();
+  await adminAuth.createUser({uid:outro,email:outro+'@example.invalid',password:'Ficticia-Exclusao123!'});
+  await db.doc('grupos/'+gid).set({ativo:true,titularUid:uid});
+  for(const [id,role] of [[uid,'admin'],[outro,'consulta']]){
+   await db.doc('vinculosUsuarios/'+id).set({ativo:true,grupoId:gid});
+   await db.doc(`grupos/${gid}/users/${id}`).set({ativo:true,role});
+  }
+  await db.doc(`grupos/${gid}/financeiro/historico`).set({valor:123,autor:uid});
+  for(let tentativa=0;tentativa<3;tentativa++){
+   await reauthenticateWithCredential(auth.currentUser,g);
+   const token=await adminAuth.verifyIdToken(await auth.currentUser.getIdToken(true));
+   assert.equal(token.uid,uid);assert.ok(Math.abs(Date.now()/1000-token.auth_time)<300);
+   const r=await call({acao:'solicitar',confirmacao:true,pendencias});
+   assert.equal(r.solicitacao.protocolo,uid);
+   assert.equal(r.solicitacao.status,'aguardando_analise');
+   await assert.rejects(call({acao:'concluir',confirmacao:true,pendencias}),{code:'failed-precondition',message:'Transfira a titularidade para outro administrador ativo antes de excluir.'});
+   assert.equal((await db.doc('contaSolicitacoes/'+uid).get()).data().etapa,undefined);
+   assert.equal((await db.collection('contaExecucoes').where('uid','==',uid).get()).size,0);
+   assert.ok(await adminAuth.getUser(uid));
+  }
+  assert.equal((await db.collection('contaSolicitacoes').where('uid','==',uid).get()).size,1);
+  // Preparação exclusivamente fictícia: outro integrante torna-se administrador antes da transferência existente.
+  await db.doc(`grupos/${gid}/users/${outro}`).update({role:'admin'});
+  await call({acao:'transferir',confirmacao:true,destinatario:outro});
+  const r=await call({acao:'concluir',confirmacao:true,pendencias});
+  assert.equal(r.solicitacao.status,'concluida');
+  await assert.rejects(adminAuth.getUser(uid),{code:'auth/user-not-found'});
+  assert.ok(await adminAuth.getUser(outro));
+  assert.equal((await db.doc('grupos/'+gid).get()).data().titularUid,outro);
+  assert.equal((await db.doc(`grupos/${gid}/users/${outro}`).get()).data().ativo,true);
+  assert.equal((await db.doc(`grupos/${gid}/financeiro/historico`).get()).data().valor,123);
+ });
 });

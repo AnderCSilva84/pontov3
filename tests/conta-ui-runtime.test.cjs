@@ -32,6 +32,19 @@ test('resultado remoto incerto busca protocolo automaticamente sem repetir muta�
  const {c,reads,login}=runtime();login({uid:'a'});const envio=c.executar(async()=>{throw{code:'functions/deadline-exceeded',message:'Resultado incerto'};});await tick();
  assert.equal(reads.length,2);reads[1].resolve([{solicitacao:{protocolo:'a',status:'processando'}},{}]);await envio;assert.equal(c.pedido.status,'processando');
 });
+test('recusa de titularidade não desaparece ao encontrar solicitação ainda pendente',async()=>{
+ const {c,reads,login}=runtime();login({uid:'a'});reads[0].resolve([{solicitacao:{protocolo:'a',status:'aguardando_analise'}},{}]);await tick();
+ const mensagem='Transfira a titularidade para outro administrador ativo antes de excluir.';
+ const envio=c.executar(async()=>{throw{code:'functions/failed-precondition',message:mensagem};});await tick();
+ if(reads[1])reads[1].resolve([{solicitacao:{protocolo:'a',status:'aguardando_analise'}},{}]);await envio;
+ assert.equal(c.erro,mensagem);assert.equal(c.pedido.protocolo,'a');
+});
+test('timeout com protocolo apenas registrado mantém resultado da exclusão incerto',async()=>{
+ const {c,reads,login}=runtime();login({uid:'a'});
+ const envio=c.executar(async()=>{throw{code:'functions/deadline-exceeded',message:'Resultado incerto'};});await tick();
+ reads[1].resolve([{solicitacao:{protocolo:'a',status:'aguardando_analise'}},{}]);await envio;
+ assert.equal(c.erro,'Resultado incerto');assert.equal(c.pedido.protocolo,'a');
+});
 test('processamento é acompanhado automaticamente por consulta, sem novo envio',async()=>{
  const {c,reads,timers}=runtime({protocolo:'a',status:'processando'});assert.equal(timers.length,1);timers[0]();assert.equal(reads.length,1);
  reads[0].resolve([{solicitacao:{protocolo:'a',status:'concluida'}},{}]);await tick();assert.equal(c.pedido.status,'concluida');assert.equal(c.trava.current,false);

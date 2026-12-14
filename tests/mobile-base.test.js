@@ -68,14 +68,14 @@ test('FCM dedicado pode usar os três emuladores sem misturar identidades nem he
 
 test('inicialização conecta Auth, Firestore e Functions locais do mesmo app; web remoto não é redirecionado',()=>{
   assert.match(readFileSync('src/services/auth.js','utf8'),/if \(ambiente.emuladores\) connectAuthEmulator\(secondaryAuth/);
-  const fonte=readFileSync('src/services/firebase.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export /g,'').replace('resolverAmbiente(import.meta.env, import.meta.env.MODE)','__ambiente');
+  const fonte=readFileSync('src/services/firebase.js','utf8').replace(/^import .*;\r?\n/gm,'').replace(/export /g,'').replace('resolverAmbiente(import.meta.env, import.meta.env.MODE)','__ambiente').replaceAll('import.meta.env','__env');
   for(const local of [false,true]){
     const chamadas=[],app={},servicos={};
     const c={__ambiente:{config:{projectId:'ap1303-teste-exemplo'},emuladores:local,host:'127.0.0.1'},initializeApp:config=>{assert.equal(config.projectId,'ap1303-teste-exemplo');return app;}};
     for(const [get,connect,nome] of [['getAuth','connectAuthEmulator','auth'],['getFirestore','connectFirestoreEmulator','firestore'],['getFunctions','connectFunctionsEmulator','functions']]){
       servicos[nome]={};c[get]=a=>{assert.equal(a,app);return servicos[nome];};c[connect]=(s,host,opcao)=>{assert.equal(s,servicos[nome]);if(nome==='auth')assert.equal(opcao.disableWarnings,true);chamadas.push([nome,host,nome==='auth'?null:opcao]);};
     }
-    runInNewContext(fonte,c);
+    c.__env={};runInNewContext(fonte,c);
     assert.deepEqual(chamadas,local?[['auth','http://127.0.0.1:9098',null],['firestore','127.0.0.1',8877],['functions','127.0.0.1',5007]]:[]);
   }
 });

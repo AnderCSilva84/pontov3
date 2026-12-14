@@ -39,7 +39,7 @@ export default function Conta({onNavigate}) {
  async function executar(fn,aplicar){if(trava.current)return;trava.current=true;revisao.current++;setOcupado(true);setErro('');setAviso('');const v=versao.current;
   try{const r=await fn();if(v===versao.current)aplicar?.(r);}
   catch(e){if(v===versao.current){setErro(mensagemErroConta(e));
-   if(e.code?.startsWith('functions/'))try{const [r,f]=await atualizarContaAtual();if(v===versao.current){setPedido(r.solicitacao);setResumo(f);if(r.solicitacao){setErro('');setAviso('Localizamos sua solicitação. Continue pelo andamento exibido nesta tela.');}}}catch{/* Mantém o erro quando o servidor ainda não confirmou o resultado. */}
+   if(['functions/deadline-exceeded','functions/unavailable','functions/internal'].includes(e.code))try{const [r,f]=await atualizarContaAtual();if(v===versao.current){setPedido(r.solicitacao);setResumo(f);if(['processando','concluida'].includes(r.solicitacao?.status)){setErro('');setAviso('Localizamos sua solicitação. Continue pelo andamento exibido nesta tela.');}}}catch{/* Mantém o erro quando o servidor ainda não confirmou o resultado. */}
   }}finally{if(v===versao.current){trava.current=false;setOcupado(false);}}}
  const atualizar=()=>executar(atualizarContaAtual,([r,f])=>{setPedido(r.solicitacao);setResumo(f);});
  useEffect(()=>{
