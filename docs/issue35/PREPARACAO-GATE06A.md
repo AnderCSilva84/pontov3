@@ -43,22 +43,22 @@ Conferência local: JSON final corresponde ao projeto/package aprovados, com um 
 
 **Dependências do proprietário:** confirmar vigência das configurações/evidências remotas, fingerprints App Signing e audiência/testadores; confirmar canal oficial de atendimento pago; homologar OAuth real e instalação pela faixa autorizada. Se algum ajuste externo for necessário, obter autorização própria. Não se presume configuração incorreta e não se solicita novo cadastro de tudo. Nunca usar contas reais de proprietário/clientes para exclusão.
 
-## VersionCode — pendência delimitada
+## Versionamento — confirmação administrativa do proprietário
 
-**Maior versionCode atualmente utilizado na Play não confirmado. Nenhum próximo número proposto.** AAB17 é artefato local; sua existência não prova upload/distribuição. O registro anterior de maior código 15 também não constitui confirmação atual.
+**Pendência resolvida por conferência pessoal do proprietário em 14/12/2026**, na tela **Todos os pacotes de apps**, pacote `br.dev.acstech.ap1303`: 15 versões enviadas, maior versionCode utilizado **15**, produção **1.1.0 (15) — Comercial**. Os códigos 16 e 17 não constam na Play. Esta evidência foi fornecida pelo proprietário, sem nova consulta automatizada.
 
-O acesso direto de navegador estava indisponível. O Play Console foi aberto na sessão existente em modo de leitura pela janela nativa; a revisão automática rejeitou a leitura da árvore da janela por poder acessar conteúdo privado fora do escopo do aplicativo. Não houve contorno, edição via Developer API ou modificação de faixa. Foi solicitada ao proprietário a confirmação textual do maior código, considerando todas as faixas e artefatos já usados.
+Adotado **versionCode 18** para a próxima candidata, preservando a sequência dos artefatos locais 16/17. Adotado no planejamento **versionName 1.1.1**, proposto pelo proprietário para autenticação Google e correções de conta. **1.2.0 fica reservada no planejamento à revisão comercial de 20/12/2026**; isso não autoriza iniciar esse escopo nem cria reserva externa na Play.
 
-Antes do empacotamento: conferir App Bundle Explorer/todos os artefatos e faixas produção, aberta, fechada e interna; registrar maior código e data; só então propor código superior e conferir disponibilidade antes da geração/upload. Não alterar flags de disponibilidade nem reservar código nesta rodada.
+Nenhum arquivo operacional de versão/assinatura, flag `versionCodeDisponivel`, configuração Android ou artefato foi alterado. A decisão está registrada apenas na documentação. Antes da futura geração/upload autorizados, reconferir que o código 18 continua livre e que nenhuma versão posterior foi enviada desde esta confirmação. AAB16/17 locais permanecem intactos, sem renomear ou reaproveitar seus códigos.
 
 ## Sequência proposta — sem executar
 
-1. **Antes de integrar:** resolver versionCode e evidências pendentes, aprovar correção textual/plano, reconferir HEAD/master/checks. Conferir automação de deploy do repositório/Netlify para que a autorização de merge não provoque publicação fora do escopo aprovado. Não modificar CD agora.
+1. **Antes de integrar:** concluir evidências Google pendentes, aprovar correção textual/plano, reconferir HEAD/master/checks. Versionamento planejado: **1.1.1 (18)**, com disponibilidade a reconferir antes de gerar/enviar. Conferir automação de deploy do repositório/Netlify para que a autorização de merge não provoque publicação fora do escopo aprovado. Não modificar CD agora.
 2. **Integração:** após autorização explícita, preferir squash do PR, preservando commits/baselines na branch. Se master avançar, avaliar o delta e testar dependências afetadas.
 3. **Backend:** não há Functions, Rules ou índices novos para implantar neste PR. Não executar deploy geral nem alterar planos, assinaturas, dados ou protocolo histórico.
 4. **Preparar PWA:** capturar deploy ID e pacote anterior para rollback; reconstruir exatamente o commit integrado e conferir projeto/ausência de fixtures. Manter popup e flags de redirect desligadas até validar infraestrutura. Preservar `_redirects`/`_headers`, sem empacotadores históricos que os sobrescrevem.
 5. **Publicar PWA, se autorizado:** verificar assets/manifesto/cache/cabeçalhos e realizar roteiro real autorizado com contas descartáveis, preservando dados compartilhados. Validar helper/proxy antes de qualquer opt-in de redirect. Interromper expansão se falhar.
-6. **Preparar Android, se autorizado:** novo AAB necessário, pois AAB17 não contém hotfixes finais. Confirmar código livre, manter assinatura existente/Billing e conferir package, versão, projeto, assets, ausência de emuladores/fixtures/debug/cleartext. Não gerar nesta rodada.
+6. **Preparar Android, se autorizado:** novo AAB **1.1.1 (18)** necessário, pois AAB17 não contém hotfixes finais. Reconfirmar código livre, manter assinatura existente/Billing e conferir package, versão, projeto, assets, ausência de emuladores/fixtures/debug/cleartext. Não gerar nesta rodada.
 7. **Faixa e distribuição:** upload somente com comando específico; homologar atualização pela Play, App Signing real, login/vínculo/reauth/cancelamento/sessão e exclusão/proteção. Distribuição pública somente após aceite e autorização próprios.
 
 ### Rollback
@@ -73,4 +73,4 @@ Antes do empacotamento: conferir App Bundle Explorer/todos os artefatos e faixas
 
 Prontos: orientação dos três contextos, testes dirigidos, branch/artefatos preservados, compatibilidade com master, checklist e plano de publicação/rollback. Sem mudança funcional ou de segurança.
 
-Ainda impedem publicação segura: autorização explícita de integração/publicação; maior versionCode atual não confirmado; evidências vigentes de OAuth/App Signing e homologação real das plataformas/faixa, especialmente Android distribuído e redirect first-party se habilitado. A ressalva histórica das três tentativas permanece, sem alterar o protocolo. Issue #35 deve continuar aberta.
+A pendência administrativa de versionCode foi resolvida: produção 1.1.0 (15), próxima candidata planejada 1.1.1 (18). Ainda impedem publicação segura: autorização explícita para integrar, gerar AAB e publicar; evidências vigentes de OAuth/App Signing e homologação real das plataformas/faixa, especialmente Android distribuído e redirect first-party se habilitado. Reconfirmar disponibilidade do 18 no gate de geração/upload. A ressalva histórica das três tentativas permanece, sem alterar o protocolo. Issue #35 deve continuar aberta.
