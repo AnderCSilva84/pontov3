@@ -23,6 +23,8 @@ Novas verificações: **10 testes dirigidos aprovados, zero falhas/ignorados**, 
 
 ## Checklist operacional Google — não executar mudanças
 
+**Atualização após recuperação dos registros:** a rodada administrativa já está concluída e não deve ser repetida. Certificados/provedores foram reconfirmados pelo proprietário em 14/12/2026; domínios, JSON e clientes OAuth constam na evidência local anterior. A tabela abaixo é referência histórica para publicação, não lista de tarefas novamente pendentes. Usar exclusivamente as pendências delimitadas em [EVIDENCIAS-ADMINISTRATIVAS-RECUPERADAS.md](EVIDENCIAS-ADMINISTRATIVAS-RECUPERADAS.md).
+
 Base: [RODADA-ADMINISTRATIVA.md](RODADA-ADMINISTRATIVA.md). Reutilizar evidências anteriores ainda válidas; não recadastrar clientes, regenerar chaves ou alterar permissões para repetir conferências.
 
 | Conferência no gate autorizado | Evidência necessária |
@@ -41,7 +43,7 @@ Base: [RODADA-ADMINISTRATIVA.md](RODADA-ADMINISTRATIVA.md). Reutilizar evidênci
 
 Conferência local: JSON final corresponde ao projeto/package aprovados, com um OAuth Web e quatro OAuth Android. SHA-256 `110AEF62E6DD1E5EFDFF8F791195BC46E7A2462B5CE06F692D9170A84CACCA53`. Não foi exposto conteúdo do JSON nem segredo. Isso não comprova vigência remota ou sucesso de OAuth real.
 
-**Dependências do proprietário:** confirmar vigência das configurações/evidências remotas, fingerprints App Signing e audiência/testadores; confirmar canal oficial de atendimento pago; homologar OAuth real e instalação pela faixa autorizada. Se algum ajuste externo for necessário, obter autorização própria. Não se presume configuração incorreta e não se solicita novo cadastro de tudo. Nunca usar contas reais de proprietário/clientes para exclusão.
+**Dependências remanescentes:** autorização de integração/geração/distribuição e homologação Google real. Apenas audiência/testadores OAuth permanece sem registro explícito recuperado; obter confirmação pontual se não houver evidência anterior. Certificados, provedores, domínios e JSON já comprovados não precisam ser novamente conferidos. Canal de atendimento pago é observação operacional anterior, sem novo bloqueio para gerar candidato ou homologar login. Nunca usar contas reais de proprietário/clientes para exclusão.
 
 ## Versionamento — confirmação administrativa do proprietário
 
