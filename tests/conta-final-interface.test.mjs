@@ -15,6 +15,9 @@ test('fluxo progressivo e cabeçalho com grupo extenso, sem ações fora de cont
   const processamento=render({pedido:{...base.pedido,status:'processando'}});assert.match(processamento,/acompanhando/);assert.doesNotMatch(processamento,/Excluir definitivamente|type="password"/);
   assert.match(render({pedido:{...base.pedido,motivos:['transferir_titularidade']}}),/único integrante ativo/);
   assert.match(render({pedido:{...base.pedido,motivos:['transferir_titularidade']}}),/Confirmar novamente sua identidade não resolve a pendência de titularidade/);
+  const titular=render({pedido:{...base.pedido,motivos:['transferir_titularidade']}});
+  for(const texto of ['Grupos legados:','Grupos comerciais Free elegíveis:','Grupos com cobrança paga ou ainda renovável:','A própria transferência prepara o novo titular','não tente criar um segundo administrador'])assert.ok(titular.includes(texto),texto);
+  assert.doesNotMatch(google,/Grupos legados:|Grupos comerciais Free elegíveis:|Grupos com cobrança paga/);
   assert.doesNotMatch(google,/prepare outro administrador/);
   assert.doesNotMatch(render({pedido:{...base.pedido,motivos:['transferir_titularidade']},admins:[{uid:'outro',nome:'Outra pessoa'}]}),/name="encerrar"/);
   assert.doesNotMatch(render({pedido:{...base.pedido,motivos:['transferir_titularidade']},admins:[{uid:'outro',nome:'Outra pessoa'}]}),/Excluir definitivamente/);
